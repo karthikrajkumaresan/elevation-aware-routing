@@ -1,0 +1,74 @@
+# docker compose up  ->  API on http://localhost:8000
+#
+# prep       fixes the OSM extract once (app/prep.py) and writes it to the shared "work" volume
+# ors-raw    stock ORS on the raw extract       (mode=2d)
+# ors-aware  stock ORS on the fixed extract     (mode=elevation-aware)
+# api        FastAPI: level detection, then calls one of the two ORS services
+
+x-ors: &ors
+  image: openrouteservice/openrouteservice:v10.2.0
+  environment: &ors-env
+    XMS: 256m
+    XMX: 1g
+    ors.engine.profile_default.build.elevation: "false"
+    ors.engine.profiles.driving-car.enabled: "false"
+    ors.engine.profiles.foot-walking.enabled: "true"
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://localhost:8082/ors/v2/health | grep -q ready"]
+    interval: 5s
+    timeout: 3s
+    retries: 60
+    start_period: 10s
+
+services:
+  prep:
+    build: .
+    image: ear-service:dev
+    command: >-
+      python -m app.prep /srv/data/area.osm.pbf /work/fixed.osm.pbf /work/issues.json /srv/data/overrides.yaml
+    volumes:
+      - work:/work
+
+  ors-raw:
+    <<: *ors
+    environment:
+      <<: *ors-env
+      ors.engine.profile_default.build.source_file: /data/area.osm.pbf
+    volumes:
+      - ./data/area.osm.pbf:/data/area.osm.pbf:ro
+    ports:
+      - "127.0.0.1:8082:8082"
+
+  ors-aware:
+    <<: *ors
+    environment:
+      <<: *ors-env
+      ors.engine.profile_default.build.source_file: /work/fixed.osm.pbf
+    volumes:
+      - work:/work:ro
+    ports:
+      - "127.0.0.1:8083:8082"
+    depends_on:
+      prep:
+        condition: service_completed_successfully
+
+  api:
+    build: .
+    image: ear-service:dev
+    environment:
+      ORS_RAW_URL: http://ors-raw:8082/ors
+      ORS_AWARE_URL: http://ors-aware:8082/ors
+    volumes:
+      - work:/work:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      prep:
+        condition: service_completed_successfully
+      ors-raw:
+        condition: service_healthy
+      ors-aware:
+        condition: service_healthy
+
+volumes:
+  work:

@@ -1,0 +1,26 @@
+# Reviewed exceptions to the join-cutting rule in app/prep.py (decision D2, option A).
+#
+# The rule cuts every node shared by an elevated way and a ground way unless stairs, an elevator
+# or an end-to-end continuation is there. A person checks a join and records the result here:
+#   decision: cut   always cut this join (a confirmed error in OSM)
+#   decision: keep  never cut it (confirmed: the two ways really meet at the same height)
+# Joins the rule cuts that are not listed here are reported in issues.json with "review": null.
+#
+# Only add an entry after checking it, and say what it was checked against.
+
+joins:
+  - node: 8261123509
+    decision: cut
+    reason: >-
+      High Line deck area 277945780 (highway=pedestrian, area=yes, layer=2) shares this node with
+      10th Avenue (way 194923800, highway=primary, no layer). There are no stairs or an elevator here,
+      yet ORS and OSRM both route people off the deck straight onto the avenue.
+    source: docs/research-osm-ors.md, High Line data problem 1; ORS and OSRM tests T2 and T3
+    checked_by: Overpass data 2026-12-21 and routing tests; not yet checked against imagery
+
+  - node: 8261123510
+    decision: cut
+    reason: >-
+      Second node shared by deck area 277945780 and 10th Avenue (way 194923800); same error as 8261123509.
+    source: docs/research-osm-ors.md, High Line data problem 1
+    checked_by: Overpass data 2026-12-21 and routing tests; not yet checked against imagery

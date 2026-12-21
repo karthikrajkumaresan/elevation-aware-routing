@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevation-aware walking routes</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<style>
+  :root {
+    --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e2dc; --bg: #f7f6f3; --card: #fff;
+    --aware: #1f5fbf; --flat: #c8372d; --deck: #8a5cc7; --stairs: #e07b00; --lift: #1e8a52; --cut: #c8372d;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color: var(--ink); background: var(--bg); }
+  aside { width: 400px; flex: 0 0 400px; height: 100%; overflow-y: auto; border-right: 1px solid var(--line); padding: 18px 18px 40px; }
+  #map { flex: 1; height: 100%; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+
+  label.check { display: flex; gap: 8px; align-items: center; cursor: pointer; margin-top: 8px; }
+
+  .scen { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .scen button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 0; cursor: pointer;
+                 font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .scen button:hover { border-color: var(--aware); color: var(--aware); }
+  .scen button.on { background: var(--aware); border-color: var(--aware); color: #fff; }
+  .scen-text { margin-top: 8px; min-height: 2.9em; }
+
+
+  .res h3 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 22px; height: 0; border-top: 5px solid; border-radius: 3px; display: inline-block; }
+  .swatch.flat { border-top: 4px dashed var(--flat); }
+  .big { font-size: 20px; font-weight: 650; }
+  .kv { display: grid; grid-template-columns: 58px 1fr; gap: 2px 8px; font-size: 13px; margin: 6px 0; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; }
+  .lvl { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .lvl.ground { background: #e8efe9; color: #2f6b3f; }
+  .lvl.elevated { background: #efe7f8; color: var(--deck); }
+  .lvl.none { background: #eee; color: var(--muted); }
+  ol { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+  li { margin: 2px 0; }
+  .warn { margin-top: 8px; padding: 6px 9px; border-radius: 7px; background: #fbf1d9; color: #7a5600; font-size: 12.5px; }
+  .err { padding: 8px 10px; border-radius: 7px; background: #f8e3df; color: var(--flat); font-size: 13px; }
+  .legend { padding: 11px 14px 10px; }
+  .lg-h { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 7px; }
+  .lg-grid + .lg-h { margin-top: 12px; }
+  .lg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .lg-grid > div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; white-space: nowrap; }
+  .sym { flex: 0 0 22px; display: grid; place-items: center; }
+  .lg-line { width: 20px; height: 0; border-radius: 2px; }
+  .lg-deck { width: 20px; height: 7px; border-radius: 4px; background: #a678e8; opacity: .55; }
+  .badge.sm { width: 20px; height: 20px; font-size: 10.5px; border-width: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .badge.no-access.sm { width: 20px; height: 20px; font-size: 11px; }
+  .lg-note { font-size: 11.5px; color: var(--muted); margin: 11px 0 0; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+         display: grid; place-items: center; }
+  .pin span { transform: rotate(45deg); color: #fff; font-weight: 700; font-size: 12px; }
+  .hint { position: absolute; z-index: 500; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(29,29,27,.85); color: #fff;
+          padding: 6px 12px; border-radius: 999px; font-size: 13px; pointer-events: none; }
+  .busy { opacity: .55; }
+  .leaflet-control-layers { font-size: 12.5px; }
+  .lc-line { display: inline-block; width: 18px; height: 0; border-top: 4px solid var(--aware); border-radius: 2px; margin: 0 6px 3px 2px; vertical-align: middle; }
+  .lc-line.flat { border-top: 3px dashed var(--flat); }
+  /* access points (stairs / elevators between deck and street) */
+  .apin { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+  .apin i { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; }
+  .apin i.stairs { background: var(--stairs); }
+  .apin i.elevator { background: var(--lift); }
+  .apin i.ramp { background: #8a6d3b; }
+  .apin svg { width: 16px; height: 16px; }
+  .leaflet-tooltip.ap-label { background: rgba(255,255,255,.92); border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.3); font-size: 11.5px; font-weight: 600; padding: 2px 6px; }
+  .leaflet-tooltip.ap-label::before { display: none; }
+  /* below the closest zoom: plain dots, no label */
+  .apwrap { display: grid; place-items: center; }
+  .z-dots .apin { padding: 0; gap: 2px; background: none; box-shadow: none; border-radius: 0; }
+  .z-dots .apin i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .z-dots .apin svg { display: none; }
+  .z-dots .ap-label { display: none; }
+  .legend .ldot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); display: inline-block; }
+  /* numbered level changes on a route */
+  .badge { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.5);
+           display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; }
+  .badge.stairs { background: var(--stairs); } .badge.elevator { background: var(--lift); }
+  .badge.both { background: linear-gradient(135deg, var(--stairs) 50%, var(--lift) 50%); }
+  .badge.at-grade { background: var(--deck); } .badge.ramp { background: #8a6d3b; }
+  .badge.no-access { background: var(--flat); font-size: 16px; width: 32px; height: 32px; }
+  .chg { list-style: none; padding: 0; margin: 8px 0 4px; }
+  .chg li { display: flex; gap: 9px; align-items: flex-start; padding: 6px 7px; border-radius: 8px; cursor: pointer; margin: 2px 0; }
+  .chg li:hover { background: var(--bg); }
+  .chg .badge { flex: 0 0 24px; width: 24px; height: 24px; border-width: 2px; font-size: 11.5px; }
+  .chg .badge.no-access { width: 24px; height: 24px; font-size: 13px; }
+  .chg li.bad { background: #f8e3df; color: var(--flat); font-weight: 600; }
+  .chg small { color: var(--muted); font-weight: 400; display: block; }
+  .sub { margin: 0 0 14px; }
+  /* from / to */
+  .fromto { position: relative; padding: 6px 44px 6px 10px; }
+  .ft-row { display: flex; align-items: center; gap: 9px; border-radius: 8px; padding: 2px 4px; }
+  .ft-row + .ft-row { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+  .ft-row.active { background: #eef4fc; }
+  .ft-pin { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .ft-row input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 14px; padding: 8px 0; outline: none; color: var(--ink); }
+  .ft-row input::placeholder { color: #a3a19b; }
+  .ft-x { border: 0; background: none; color: #a3a19b; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; visibility: hidden; }
+  .ft-row.filled .ft-x { visibility: visible; } .ft-x:hover { color: var(--ink); }
+  .ft-swap { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%;
+             border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 14px; color: var(--muted); }
+  .ft-swap:hover { color: var(--ink); border-color: var(--muted); }
+  /* route card: tabs are its top edge */
+  .rcard { padding: 0; overflow: hidden; }
+  .rtabs { display: flex; border-bottom: 1px solid var(--line); }
+  .rtabs button { flex: 1; text-align: left; border: 0; background: none; padding: 10px 14px 9px; cursor: pointer; font: inherit;
+                  border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); }
+  .rtabs button + button { border-left: 1px solid var(--line); }
+  .rtabs .nm { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+  .rtabs .ln { width: 14px; height: 0; border-top: 3px solid var(--aware); border-radius: 2px; }
+  .rtabs .ln.flat { border-top: 2px dashed var(--flat); }
+  .rtabs .v { font-size: 17px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .rtabs .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .rtabs .x { color: var(--flat); }
+  .rtabs button:not(.on) .v { color: #8d8b85; }
+  .rtabs button.on { color: var(--ink); background: var(--card); }
+  .rtabs button.on.aware { border-bottom-color: var(--aware); } .rtabs button.on.flat { border-bottom-color: var(--flat); }
+  .rtabs button:not(.on) { background: #faf9f6; }
+  .rbody { padding: 10px 14px 12px; }
+  .pref-row { display: flex; align-items: center; justify-content: space-between; margin: 8px 2px 0; }
+  .mini { display: inline-flex; background: #ebe9e3; border-radius: 7px; padding: 2px; gap: 2px; }
+  .mini button { border: 0; background: none; border-radius: 5px; padding: 2px 9px; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .mini button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .foot { margin-top: 14px; }
+  .compare { font-size: 12.5px; padding: 7px 10px; border-radius: 8px; background: #eef4fc; margin: 0 0 10px; }
+  #results { margin-top: 10px; }
+  .compare.bad { background: #f8e3df; color: var(--flat); }
+  .switch { margin-top: 3px; border: 1px solid var(--aware); background: #fff; color: var(--aware); border-radius: 6px; padding: 2px 8px;
+            font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .switch:hover { background: var(--aware); color: #fff; }
+  .sub-h { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; text-transform: uppercase; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Elevation-aware walking routes</h1>
+  <p class="muted small sub">High Line and Brooklyn Bridge, New York</p>
+
+  <div class="fromto card" id="fromto">
+    <div class="ft-row" data-end="origin"><span class="ft-pin" style="background:#1d1d1b">A</span>
+      <input id="in-origin" autocomplete="off" spellcheck="false" placeholder="From: click the map, or type lat, lon">
+      <button class="ft-x" data-end="origin" title="Clear">×</button></div>
+    <div class="ft-row" data-end="destination"><span class="ft-pin" style="background:#1f5fbf">B</span>
+      <input id="in-destination" autocomplete="off" spellcheck="false" placeholder="To: click the map, or type lat, lon">
+      <button class="ft-x" data-end="destination" title="Clear">×</button></div>
+    <button class="ft-swap" id="swap" title="Swap start and end">⇅</button>
+  </div>
+
+  <div class="pref-row"><span class="small muted">Paths</span>
+    <span class="mini" id="pref"><button data-pref="recommended" class="on" title="ORS default: prefers footpaths and quiet ways">Recommended</button><button data-pref="shortest" title="Strictly the shortest walk">Shortest</button></span></div>
+
+  <div id="results"></div>
+
+  <h2>Map key</h2>
+  <div class="legend card">
+    <div class="lg-h">Routes</div>
+    <div class="lg-grid">
+      <div><span class="sym"><span class="lg-line" style="border-top:4px solid var(--aware)"></span></span>Elevation-aware</div>
+      <div><span class="sym"><span class="lg-line" style="border-top:3px dashed var(--flat)"></span></span>2D (stock ORS)</div>
+      <div><span class="sym"><span class="badge stairs sm">1</span></span>Level change, in order</div>
+      <div><span class="sym"><span class="badge no-access sm">✕</span></span>Level change, no stairs</div>
+    </div>
+    <div class="lg-h">Structures</div>
+    <div class="lg-grid">
+      <div><span class="sym"><span class="lg-deck"></span></span>Deck or bridge</div>
+      <div><span class="sym"><span class="dot" style="border:2px solid var(--cut)"></span></span>Join we cut</div>
+      <div><span class="sym"><span class="ldot" style="background:var(--stairs)"></span></span>Stairs to the deck</div>
+      <div><span class="sym"><span class="ldot" style="background:var(--lift)"></span></span>Elevator to the deck</div>
+      <div><span class="sym"><span class="lg-line" style="border-top:3px solid var(--stairs)"></span></span>Steps (OSM way)</div>
+      <div><span class="sym"><span class="lg-line" style="border-top:3px dotted var(--lift)"></span></span>Elevator link we added</div>
+    </div>
+    <p class="lg-note">Zoom all the way in to see stairs and elevators as icons with labels. Click anything for its OSM details. A filled ring is a cut checked by hand.</p>
+  </div>
+
+  <h2>Test scenarios</h2>
+  <div class="scen" id="scen"></div>
+  <p class="scen-text small muted" id="scenText">Fixed starts and ends from the validation tests. Hover a button for its name.</p>
+
+  <p class="small muted foot">Map / Satellite: top right of the map. Map © OpenStreetMap contributors; satellite imagery © Esri, Maxar, Earthstar Geographics. Routing data: OSM extract of 21 Dec 2026, ODbL. API: <a href="/docs">/docs</a>.</p>
+</aside>
+<div id="map"></div>
+<div class="hint" id="hint">Click the map to set the start (A)</div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script>
+const map = L.map('map', { zoomControl: true }).setView([40.7455, -74.0055], 16);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+});
+const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const imagery = L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+});
+const roads = L.tileLayer(esri + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
+const bases = { 'Map': osm, 'Satellite': imagery, 'Satellite + street names': L.layerGroup([imagery, roads]) };
+const view = new URLSearchParams(location.search).get('view');
+const savedBase = view === 'satellite' ? 'Satellite + street names' : view === 'map' ? 'Map' : localStorage.getItem('base');
+(bases[savedBase] || osm).addTo(map);
+map.on('baselayerchange', e => localStorage.setItem('base', e.name));
+map.createPane('overlay'); map.getPane('overlay').style.zIndex = 410;
+map.createPane('routes'); map.getPane('routes').style.zIndex = 420;
+
+const st = { origin: null, destination: null, level: { origin: 'auto', destination: 'auto' }, levelBy: {}, names: {}, active: 'origin', tab: 'aware', last: null, preference: 'recommended', seq: 0 };
+const layers = { aware: L.layerGroup().addTo(map), flat: L.layerGroup().addTo(map) };
+const markers = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const levelWord = { ground: 'street', elevated: 'deck' };
+const lvl = l => l ? `<span class="lvl ${l}">${levelWord[l] || l}</span>` : '<span class="lvl none">?</span>';
+
+// ---- icons
+const STAIRS = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg>';
+const ELEVATOR = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l5 6H7z"/><path d="M12 21.5l-5-6h10z"/></svg>';
+const RAMP = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 19L21 7"/></svg>';
+const kindIcons = k => k === 'stairs and elevator' ? `<i class="stairs">${STAIRS}</i><i class="elevator">${ELEVATOR}</i>`
+  : k === 'elevator' ? `<i class="elevator">${ELEVATOR}</i>` : k === 'ramp' ? `<i class="ramp">${RAMP}</i>` : `<i class="stairs">${STAIRS}</i>`;
+const kindWord = { stairs: 'Stairs', elevator: 'Elevator', ramp: 'Ramp', 'stairs and elevator': 'Stairs and elevator' };
+map.createPane('access'); map.getPane('access').style.zIndex = 640;
+map.createPane('badges'); map.getPane('badges').style.zIndex = 650;
+const ICON_ZOOM = 19;  // stairs and elevators are dots until the closest zoom, then icons with labels
+const zoomClass = () => map.getContainer().classList.toggle('z-dots', map.getZoom() < ICON_ZOOM);
+map.on('zoomend', zoomClass); zoomClass();
+
+// ---- overlay: decks, stairs, elevators, cuts
+const structures = L.layerGroup().addTo(map);
+// Both routes are on by default; either can be switched off here (the side panel tabs only choose which one is described).
+const routeLabel = (cls, text) => `<span class="lc-line ${cls}"></span>${text}`;
+L.control.layers(bases, {
+  [routeLabel('aware', 'Elevation-aware route')]: layers.aware,
+  [routeLabel('flat', '2D route (stock ORS)')]: layers.flat,
+  'Decks, stairs, elevators, cuts': structures,
+}, { collapsed: false }).addTo(map);
+fetch('/overlay').then(r => r.json()).then(fc => {
+  L.geoJSON(fc, {
+    pane: 'overlay',
+    filter: f => f.geometry.type === 'LineString',
+    style: f => ({
+      elevated: { color: '#a678e8', weight: 7, opacity: .5 },
+      stairs: { color: '#e07b00', weight: 4, opacity: .9 },
+      ramp: { color: '#e07b00', weight: 4, opacity: .9, dashArray: '2 5' },
+      elevator: { color: '#1e8a52', weight: 4 },
+      'elevator-link': { color: '#1e8a52', weight: 3, dashArray: '2 5' },
+    }[f.properties.kind]),
+    onEachFeature: (f, l) => {
+      const p = f.properties;
+      const what = { elevated: 'Elevated walkway', stairs: 'Stairs', ramp: 'Ramp', elevator: 'Elevator', 'elevator-link': 'Elevator link we added' }[p.kind];
+      l.bindTooltip(`<b>${esc(what)}</b>${p.name ? ': ' + esc(p.name) : ''}<br><span style="color:#666">way ${p.way_id}${p.layer ? ', layer ' + esc(p.layer) : ''}${p.bridge ? ', bridge=' + esc(p.bridge) : ''}</span>`, { sticky: true });
+    }
+  }).addTo(structures);
+  L.geoJSON(fc, {
+    pane: 'overlay',
+    filter: f => f.geometry.type === 'Point',
+    pointToLayer: (f, ll) => {
+      const p = f.properties;
+      if (p.kind === 'access') {
+        const where = p.near.length ? 'near ' + p.near.join(' & ') : '';
+        const w = p.ap_kind === 'stairs and elevator' ? 54 : 28;
+        return L.marker(ll, { pane: 'access', icon: L.divIcon({ className: 'apwrap', iconSize: [w, 28], iconAnchor: [w / 2, 14],
+            html: `<div class="apin">${kindIcons(p.ap_kind)}</div>` }) })
+          .bindTooltip(`${esc(kindWord[p.ap_kind])} ${p.structure ? '· ' + esc(p.structure) : ''}`, { permanent: true, direction: 'right', offset: [16, 0], className: 'ap-label', pane: 'access' })
+          .bindPopup(`<b>${esc(kindWord[p.ap_kind])}</b> between ${esc(p.structure || 'an elevated walkway')} and the street<br>${esc(where)}` +
+            (p.wheelchair ? `<br>Wheelchair: ${esc(p.wheelchair)}` : '') + (p.osm_name ? `<br>OSM name: ${esc(p.osm_name)}` : '') +
+            (p.added_by_prep ? '<br><i>Includes an elevator link we added (the elevator was on no path in OSM)</i>' : '') +
+            `<br><span style="color:#666">${esc(p.id)} · OSM ways ${esc(p.way_ids.join(', ') || '–')}${p.elevator_nodes.length ? ' · elevator node ' + esc(p.elevator_nodes.join(', ')) : ''}</span>`);
+      }
+      if (p.kind === 'elevator') return L.circleMarker(ll, { pane: 'overlay', radius: 6, color: '#fff', weight: 2, fillColor: '#1e8a52', fillOpacity: 1 })
+        .bindTooltip(`<b>Elevator</b>${p.name ? ': ' + esc(p.name) : ''}<br><span style="color:#666">node ${p.node_id}${p.level ? ', level ' + esc(p.level) : ''}</span>`);
+      return L.circleMarker(ll, { pane: 'overlay', radius: 5, color: '#c8372d', weight: 2, fillColor: '#c8372d', fillOpacity: p.reviewed ? 1 : 0 })
+        .bindTooltip(`<b>Join cut</b> (${p.reviewed ? 'reviewed' : 'not yet reviewed'})<br>${esc(p.elevated.join(', '))} ✕ ${esc(p.ground.join(', '))}<br><span style="color:#666">node ${p.node_id}</span>`);
+    }
+  }).addTo(structures);
+});
+
+// ---- scenarios
+fetch('/scenarios').then(r => r.json()).then(list => {
+  for (const s of list) {
+    const b = document.createElement('button');
+    b.textContent = s.id; b.title = `${s.id}: ${s.title}`; b.dataset.id = s.id;
+    b.onclick = () => {
+      document.querySelectorAll('#scen button').forEach(x => x.classList.toggle('on', x === b));
+      history.replaceState(null, '', '#' + s.id);
+      // the scenario says which level the person is on, so the presets send it
+      setLevel('origin', s.levels[0], 'scenario'); setLevel('destination', s.levels[1], 'scenario');
+      setPoint('origin', s.origin); setPoint('destination', s.destination); st.active = null; showInputs();
+      $('scenText').innerHTML = `<b>${esc(s.id)} · ${esc(s.title)}.</b> ${esc(s.text)}`;
+      map.fitBounds(L.latLngBounds([s.origin, s.destination]).pad(0.35));
+      route();
+    };
+    $('scen').appendChild(b);
+    if (location.hash === '#' + s.id) b.click();  // e.g. /#T2 opens that scenario
+  }
+});
+
+// ---- inputs
+function setLevel(end, v, by = 'user') { st.level[end] = v; st.levelBy[end] = by; }  // auto = the path nearest the exact point
+
+function pinIcon(letter, color) {
+  return L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 28],
+    html: `<div class="pin" style="background:${color}"><span>${letter}</span></div>` });
+}
+function setPoint(end, latlng) {
+  st[end] = [+(+latlng[0]).toFixed(6), +(+latlng[1]).toFixed(6)];
+  st.names[end] = null;
+  const at = st[end];
+  fetch(`/place?lat=${at[0]}&lon=${at[1]}`).then(r => r.json()).then(j => {
+    if (st[end] === at && j.name) { st.names[end] = j.name; showInputs(); }  // only if the pin hasn't moved since
+  }).catch(() => {});
+  if (!markers[end]) {
+    markers[end] = L.marker(st[end], { draggable: true, zIndexOffset: 1000, icon: pinIcon(end === 'origin' ? 'A' : 'B', end === 'origin' ? '#1d1d1b' : '#1f5fbf') }).addTo(map);
+    markers[end].on('dragend', e => { leaveScenario(); const ll = e.target.getLatLng(); setPoint(end, [ll.lat, ll.lng]); setLevel(end, 'auto'); route(); });
+  } else markers[end].setLatLng(st[end]);
+  showInputs();
+}
+function leaveScenario() {
+  if (!location.hash) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  document.querySelectorAll('#scen button').forEach(x => x.classList.remove('on'));
+  $('scenText').textContent = 'Your own points. The buttons open the fixed starts and ends from the validation tests.';
+}
+function clearPoint(end) {
+  if (markers[end]) { map.removeLayer(markers[end]); delete markers[end]; }
+  st[end] = null; st.names[end] = null; setLevel(end, 'auto');
+  clearRoutes(); $('results').innerHTML = ''; st.last = null;
+}
+const other = end => end === 'origin' ? 'destination' : 'origin';
+// The next map click sets the highlighted box: A first, then B. Once both are set a map click does nothing,
+// because Leaflet also reports a slight drag, or a click on a route or deck line, as a map click. To move a
+// point: drag its pin, or click its box first.
+map.on('click', e => {
+  const end = st.active;
+  if (!end) return;
+  setLevel(end, 'auto'); setPoint(end, [e.latlng.lat, e.latlng.lng]);
+  st.active = !st[other(end)] ? other(end) : null;
+  leaveScenario();
+  showInputs(); route();
+});
+const fmt = p => `${p[0].toFixed(5)}, ${p[1].toFixed(5)}`;
+function showInputs() {
+  for (const end of ['origin', 'destination']) {
+    const inp = $('in-' + end), row = inp.parentElement;
+    if (document.activeElement !== inp) inp.value = st[end] ? (st.names[end] || fmt(st[end])) : '';
+    inp.title = st[end] ? fmt(st[end]) : '';
+    row.classList.toggle('filled', !!st[end]);
+    row.classList.toggle('active', st.active === end);
+  }
+  const h = $('hint');
+  h.style.display = st.active ? 'block' : 'none';
+  const verb = st[st.active] ? 'move' : 'set';
+  h.textContent = st.active === 'origin' ? `Click the map to ${verb} the start (A)` : `Click the map to ${verb} the end (B)`;
+}
+for (const end of ['origin', 'destination']) {
+  const inp = $('in-' + end);
+  inp.addEventListener('focus', () => { st.active = end; showInputs(); inp.select(); });
+  inp.addEventListener('blur', () => setTimeout(showInputs, 150));
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (st.origin && st.destination) st.active = null; inp.blur(); return; }
+    if (e.key !== 'Enter') return;
+    const m = inp.value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if (!m) { inp.style.color = 'var(--flat)'; setTimeout(() => inp.style.color = '', 900); return; }
+    leaveScenario(); setLevel(end, 'auto'); setPoint(end, [+m[1], +m[2]]);
+    st.active = !st[other(end)] ? other(end) : null;
+    inp.blur(); map.panTo(st[end]); route();
+  });
+}
+document.querySelectorAll('.ft-x').forEach(b => b.onclick = () => { leaveScenario(); clearPoint(b.dataset.end); st.active = b.dataset.end; showInputs(); });
+document.querySelectorAll('#pref button').forEach(b => b.onclick = () => {
+  st.preference = b.dataset.pref;
+  document.querySelectorAll('#pref button').forEach(x => x.classList.toggle('on', x === b));
+  route();
+});
+$('swap').onclick = () => {
+  if (!st.origin && !st.destination) return;
+  const [o, d] = [st.origin, st.destination], [lo, ld] = [st.level.origin, st.level.destination], [bo, bd] = [st.levelBy.origin, st.levelBy.destination];
+  for (const end of ['origin', 'destination']) if (markers[end]) { map.removeLayer(markers[end]); delete markers[end]; }
+  st.origin = st.destination = null;
+  if (d) setPoint('origin', d); if (o) setPoint('destination', o);
+  setLevel('origin', ld, bd); setLevel('destination', lo, bo);
+  st.active = !st.origin ? 'origin' : !st.destination ? 'destination' : null;
+  showInputs(); route();
+};
+function clearRoutes() { layers.aware.clearLayers(); layers.flat.clearLayers(); }
+
+// ---- routing
+async function post(body) {
+  const r = await fetch('/route', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail));
+  return j;
+}
+
+async function route() {
+  if (!st.origin || !st.destination) return;
+  const seq = ++st.seq;
+  $('results').classList.add('busy');
+  const base = { origin: st.origin, destination: st.destination, preference: st.preference };
+  const aBody = { ...base, mode: 'elevation-aware', when_unsure: 'nearest' };
+  if (st.level.origin !== 'auto') aBody.origin_level = st.level.origin;
+  if (st.level.destination !== 'auto') aBody.destination_level = st.level.destination;
+  const [aware, flat] = await Promise.all([
+    post(aBody).catch(e => ({ error: e.message })),
+    post({ ...base, mode: '2d' }).catch(e => ({ error: e.message })),
+  ]);
+  if (seq !== st.seq) return;  // a newer request has started
+  $('results').classList.remove('busy');
+  st.last = { aware, flat };
+  render();
+}
+
+const ROUTE_STYLE = { aware: { color: '#1f5fbf', weight: 7, dashArray: null }, flat: { color: '#c8372d', weight: 4, dashArray: '8 7' } };
+const TITLE = { aware: 'Elevation-aware', flat: '2D (stock ORS)' };
+
+// Both routes are drawn at full strength. The thin dashed 2D line always goes over the thick blue one, so both
+// stay visible where they share streets.
+function render() {
+  const { aware, flat } = st.last, fcs = { aware, flat };
+  clearRoutes();
+  for (const k of ['aware', 'flat']) {
+    const fc = fcs[k];
+    if (!fc || fc.error) continue;
+    draw(fc, layers[k], { ...ROUTE_STYLE[k], opacity: .9 });
+    badges(fc, layers[k], k);
+  }
+  const tab = k => {
+    const fc = fcs[k], bad = fc && !fc.error && fc.level_changes.some(c => c.kind === 'no-access');
+    const val = !fc || fc.error ? 'error'
+      : `${Math.round(fc.features[0].properties.distance_m)} m <small>· ${Math.max(1, Math.round(fc.features[0].properties.duration_s / 60))} min</small>${bad ? ' <span class="x">✕</span>' : ''}`;
+    return `<button class="${k}${st.tab === k ? ' on' : ''}" data-tab="${k}"><span class="nm"><span class="ln ${k}"></span>${TITLE[k]}</span><div class="v">${val}</div></button>`;
+  };
+  const fc = fcs[st.tab];
+  $('results').innerHTML = `<div class="card rcard"><div class="rtabs">${tab('aware')}${tab('flat')}</div><div class="rbody">` +
+    compare(aware, flat) + (fc.error ? `<div class="err">${esc(fc.error)}</div>` : card(st.tab, fc)) + `</div></div>`;
+  $('results').querySelectorAll('.rtabs button').forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); });
+  $('results').querySelectorAll('.switch').forEach(b => b.onclick = () => { setLevel(b.dataset.end, b.dataset.level); route(); });
+  $('results').querySelectorAll('.chg li').forEach(li => li.onclick = () => {
+    const m = badgeMarkers[li.dataset.key];
+    map.setView(JSON.parse(li.dataset.at), 19);
+    if (m) setTimeout(() => m.openPopup(), 300);
+  });
+}
+
+// One line on how the two routes relate, so the reason for a difference is never left to guesswork.
+function compare(a, f) {
+  if (!a || !f || a.error || f.error) return '';
+  const da = a.features[0].properties.distance_m, df = f.features[0].properties.distance_m;
+  const same = JSON.stringify(a.features[0].geometry.coordinates) === JSON.stringify(f.features[0].geometry.coordinates);
+  const bad = f.level_changes.find(c => c.kind === 'no-access');
+  if (bad) return `<div class="compare bad">The 2D route can't be walked: it changes level with no stairs or elevator (✕). ` +
+    `The elevation-aware route ${da > df ? `is ${Math.round(da - df)} m longer because it ` : ''}keeps to real stairs, elevators or one level.</div>`;
+  const lv = fc => fc.features.slice(1).map(p => p.properties.snapped_to.level).join();
+  if (same || (Math.abs(da - df) < 1 && lv(a) === lv(f)))
+    return `<div class="compare">Same route in both modes: this trip doesn't pass anywhere the deck and the street overlap.</div>`;
+  if (lv(a) !== lv(f))
+    return `<div class="compare">The routes differ because they start or end on different levels (see Starts and Ends in each tab).</div>`;
+  return `<div class="compare">The routes differ by ${Math.abs(Math.round(da - df))} m: the elevation-aware network has the illegal deck–street joins removed.</div>`;
+}
+
+const badgeClass = k => k === 'stairs and elevator' ? 'both' : k;
+const badgeMarkers = {};
+// Numbered badges where the route changes level. The 2D route only gets the impossible ones (✕),
+// so the two routes' badges don't pile up on the same stairs.
+function badges(fc, group, which) {
+  for (const c of fc.level_changes) {
+    if (which === 'flat' && c.kind !== 'no-access') continue;
+    const label = c.kind === 'no-access' ? '✕' : c.n;
+    const m = L.marker([c.at[1], c.at[0]], { pane: 'badges', icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15],
+        html: `<div class="badge ${badgeClass(c.kind)}">${label}</div>` }) })
+      .bindPopup(`<b>${which === 'flat' ? '2D route' : 'Elevation-aware route'}, ${c.kind === 'no-access' ? 'impossible step' : 'step ' + c.n}</b><br>${esc(c.text)}` +
+        `<br><span style="color:#666">at ${c.at_m} m${c.access_point ? ' · ' + esc(c.access_point) : ''}${c.way_ids.length ? ' · OSM ways ' + esc(c.way_ids.join(', ')) : ''}${c.node ? ' · node ' + c.node : ''}</span>`)
+      .addTo(group);
+    badgeMarkers[which + c.n] = m;
+  }
+}
+
+function draw(fc, group, style) {
+  const [line, o, d] = fc.features;
+  L.geoJSON(line, { pane: 'routes', style }).addTo(group);
+  for (const p of [o, d]) {
+    const [lon, lat] = p.geometry.coordinates, pr = p.properties;
+    if (pr.moved_m > 0.5)  // from the exact pin to where the route joins the path
+      L.polyline([pr.given, [lat, lon]], { pane: 'routes', color: style.color, weight: 2, opacity: .8, dashArray: '2 4' }).addTo(group);
+    L.circleMarker([lat, lon], { pane: 'routes', radius: 5, color: style.color, weight: 2, fillColor: '#fff', fillOpacity: 1 })
+      .bindTooltip(`${pr.role === 'origin' ? 'Route starts' : 'Route ends'} on a <b>${levelWord[pr.snapped_to.level] || '?'}</b> way${pr.snapped_to.name ? ' (' + esc(pr.snapped_to.name) + ')' : ''}, ${pr.moved_m} m from the pin`)
+      .addTo(group);
+  }
+}
+
+function card(which, fc) {
+  const [line, o, d] = fc.features;
+  const end = p => {
+    const role = p.role === 'origin' ? 'Start' : 'End';
+    let extra = '';
+    if (which === 'aware') {
+      if (p.level_source === 'request' && st.levelBy[p.role] === 'user')
+        extra = `<br><span class="muted small">${role} set to the ${levelWord[p.level]}.</span> <button class="switch" data-end="${p.role}" data-level="auto">Use the nearest path</button>`;
+      else if (p.also_near && p.also_near.length)
+        extra = p.also_near.map(a => `<br><span class="muted small">The ${levelWord[a.level] || a.level}${a.name ? ' (' + esc(a.name) + ')' : ''} is also ${a.distance_m} m away.</span>
+          <button class="switch" data-end="${p.role}" data-level="${a.level}">${role} on the ${levelWord[a.level] || a.level} instead</button>`).join('');
+    }
+    return `${lvl(p.snapped_to.level)} ${esc(p.snapped_to.name || '')} <span class="muted">· ${p.moved_m} m from pin</span>${extra}`;
+  };
+  const steps = fc.instructions.map(s => `<li>${esc(s.text)} <span class="muted">(${Math.round(s.distance_m)} m)</span></li>`).join('');
+  const changes = fc.level_changes.length ? `<div class="sub-h">Level changes</div><ul class="chg">` + fc.level_changes.map(c =>
+    `<li class="${c.kind === 'no-access' ? 'bad' : ''}" data-key="${which}${c.n}" data-at="${esc(JSON.stringify([c.at[1], c.at[0]]))}">
+       <span class="badge ${badgeClass(c.kind)}">${c.kind === 'no-access' ? '✕' : c.n}</span>
+       <span>${esc(c.text)}<small>at ${c.at_m} m${c.access_point ? ' · ' + esc(c.access_point) : ''} · click to zoom</small></span></li>`).join('') + '</ul>'
+    : `<div class="sub-h">Level changes</div><p class="small muted" style="margin:4px 0 0">None: the route stays on one level.</p>`;
+  return `<div class="res">
+    <dl class="kv"><dt>Starts</dt><dd>${end(o.properties)}</dd><dt>Ends</dt><dd>${end(d.properties)}</dd></dl>
+    ${changes}
+    <div class="sub-h">Turn by turn (from ORS)</div>
+    <ol>${steps}</ol>
+    ${fc.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
+  </div>`;
+}
+
+showInputs();
+</script>
+</body>
+</html>
