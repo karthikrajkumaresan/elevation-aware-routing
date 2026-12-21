@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spike: 2D vs elevation-aware routes on real OSM data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1c1e22;--muted:#5f6672;--line:#e2e0d8;
+    --foot:#c9c6bd;--road:#a9a59b;--deck:#2f8a5f;--stairs:#e08a12;--elev:#7a4fd0;--bad:#d03b2a;--good:#2563c9;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+  header,main{max-width:1240px;margin:0 auto;padding:0 24px}
+  header{padding-top:40px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+  header p{color:var(--muted);max-width:820px;margin:6px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 4px;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:18px;height:5px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .legend .dot{width:10px;height:10px;border-radius:50%}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+  h2{font-size:19px;margin:0 0 6px}
+  .note{color:var(--ink);margin:4px 0 14px;max-width:980px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.pair{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfaf7}
+  .panel h3{margin:0;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+  .panel h3 .tag{font-weight:500;color:var(--muted)}
+  .panel.base h3{background:#fdf0ee}.panel.aware h3{background:#edf3fc}
+  svg.map{width:100%;height:380px;display:block;cursor:grab;touch-action:none}
+  .strip{display:flex;height:16px;margin:10px 14px 4px;border-radius:4px;overflow:hidden}
+  .strip div{height:100%}
+  .striplab{font-size:12px;color:var(--muted);margin:0 14px 8px}
+  ol{margin:6px 14px 12px 32px;padding:0;font-size:13px}
+  ol li{margin:2px 0}
+  .cues{margin:0 14px 12px;padding:10px 12px;border-radius:8px;background:#1c1e22;color:#ece8dc;font:13px/1.6 "IBM Plex Mono",monospace}
+  .cues.none{background:#f0eee7;color:var(--muted)}
+  .warn{color:var(--bad);font-weight:600}
+  .ok{color:var(--good);font-weight:600}
+  .sub{font-size:12px;color:var(--muted);margin:0 14px 6px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#faf9f5}
+  code{font:12px "IBM Plex Mono",monospace;background:#f0eee7;padding:1px 4px;border-radius:4px}
+  .hint{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>2D routing vs elevation-aware routing, on real data</h1>
+  <p>Throwaway prototype (spike) to make the design decisions concrete. Both columns use the <b>same stock ORS v10.2.0 engine</b> on the <b>same OSM extract</b> (Overpass, 2026-12-21). The only differences on the right:</p>
+  <p>① the extract was preprocessed: illegal deck↔ground joins cut, orphan elevators linked; ② start and end points were snapped to the intended level (street unless the test says "deck"); ③ segment classes and the cue list are a <i>draft</i> to show the idea.</p>
+  <div class="legend">
+    <span><i style="background:var(--foot)"></i>footway / sidewalk</span>
+    <span><i style="background:var(--road)"></i>road</span>
+    <span><i style="background:var(--deck)"></i>elevated (bridge / layer ≥ 1)</span>
+    <span><i style="background:var(--stairs)"></i>stairs</span>
+    <span><i style="background:var(--elev)"></i>elevator link added</span>
+    <span style="color:var(--bad)">✕ join cut by preprocessor</span>
+    <span><i class="dot" style="background:#fff;border:2px solid var(--ink)"></i>requested point</span>
+    <span><i class="dot" style="background:var(--ink)"></i>where the router actually started/ended</span>
+  </div>
+  <p class="hint">Maps: drag to pan, Ctrl/⌘ + scroll (or pinch) to zoom; both panels move together. No map tiles, only the OSM ways themselves.</p>
+</header>
+<main id="main"></main>
+<main>
+  <section>
+    <h2>What the preprocessor cut (all 25 joins), for review</h2>
+    <p class="note">The rule: a node shared by an elevated way (<code>bridge</code> or <code>layer ≥ 1</code>) and a ground way is cut, unless stairs, an elevator or a ramp meet there, or it's a bridge end meeting a street end to end. The two 10th Avenue cuts are the real error. Several others are probably <b>wrong cuts</b> where the "elevated" structure is level with the ground beside it: Brooklyn Heights Promenade, Hudson Yards plaza, the High Line's north end. That's why decision 2 includes a reviewed overrides file.</p>
+    <table id="cuts"><tr><th>Node</th><th>Elevated side</th><th>Ground side</th><th>Location</th></tr></table>
+  </section>
+</main>
+<script>
+const D=/*__DATA__*/null;
+const COL={foot:"#c9c6bd",road:"#a9a59b",deck:"#2f8a5f",stairs:"#e08a12",connector:"#e08a12"};
+const SEG={"street":"#8d8a82","street (roadway)":"#5f5c55","elevated-path":"#2f8a5f","bridge":"#7a4fd0","stairs":"#e08a12","elevator":"#7a4fd0","ramp":"#c9a227","underpass":"#444","unknown":"#ddd"};
+const SEGLAB={"street (roadway)":"road"};
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function proj(lat0){const k=Math.cos(lat0*Math.PI/180)*111320;return (lat,lon)=>[lon*k,-lat*111320]}
+
+function bboxOf(t){let la=[],lo=[];const add=(a,b)=>{la.push(a);lo.push(b)};
+  add(...t.origin);add(...t.destination);
+  for(const m of ["baseline","aware"]) for(const s of t[m].segments) for(const c of s.coords) add(c[1],c[0]);
+  return [Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo)]}
+
+function drawMap(svg,t,mode,P,vb){
+  svg.setAttribute("viewBox",vb.join(" "));
+  const g=el("g",{},svg);
+  const [s,w,n,e]=[vb.box[0]-0.004,vb.box[1]-0.005,vb.box[2]+0.004,vb.box[3]+0.005];
+  const order=["road","foot","deck","stairs","connector"];
+  for(const cls of order) for(const [c,pts] of D.bg){ if(c!==cls)continue;
+    if(!pts.some(p=>p[0]>s&&p[0]<n&&p[1]>w&&p[1]<e))continue;
+    el("polyline",{points:pts.map(p=>P(p[0],p[1]).join(",")).join(" "),fill:"none",stroke:COL[c],
+      "stroke-width":c==="road"?3:c==="deck"?4.5:c==="stairs"?4:1.6,"stroke-linecap":"round","stroke-linejoin":"round",opacity:c==="deck"?.55:1},g)}
+  if(mode==="aware") for(const pts of D.links)
+    el("polyline",{points:pts.map(p=>P(p[0],p[1]).join(",")).join(" "),stroke:"#7a4fd0","stroke-width":4,"stroke-dasharray":"3 2",fill:"none"},g);
+  const r=t[mode];
+  for(const sg of r.segments){
+    el("polyline",{points:sg.coords.map(c=>P(c[1],c[0]).join(",")).join(" "),fill:"none",stroke:"#fff","stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+    el("polyline",{points:sg.coords.map(c=>P(c[1],c[0]).join(",")).join(" "),fill:"none",stroke:mode==="baseline"?"#d03b2a":"#2563c9","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.9},g)}
+  if(mode==="aware") for(const c of D.cuts){ if(c.lat<s||c.lat>n||c.lon<w||c.lon>e)continue;
+    const [x,y]=P(c.lat,c.lon); el("path",{d:`M${x-6},${y-6}L${x+6},${y+6}M${x-6},${y+6}L${x+6},${y-6}`,stroke:"#d03b2a","stroke-width":3},g)}
+  if(mode==="baseline") for(const j of r.jumps){const [x,y]=P(j.at[1],j.at[0]);
+    el("circle",{cx:x,cy:y,r:11,fill:"none",stroke:"#d03b2a","stroke-width":3},g)}
+  const ends=[[t.origin,r.start,"A"],[t.destination,r.end,"B"]];
+  for(const [req,act,lab] of ends){const [x1,y1]=P(req[0],req[1]),[x2,y2]=P(act[1],act[0]);
+    el("line",{x1,y1,x2,y2,stroke:"#1c1e22","stroke-width":1.5,"stroke-dasharray":"3 2"},g);
+    el("circle",{cx:x1,cy:y1,r:7,fill:"#fff",stroke:"#1c1e22","stroke-width":2.5},g);
+    el("circle",{cx:x2,cy:y2,r:4.5,fill:"#1c1e22"},g);
+    const tx=el("text",{x:x1+10,y:y1-8,"font-size":15,"font-weight":700,"font-family":"IBM Plex Sans, sans-serif",fill:"#1c1e22",stroke:"#fff","stroke-width":4,"paint-order":"stroke"},g);tx.textContent=lab}
+}
+
+function attachZoom(svgs){let vb=svgs[0].getAttribute("viewBox").split(" ").map(Number),drag=null;
+  const set=()=>svgs.forEach(s=>s.setAttribute("viewBox",vb.join(" ")));
+  svgs.forEach(svg=>{
+    svg.addEventListener("wheel",ev=>{if(!(ev.ctrlKey||ev.metaKey))return;ev.preventDefault();const r=svg.getBoundingClientRect();
+      const fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height,k=ev.deltaY>0?1.15:1/1.15;
+      const nw=vb[2]*k,nh=vb[3]*k;vb=[vb[0]+(vb[2]-nw)*fx,vb[1]+(vb[3]-nh)*fy,nw,nh];set()},{passive:false});
+    svg.addEventListener("pointerdown",ev=>{drag=[ev.clientX,ev.clientY,svg.getBoundingClientRect()];svg.setPointerCapture(ev.pointerId)});
+    svg.addEventListener("pointermove",ev=>{if(!drag)return;const [x0,y0,r]=drag;
+      const sc=Math.max(vb[2]/r.width,vb[3]/r.height);vb=[vb[0]-(ev.clientX-x0)*sc,vb[1]-(ev.clientY-y0)*sc,vb[2],vb[3]];drag=[ev.clientX,ev.clientY,r];set()});
+    svg.addEventListener("pointerup",()=>drag=null)})}
+
+function strip(r){const tot=r.segments.reduce((a,s)=>a+Math.max(s.length_m,1),0);
+  return `<div class="strip">${r.segments.map(s=>`<div title="${s.class} ${s.name} ${s.length_m} m" style="width:${100*Math.max(s.length_m,1)/tot}%;background:${SEG[s.class]||"#ccc"}"></div>`).join("")}</div>
+  <div class="striplab">${r.segments.filter(s=>s.length_m>=3).map(s=>`<span style="color:${SEG[s.class]}">■</span> ${SEGLAB[s.class]||s.class}${s.name?" · "+s.name:""} ${s.length_m} m`).join(" &nbsp; ")}</div>`}
+
+const main=document.getElementById("main");
+for(const t of D.tests){
+  const box=bboxOf(t);const lat0=(box[0]+box[2])/2;const P=proj(lat0);
+  const [x0,y0]=P(box[2],box[1]),[x1,y1]=P(box[0],box[3]);const m=Math.max(60,(x1-x0)*.12,(y1-y0)*.12);
+  let w=x1-x0+2*m,h=y1-y0+2*m,vx,vy;const ar=1.55;
+  if(w/h<ar){const nw=h*ar;vx=x0-m-(nw-w)/2;vy=y0-m;w=nw}else{const nh=w/ar;vx=x0-m;vy=y0-m-(nh-h)/2;h=nh}
+  const vb=[vx,vy,w,h];vb.box=box;
+  const b=t.baseline,a=t.aware;
+  const sec=document.createElement("section");
+  const snapTxt=r=>r.snap?`snapped to way ${r.snap[0].way} (${r.snap[0].dist_m} m) / ${r.snap[1].way} (${r.snap[1].dist_m} m), level: ${t.levels.join(" → ")}`:"";
+  sec.innerHTML=`<h2>${t.name}</h2><p class="note">${D.notes[t.key]||""}</p>
+   <div class="pair">
+    <div class="panel base"><h3>Standard 2D (stock ORS, raw data) <span class="tag">${b.distance_m} m · ${b.jumps.length?`<span class="warn">${b.jumps.length} level jump${b.jumps.length>1?"s":""} without stairs</span>`:`<span class="ok">no level jumps</span>`}</span></h3>
+      <svg class="map"></svg>${strip(b)}
+      <div class="sub">ORS instructions</div><ol>${b.instructions.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+    <div class="panel aware"><h3>Elevation-aware (spike) <span class="tag">${a.distance_m} m · ${a.jumps.length?`<span class="warn">${a.jumps.length} flagged</span>`:`<span class="ok">no level jumps</span>`}</span></h3>
+      <svg class="map"></svg>${strip(a)}
+      <div class="sub">${snapTxt(a)}</div>
+      <div class="sub">Draft level-change cues (decision 4 will shape these)</div>
+      <div class="cues ${a.draft_cues.length?"":"none"}">${a.draft_cues.length?a.draft_cues.map(c=>"▸ "+c).join("<br>"):"no level changes on this route"}</div>
+      <div class="sub">ORS instructions</div><ol>${a.instructions.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+   </div>`;
+  main.appendChild(sec);
+  const svgs=sec.querySelectorAll("svg.map");
+  drawMap(svgs[0],t,"baseline",P,vb);drawMap(svgs[1],t,"aware",P,vb);attachZoom([...svgs]);
+}
+const tb=document.getElementById("cuts");
+for(const c of D.cuts){const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${c.node}</td><td>${c.elev.join("<br>")}</td><td>${c.ground.join("<br>")}</td><td>${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}</td>`;tb.appendChild(tr)}
+</script>
+</body>
+</html>

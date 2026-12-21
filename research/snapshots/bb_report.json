@@ -1,0 +1,1172 @@
+{
+ "source": "osm/bb_net.json",
+ "osm_base": "2026-12-21T03:11:46Z",
+ "seed": [
+  375157261,
+  439842769,
+  439842776,
+  439842780,
+  439842783,
+  439842787,
+  439842790,
+  808611022,
+  808611023,
+  808611024,
+  808611029,
+  808611039,
+  808611044,
+  931223087,
+  1054775899,
+  1054775900,
+  1255692945,
+  1256165013,
+  1256343853
+ ],
+ "deck": [
+  {
+   "id": 375157261,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842769,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842776,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842780,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842783,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842787,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 439842790,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "4",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611022,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611023,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611024,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611029,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611039,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 808611044,
+   "name": "Brooklyn Bridge Promenade",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 931223087,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1054775899,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1054775900,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1255692945,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1256165013,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1256343853,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "highway": "cycleway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "no",
+   "access": null,
+   "opening_hours": null
+  }
+ ],
+ "attachments": [
+  {
+   "node": 1272541016,
+   "way": 40534362,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.700841,
+   "lon": -73.9902223
+  },
+  {
+   "node": 1754510914,
+   "way": 808611045,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7022622,
+   "lon": -73.9920484
+  },
+  {
+   "node": 5282235164,
+   "way": 808611019,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7091249,
+   "lon": -74.00066
+  },
+  {
+   "node": 7161632395,
+   "way": 808611028,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7005369,
+   "lon": -73.9898579
+  },
+  {
+   "node": 7561173747,
+   "way": 808611019,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7093524,
+   "lon": -74.0009538
+  },
+  {
+   "node": 7561173752,
+   "way": 432550260,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.700842,
+   "lon": -73.9902766
+  },
+  {
+   "node": 7561173755,
+   "way": 808611028,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7006687,
+   "lon": -73.9900426
+  },
+  {
+   "node": 7561173759,
+   "way": 46177118,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7004026,
+   "lon": -73.9896384
+  },
+  {
+   "node": 7561173765,
+   "way": 432550260,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7011434,
+   "lon": -73.9906384
+  },
+  {
+   "node": 7561173768,
+   "way": 808611040,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7013126,
+   "lon": -73.9908469
+  },
+  {
+   "node": 7561173771,
+   "way": 808611045,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7017617,
+   "lon": -73.9914078
+  },
+  {
+   "node": 7561173772,
+   "way": 808611040,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7016084,
+   "lon": -73.9912218
+  },
+  {
+   "node": 8866501413,
+   "way": 958254533,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7004528,
+   "lon": -73.989635
+  },
+  {
+   "node": 8866501414,
+   "way": 1255692946,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7008392,
+   "lon": -73.990159
+  },
+  {
+   "node": 8866501415,
+   "way": 1255692944,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7013804,
+   "lon": -73.9908448
+  },
+  {
+   "node": 8866501416,
+   "way": 1255692943,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7017581,
+   "lon": -73.9913267
+  },
+  {
+   "node": 8866504917,
+   "way": 1255692943,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7022875,
+   "lon": -73.9920134
+  },
+  {
+   "node": 8866504920,
+   "way": 1242297501,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7091479,
+   "lon": -74.0006285
+  },
+  {
+   "node": 8866504936,
+   "way": 1256165014,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7006029,
+   "lon": -73.9898547
+  },
+  {
+   "node": 11543856240,
+   "way": 1242297501,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7093747,
+   "lon": -74.0009135
+  },
+  {
+   "node": 11673037043,
+   "way": 1255692944,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7016046,
+   "lon": -73.991127
+  },
+  {
+   "node": 11673037044,
+   "way": 1255692946,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7012107,
+   "lon": -73.9906365
+  },
+  {
+   "node": 11678027431,
+   "way": 1256165014,
+   "highway": "cycleway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Bicycle Path",
+   "conveying": null,
+   "lat": 40.7006661,
+   "lon": -73.9899366
+  },
+  {
+   "node": 11678027432,
+   "way": 1256165015,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "Brooklyn Bridge Promenade",
+   "conveying": null,
+   "lat": 40.7006675,
+   "lon": -73.9899916
+  }
+ ],
+ "elevators": [
+  {
+   "node": 6562836986,
+   "tags": {
+    "highway": "elevator",
+    "source": "Mapbox"
+   },
+   "on_deck": false,
+   "ways": [
+    1257062055,
+    1257062060
+   ]
+  }
+ ],
+ "crossings": [
+  {
+   "deck_way": 375157261,
+   "other_way": 1257061996,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1256165013,
+   "other_way": 957048347,
+   "highway": "secondary",
+   "name": "Prospect Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1256165013,
+   "other_way": 1153282558,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1256165013,
+   "other_way": 1255802470,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1256343853,
+   "other_way": 1255695324,
+   "highway": "motorway",
+   "name": "Brooklyn\u2013Queens Expressway",
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1256343853,
+   "other_way": 1256342939,
+   "highway": "motorway",
+   "name": "Brooklyn\u2013Queens Expressway",
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 5672337,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 25561967,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 32922459,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 32935108,
+   "highway": "motorway",
+   "name": "FDR Drive",
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 46224855,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 221694589,
+   "highway": "tertiary",
+   "name": "Front Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 533472710,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 890862850,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1188140004,
+   "highway": "cycleway",
+   "name": "East River Greenway",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1197500821,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1198651619,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1198651622,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1255692914,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1255802451,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165030,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165031,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165032,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165035,
+   "highway": "residential",
+   "name": "Dock Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165050,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165052,
+   "highway": "residential",
+   "name": "Water Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1256165054,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1257061996,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1257062007,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1329363281,
+   "highway": "primary",
+   "name": "South Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 931223087,
+   "other_way": 1329580351,
+   "highway": "motorway",
+   "name": "FDR Drive",
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611022,
+   "other_way": 25562090,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611023,
+   "other_way": 957048347,
+   "highway": "secondary",
+   "name": "Prospect Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611023,
+   "other_way": 1153282558,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611023,
+   "other_way": 1255802470,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611024,
+   "other_way": 957048347,
+   "highway": "secondary",
+   "name": "Prospect Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611024,
+   "other_way": 1153282558,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611024,
+   "other_way": 1255802470,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 221694589,
+   "highway": "tertiary",
+   "name": "Front Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1198651619,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1255692914,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1255802451,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165032,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165033,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165034,
+   "highway": "residential",
+   "name": "Dock Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165050,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165052,
+   "highway": "residential",
+   "name": "Water Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1256165054,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1257062007,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842769,
+   "other_way": 1390106488,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611029,
+   "other_way": 1015701538,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611029,
+   "other_way": 1256175364,
+   "highway": "unclassified",
+   "name": "Cadman Plaza East",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611029,
+   "other_way": 1256175368,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1054775899,
+   "other_way": 25562090,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1054775900,
+   "other_way": 1015701538,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1054775900,
+   "other_way": 1256175364,
+   "highway": "unclassified",
+   "name": "Cadman Plaza East",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1054775900,
+   "other_way": 1256175368,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842780,
+   "other_way": 1198651622,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842787,
+   "other_way": 1198651622,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611044,
+   "other_way": 1255695324,
+   "highway": "motorway",
+   "name": "Brooklyn\u2013Queens Expressway",
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 808611044,
+   "other_way": 1256342939,
+   "highway": "motorway",
+   "name": "Brooklyn\u2013Queens Expressway",
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 5672337,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 25561967,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 32922459,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 32935108,
+   "highway": "motorway",
+   "name": "FDR Drive",
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 46224855,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 533472710,
+   "highway": "motorway_link",
+   "name": null,
+   "layer": "2",
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 890862850,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 1188140004,
+   "highway": "cycleway",
+   "name": "East River Greenway",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 1329363281,
+   "highway": "primary",
+   "name": "South Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 439842790,
+   "other_way": 1329580351,
+   "highway": "motorway",
+   "name": "FDR Drive",
+   "layer": "1",
+   "tunnel": null
+  }
+ ]
+}

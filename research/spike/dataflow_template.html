@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the data flows: one trip (T2), step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f6f5f1;--card:#fff;--ink:#1c1e22;--muted:#5f6672;--line:#e2e0d8;--osm:#2f8a5f;--ors:#c2410c;--ours:#2563c9;--api:#7a4fd0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px 80px}
+  header{padding:40px 0 8px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:20px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+  h2 .n{font:600 13px "IBM Plex Mono",monospace;color:#fff;border-radius:6px;padding:2px 8px}
+  h3{font-size:15px;margin:18px 0 4px}
+  p{margin:8px 0;max-width:860px}
+  .muted{color:var(--muted)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0}
+  .n.osm{background:var(--osm)} .n.ors{background:var(--ors)} .n.ours{background:var(--ours)} .n.api{background:var(--api)}
+  pre{background:#1c1e22;color:#e9e6dc;font:12.5px/1.5 "IBM Plex Mono",monospace;padding:14px 16px;border-radius:10px;overflow:auto;max-height:440px;margin:8px 0}
+  pre mark{background:#f5c542;color:#1c1e22;border-radius:3px;padding:0 2px}
+  pre.sh{color:#b9f6ca}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .say{border-radius:10px;padding:10px 14px;background:#f7f5ef;border:1px solid var(--line);font-size:14.5px}
+  .say b{display:block;margin-bottom:2px}
+  ul{margin:6px 0 6px 20px;padding:0} li{margin:3px 0}
+  code{font:13px "IBM Plex Mono",monospace;background:#f0eee7;padding:1px 5px;border-radius:4px}
+  svg{width:100%;height:auto;display:block}
+  .tag{font:600 11px "IBM Plex Mono",monospace;padding:2px 7px;border-radius:5px;color:#fff;vertical-align:middle}
+  .real{background:#2f8a5f}.proposed{background:#7a4fd0}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>How the data flows: one trip, step by step</h1>
+  <p>Trip <b>T2</b>: you're on the pavement at 10th Avenue &amp; 17th Street, under the High Line, walking a few blocks north. Every JSON block below is <span class="tag real">REAL</span>, captured from the actual servers on 2026-12-21, except the last section, which is a <span class="tag proposed">PROPOSED</span> shape for our own API. Yellow highlights mark the lines that matter.</p>
+</header>
+
+<section>
+  <h2>The big picture: who is "us" and who is "them"</h2>
+  <svg viewBox="0 0 1000 330" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="14">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5f6672"/></marker></defs>
+    <rect x="10" y="125" width="170" height="80" rx="10" fill="#e8f3ec" stroke="#2f8a5f" stroke-width="2"/>
+    <text x="95" y="155" text-anchor="middle" font-weight="700">OpenStreetMap</text>
+    <text x="95" y="175" text-anchor="middle" fill="#5f6672">volunteer map data</text>
+    <text x="95" y="193" text-anchor="middle" fill="#5f6672">(download once)</text>
+
+    <rect x="250" y="40" width="190" height="70" rx="10" fill="#fff" stroke="#5f6672" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="345" y="70" text-anchor="middle" font-weight="600">raw map file</text><text x="345" y="90" text-anchor="middle" fill="#5f6672">area.osm.pbf</text>
+    <rect x="250" y="220" width="190" height="70" rx="10" fill="#eef3fc" stroke="#2563c9" stroke-width="2"/>
+    <text x="345" y="246" text-anchor="middle" font-weight="700">OUR fixer</text><text x="345" y="266" text-anchor="middle" fill="#5f6672">cuts fake joins → fixed file</text>
+
+    <rect x="510" y="40" width="200" height="70" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="610" y="68" text-anchor="middle" font-weight="700">ORS server #1</text><text x="610" y="88" text-anchor="middle" fill="#5f6672">"2D" · port 8082</text>
+    <rect x="510" y="220" width="200" height="70" rx="10" fill="#fdf0ea" stroke="#c2410c" stroke-width="2"/>
+    <text x="610" y="248" text-anchor="middle" font-weight="700">ORS server #2</text><text x="610" y="268" text-anchor="middle" fill="#5f6672">same software · port 8083</text>
+
+    <rect x="780" y="125" width="210" height="80" rx="10" fill="#f3effc" stroke="#7a4fd0" stroke-width="2"/>
+    <text x="885" y="153" text-anchor="middle" font-weight="700">OUR API (to build)</text>
+    <text x="885" y="173" text-anchor="middle" fill="#5f6672">snap · ask ORS · classify</text><text x="885" y="191" text-anchor="middle" fill="#5f6672">· cues · reply to the app</text>
+
+    <path d="M180,150 L248,85" stroke="#5f6672" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <path d="M180,180 L248,245" stroke="#5f6672" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <path d="M440,75 L508,75" stroke="#5f6672" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M440,255 L508,255" stroke="#5f6672" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M710,75 C760,75 760,140 778,150" stroke="#5f6672" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <path d="M710,255 C760,255 760,190 778,180" stroke="#5f6672" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <text x="345" y="20" text-anchor="middle" fill="#5f6672" font-size="13">loaded once when the server starts ↓</text>
+    <text x="885" y="235" text-anchor="middle" fill="#5f6672" font-size="13">← app asks "route from A to B"</text>
+    <text x="885" y="253" text-anchor="middle" fill="#5f6672" font-size="13">mode = 2d or elevation-aware</text>
+  </svg>
+  <div class="grid">
+    <div class="say"><b>"Their" server = ORS</b>OpenRouteService is free, open-source routing software (made by HeiGIT, Heidelberg). We don't call anyone's website: we run <i>our own copy</i> in Docker on this laptop. We run it twice: once loaded with the raw map, once with the fixed map. We never change its code.</div>
+    <div class="say"><b>"Our" server = the Python API</b>Not built yet. Today it's a few scripts (<code>research/spike/</code>). It sits between the app and ORS: it fixes the map before ORS loads it, places your start point on the right level, asks ORS for the route, then labels each piece (street / stairs / deck) and writes the spoken cues.</div>
+  </div>
+</section>
+
+<section class="osm">
+  <h2><span class="n osm">1</span> The raw map data from OpenStreetMap <span class="tag real">REAL</span></h2>
+  <p>OSM stores the world as <b>nodes</b> (points with an ID and a lat/lon) and <b>ways</b> (lists of node IDs, plus descriptive <b>tags</b>). Two ways are connected only if they list the <i>same node ID</i>. This is what we downloaded (Overpass API, JSON format):</p>
+  <div class="grid">
+    <div><h3>A patch of the High Line deck (way 277945780)</h3>{{osm_deck}}
+      <p class="muted">Tags say: a pedestrian <code>area</code>, raised (<code>layer 2</code>), wooden surface. No name and no <code>bridge</code> tag. Its outline is a ring of node IDs; two of them are highlighted.</p></div>
+    <div><h3>10th Avenue, the road underneath (way 194923800)</h3>{{osm_10th}}
+      <p class="muted">Its node list contains the <b>same two IDs</b>. To any router that means "you can step from the deck patch onto the avenue here". In reality it's two storeys down. This is the mapping mistake.</p></div>
+  </div>
+  <h3>For comparison: a correctly mapped High Line piece (way 1501251547)</h3>{{osm_hl}}
+  <p class="muted">Named, <code>bridge=viaduct</code>, <code>layer=2</code>, and it shares no node with 10th Avenue.</p>
+</section>
+
+<section class="ors">
+  <h2><span class="n ors">2</span> What we send to ORS #1 (the "2D" one) <span class="tag real">REAL</span></h2>
+  <p>A plain HTTP request: "walking route between these two points". Note ORS wants <b>[longitude, latitude]</b>, the reverse of how we usually say coordinates.</p>
+  {{curl_b}}
+  <h2 style="margin-top:18px"><span class="n ors">3</span> What ORS #1 sends back <span class="tag real">REAL</span></h2>
+  <p>A GeoJSON "FeatureCollection": a standard map format. The parts that matter:</p>
+  <ul>
+    <li><code>geometry.coordinates</code>: the route as a list of [lon, lat] points to draw on a map (22 here; trimmed).</li>
+    <li><code>summary</code>: total distance (metres) and duration (seconds).</li>
+    <li><code>steps</code>: the turn-by-turn instructions. <code>way_points</code> say which stretch of the coordinates each step covers.</li>
+  </ul>
+  {{resp_b}}
+  <div class="say"><b>What it means for the walker</b>ORS moved your start onto the deck ("Head north on High Line", 7 m), then "Turn right onto 10th Avenue" (2 m): the impossible drop through the shared nodes from step 1. Notice what ORS does <i>not</i> return: OSM way IDs, whether a piece is raised, or any elevation. That's why our layer is needed.</div>
+</section>
+
+<section class="ours">
+  <h2><span class="n ours">4</span> What our layer does before asking ORS #2 <span class="tag real">REAL</span></h2>
+  <div class="grid">
+    <div><h3>a) Once, before ORS #2 starts: cut the fake join</h3>{{cut}}
+      <p class="muted">At node 8261123509 the raised deck patch meets a ground road with no stairs, so the deck side gets a <i>new copy</i> of the node (90000000000007). The two ways no longer share an ID, so they're no longer connected. Same for 8261123510. ORS #2 is loaded with this fixed file.</p></div>
+    <div><h3>b) Per request: put the start on the right level</h3>{{snap}}
+      <p class="muted">The app says "this person is on the street", so we search only street-level paths. The nearest is a sidewalk (way 974189985) 9.7 m away, not the deck 8 m away. We move the start point exactly onto that sidewalk. Same for the destination (22.2 m to a sidewalk).</p></div>
+  </div>
+  <h3>c) The request to ORS #2: same format, our corrected points</h3>
+  {{curl_a}}
+  <h3>d) What ORS #2 sends back</h3>
+  {{resp_a}}
+  <div class="say"><b>What it means for the walker</b>"Head northeast" 265 m along the pavement, "Turn right", arrive. 288 m, all at street level. Same engine; it simply got a correct map and a correct starting point.</div>
+</section>
+
+<section class="ours">
+  <h2><span class="n ours">5</span> What our layer works out after ORS replies <span class="tag real">REAL</span></h2>
+  <p>ORS only gives a line and turn instructions. We match each point of that line back to the OSM ways (by coordinates) and label each stretch from its tags. This is how the "level jump" was spotted in the 2D route:</p>
+  {{seg}}
+  <p class="muted">2D: deck (39 m) → road (2 m) → street, with no stairs between. That's flagged as an impossible level change. Elevation-aware: street the whole way.</p>
+</section>
+
+<section class="api">
+  <h2><span class="n api">6</span> What our API would send back to Jaunt's app <span class="tag proposed">PROPOSED</span></h2>
+  <p>Not built yet; the exact shape is decision 5. Filled with T2's real values to show the idea: one response format for both modes, so the app (or the demo viewer) can show them side by side. <code>elevation_profile</code> stays empty until we pick an elevation source (decision 3).</p>
+  <div class="grid">
+    <div><h3>mode = 2d</h3>{{api_b}}</div>
+    <div><h3>mode = elevation-aware</h3>{{api_a}}</div>
+  </div>
+</section>
+</div></body></html>

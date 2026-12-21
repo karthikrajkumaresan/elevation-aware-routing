@@ -1,0 +1,26 @@
+{
+  "node": 8261123509,
+  "lat": 40.7439827,
+  "lon": -74.0068676,
+  "elevated_ways": [
+    {
+      "id": 277945780,
+      "highway": "pedestrian",
+      "name": null,
+      "bridge": null,
+      "layer": "2",
+      "area": "yes"
+    }
+  ],
+  "ground_ways": [
+    {
+      "id": 194923800,
+      "highway": "primary",
+      "name": "10th Avenue",
+      "layer": null,
+      "footway": null,
+      "tunnel": null
+    }
+  ],
+  "new_node_for_elevated": 90000000000007
+}

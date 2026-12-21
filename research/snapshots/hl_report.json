@@ -1,0 +1,2860 @@
+{
+ "source": "osm/hl_net.json",
+ "osm_base": "2026-12-21T03:12:47Z",
+ "seed": [
+  277885758,
+  277885764,
+  277885765,
+  277885766,
+  277885775,
+  277885776,
+  277945772,
+  277945773,
+  277945774,
+  277945775,
+  277945776,
+  277945777,
+  277945778,
+  277945795,
+  277945801,
+  277945802,
+  277945810,
+  277945817,
+  277945818,
+  277951748,
+  277951749,
+  277951750,
+  280480585,
+  309346177,
+  309346178,
+  309346179,
+  309346180,
+  350563861,
+  558490192,
+  1077054294,
+  1077054295,
+  1077054296,
+  1077054297,
+  1168715452,
+  1169896439,
+  1169896440,
+  1234764337,
+  1239166216,
+  1239166217,
+  1239166218,
+  1239197095,
+  1239197097,
+  1239197098,
+  1239197099,
+  1247378841,
+  1275409963,
+  1275409964,
+  1501251547
+ ],
+ "deck": [
+  {
+   "id": 277885758,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885764,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885765,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "covered",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885766,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885771,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885772,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885773,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885774,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885775,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277885776,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945772,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945773,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945774,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945775,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945776,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945777,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945778,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": null,
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945780,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945781,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945787,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945794,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "viaduct",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945795,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945796,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945801,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945802,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945804,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945810,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945817,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277945818,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277951748,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277951749,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 277951750,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "covered",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 280480585,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 304580881,
+   "name": "Coach Passage",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 304580974,
+   "name": "Spur",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 309346177,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 309346178,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 309346179,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 309346180,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 350563861,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 558490192,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1021481784,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1021481785,
+   "name": "Moynihan Connector",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1021760875,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1023817125,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1077054294,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1077054295,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1077054296,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1077054297,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1080012421,
+   "name": "Moynihan Connector",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1168715452,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1169896439,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1169896440,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1184564890,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1185582162,
+   "name": "Spur",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1185582164,
+   "name": "Moynihan Connector",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1203138824,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1234764337,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239145223,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "viaduct",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": "no",
+   "opening_hours": null
+  },
+  {
+   "id": 1239156637,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166205,
+   "name": null,
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166206,
+   "name": null,
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166208,
+   "name": null,
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166216,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166217,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166218,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166223,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239166226,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197064,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "down",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197067,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197068,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197069,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197070,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "down",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197071,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197075,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197076,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197077,
+   "name": null,
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": "down",
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197093,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "viaduct",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197094,
+   "name": null,
+   "highway": "pedestrian",
+   "bridge": "viaduct",
+   "layer": "3",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": null,
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197095,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197097,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197098,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1239197099,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1247378841,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1275409963,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1275409964,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "yes",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  },
+  {
+   "id": 1501251547,
+   "name": "High Line",
+   "highway": "footway",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": null,
+   "ele": null,
+   "foot": "yes",
+   "access": null,
+   "opening_hours": null
+  }
+ ],
+ "attachments": [
+  {
+   "node": 2671667954,
+   "way": 261569309,
+   "highway": "steps",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7459824,
+   "lon": -74.0061081
+  },
+  {
+   "node": 2823299564,
+   "way": 277885759,
+   "highway": "steps",
+   "bridge": null,
+   "layer": "2",
+   "level": null,
+   "incline": "down",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7398195,
+   "lon": -74.0081818
+  },
+  {
+   "node": 2823299590,
+   "way": 277885769,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.742048,
+   "lon": -74.0077875
+  },
+  {
+   "node": 2823300832,
+   "way": 1184565792,
+   "highway": "footway",
+   "bridge": null,
+   "layer": "-1",
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7419164,
+   "lon": -74.0079248
+  },
+  {
+   "node": 2823833444,
+   "way": 350565058,
+   "highway": "steps",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7434083,
+   "lon": -74.00689
+  },
+  {
+   "node": 2823833476,
+   "way": 277945785,
+   "highway": "steps",
+   "bridge": null,
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7447519,
+   "lon": -74.0068821
+  },
+  {
+   "node": 2823833541,
+   "way": 277945800,
+   "highway": "steps",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7481596,
+   "lon": -74.0045594
+  },
+  {
+   "node": 2823833566,
+   "way": 277945803,
+   "highway": "steps",
+   "bridge": null,
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7510282,
+   "lon": -74.0025216
+  },
+  {
+   "node": 2823833582,
+   "way": 277945811,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7523181,
+   "lon": -74.0019438
+  },
+  {
+   "node": 2823833584,
+   "way": 277945814,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7523252,
+   "lon": -74.0018522
+  },
+  {
+   "node": 2840192832,
+   "way": 279829745,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7479572,
+   "lon": -74.0046505
+  },
+  {
+   "node": 2840192833,
+   "way": 279829745,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7480224,
+   "lon": -74.0046206
+  },
+  {
+   "node": 3091410976,
+   "way": 1021760833,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7564282,
+   "lon": -74.0040414
+  },
+  {
+   "node": 4634276417,
+   "way": 469001908,
+   "highway": "steps",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7498987,
+   "lon": -74.0033172
+  },
+  {
+   "node": 5851983199,
+   "way": 1021760834,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "High Line",
+   "conveying": null,
+   "lat": 40.7563174,
+   "lon": -74.0036709
+  },
+  {
+   "node": 8261044787,
+   "way": 1021760833,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7564463,
+   "lon": -74.0040372
+  },
+  {
+   "node": 8261123509,
+   "way": 194923800,
+   "highway": "primary",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "10th Avenue",
+   "conveying": null,
+   "lat": 40.7439827,
+   "lon": -74.0068676
+  },
+  {
+   "node": 8261123510,
+   "way": 194923800,
+   "highway": "primary",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": "10th Avenue",
+   "conveying": null,
+   "lat": 40.7438616,
+   "lon": -74.0069551
+  },
+  {
+   "node": 9421123787,
+   "way": 1021481779,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7523835,
+   "lon": -74.0012151
+  },
+  {
+   "node": 9423680756,
+   "way": 1021760833,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7563214,
+   "lon": -74.0036309
+  },
+  {
+   "node": 9423680756,
+   "way": 1239156642,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7563214,
+   "lon": -74.0036309
+  },
+  {
+   "node": 9423680756,
+   "way": 1239156643,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7563214,
+   "lon": -74.0036309
+  },
+  {
+   "node": 9423680776,
+   "way": 1021760833,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7564121,
+   "lon": -74.0040451
+  },
+  {
+   "node": 9423683428,
+   "way": 1021760838,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7551518,
+   "lon": -74.0026695
+  },
+  {
+   "node": 9423683428,
+   "way": 1201728050,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7551518,
+   "lon": -74.0026695
+  },
+  {
+   "node": 9423683429,
+   "way": 888552357,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7551123,
+   "lon": -74.0026336
+  },
+  {
+   "node": 9423683429,
+   "way": 888552502,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7551123,
+   "lon": -74.0026336
+  },
+  {
+   "node": 9423683635,
+   "way": 1021760874,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": null,
+   "level": null,
+   "incline": "down",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7534875,
+   "lon": -74.0039423
+  },
+  {
+   "node": 11002504778,
+   "way": 1021481781,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.751936,
+   "lon": -74.0007997
+  },
+  {
+   "node": 11153346369,
+   "way": 888552424,
+   "highway": "footway",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7528912,
+   "lon": -74.0022876
+  },
+  {
+   "node": 11461297089,
+   "way": 1234764338,
+   "highway": "steps",
+   "bridge": "yes",
+   "layer": "1",
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7442063,
+   "lon": -74.0070633
+  },
+  {
+   "node": 11511543663,
+   "way": 1239156638,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7562302,
+   "lon": -74.0049706
+  },
+  {
+   "node": 11511554816,
+   "way": 1239156643,
+   "highway": "pedestrian",
+   "bridge": null,
+   "layer": null,
+   "level": null,
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7562639,
+   "lon": -74.0050477
+  },
+  {
+   "node": 11511635693,
+   "way": 1239166207,
+   "highway": "steps",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7537018,
+   "lon": -74.0043667
+  },
+  {
+   "node": 11511635694,
+   "way": 1239166207,
+   "highway": "steps",
+   "bridge": "viaduct",
+   "layer": "2",
+   "level": null,
+   "incline": "up",
+   "name": null,
+   "conveying": null,
+   "lat": 40.7537107,
+   "lon": -74.0043604
+  },
+  {
+   "node": 11842373510,
+   "way": 1275409962,
+   "highway": "elevator",
+   "bridge": null,
+   "layer": null,
+   "level": "1;4",
+   "incline": null,
+   "name": null,
+   "conveying": null,
+   "lat": 40.7396666,
+   "lon": -74.0083597
+  }
+ ],
+ "elevators": [
+  {
+   "node": 402612886,
+   "tags": {
+    "description": "all A,C,E,L trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   },
+   "on_deck": false,
+   "ways": []
+  },
+  {
+   "node": 2823300832,
+   "tags": {
+    "highway": "elevator",
+    "level": "1;3"
+   },
+   "on_deck": true,
+   "ways": [
+    277885775,
+    1184565792
+   ]
+  },
+  {
+   "node": 2823833584,
+   "tags": {
+    "access": "yes",
+    "highway": "elevator",
+    "name": "30th Street Southwest",
+    "wheelchair": "yes"
+   },
+   "on_deck": true,
+   "ways": [
+    277945810,
+    277945814
+   ]
+  },
+  {
+   "node": 5208498559,
+   "tags": {
+    "access": "yes",
+    "highway": "elevator",
+    "level": "1;3",
+    "wheelchair": "yes"
+   },
+   "on_deck": false,
+   "ways": []
+  },
+  {
+   "node": 5208498560,
+   "tags": {
+    "access": "yes",
+    "highway": "elevator",
+    "level": "1;3",
+    "wheelchair": "yes"
+   },
+   "on_deck": false,
+   "ways": []
+  },
+  {
+   "node": 7668123468,
+   "tags": {
+    "access": "yes",
+    "description": "all 7,<7> trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   },
+   "on_deck": false,
+   "ways": [
+    1102914392
+   ]
+  },
+  {
+   "node": 11136536202,
+   "tags": {
+    "access": "private",
+    "highway": "elevator",
+    "wheelchair": "yes"
+   },
+   "on_deck": false,
+   "ways": [
+    1201126537
+   ]
+  }
+ ],
+ "crossings": [
+  {
+   "deck_way": 350563861,
+   "other_way": 5669643,
+   "highway": "unclassified",
+   "name": "West 20th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 5670247,
+   "highway": "unclassified",
+   "name": "West 22nd Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 22904055,
+   "highway": "unclassified",
+   "name": "West 24th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 22914180,
+   "highway": "unclassified",
+   "name": "West 21st Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 22914182,
+   "highway": "residential",
+   "name": "West 19th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 116672333,
+   "highway": "secondary",
+   "name": "West 23rd Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964119,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964120,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964121,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964123,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964124,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111964125,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111971939,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1111971941,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1219423384,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1219423385,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1219423386,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 350563861,
+   "other_way": 1219423387,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1234764337,
+   "other_way": 1234764335,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1234764337,
+   "other_way": 1234764336,
+   "highway": "steps",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 22916379,
+   "highway": "residential",
+   "name": "West 27th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 711147864,
+   "highway": "unclassified",
+   "name": "West 29th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 733171369,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 888552487,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 888695639,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1219423388,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1239241149,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1239241160,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1312941707,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1427725984,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 558490192,
+   "other_way": 1523228635,
+   "highway": "residential",
+   "name": "West 28th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582162,
+   "other_way": 708353367,
+   "highway": "primary",
+   "name": "West 30th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582162,
+   "other_way": 1021481768,
+   "highway": "primary",
+   "name": "10th Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582162,
+   "other_way": 1021481771,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582162,
+   "other_way": 1021481772,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582162,
+   "other_way": 1111770820,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582164,
+   "other_way": 1111770820,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582164,
+   "other_way": 1203138870,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1185582164,
+   "other_way": 1203138885,
+   "highway": "secondary",
+   "name": "West 30th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 5670275,
+   "highway": "secondary",
+   "name": "Dyer Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 46490537,
+   "highway": "tertiary",
+   "name": "West 31st Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 500182595,
+   "highway": "secondary",
+   "name": "Dyer Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 1111770819,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 1184564593,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 1558816622,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1080012421,
+   "other_way": 1558816627,
+   "highway": "secondary",
+   "name": "Dyer Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1184564890,
+   "other_way": 888552497,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1184564890,
+   "other_way": 1184564891,
+   "highway": "footway",
+   "name": null,
+   "layer": "1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 46481752,
+   "highway": "unclassified",
+   "name": "West 33rd Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 476015902,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 476015904,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 888552360,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 888552502,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 1021536516,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1168715452,
+   "other_way": 1021760856,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951748,
+   "other_way": 46334602,
+   "highway": "secondary",
+   "name": "West 15th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951748,
+   "other_way": 888552612,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951748,
+   "other_way": 888695575,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951748,
+   "other_way": 1163502034,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 46334602,
+   "highway": "secondary",
+   "name": "West 15th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 196117075,
+   "highway": "secondary",
+   "name": "West 14th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 888552612,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 888695575,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 1054120756,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951749,
+   "other_way": 1163502034,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277951750,
+   "other_way": 277945779,
+   "highway": "pedestrian",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 46481752,
+   "highway": "unclassified",
+   "name": "West 33rd Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 476015902,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 476015904,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 888552360,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 888552502,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 1021536516,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239145223,
+   "other_way": 1021760856,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166217,
+   "other_way": 888552394,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166218,
+   "other_way": 888552359,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166218,
+   "other_way": 1534878411,
+   "highway": "secondary",
+   "name": "11th Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166223,
+   "other_way": 888552359,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166223,
+   "other_way": 888552394,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239166223,
+   "other_way": 1534878411,
+   "highway": "secondary",
+   "name": "11th Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1021481785,
+   "other_way": 5670275,
+   "highway": "secondary",
+   "name": "Dyer Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1021481785,
+   "other_way": 1021481766,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885758,
+   "other_way": 806472903,
+   "highway": "residential",
+   "name": "West 13th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885758,
+   "other_way": 888695579,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885758,
+   "other_way": 1222705996,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885765,
+   "other_way": 277945779,
+   "highway": "pedestrian",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885766,
+   "other_way": 1285782305,
+   "highway": "residential",
+   "name": "Little West 12th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 280480585,
+   "other_way": 277885763,
+   "highway": "steps",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 280480585,
+   "other_way": 1314038681,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885774,
+   "other_way": 277885767,
+   "highway": "steps",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885774,
+   "other_way": 277885768,
+   "highway": "footway",
+   "name": "High Line",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885774,
+   "other_way": 1054120756,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277885775,
+   "other_way": 277885767,
+   "highway": "steps",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1077054297,
+   "other_way": 888695582,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1021760875,
+   "other_way": 888552359,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1021760875,
+   "other_way": 888552394,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1021760875,
+   "other_way": 1534878411,
+   "highway": "secondary",
+   "name": "11th Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239197069,
+   "other_way": 1021760894,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1247378841,
+   "other_way": 1203138869,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239156637,
+   "other_way": 888552359,
+   "highway": "footway",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239197094,
+   "other_way": 708353365,
+   "highway": "primary",
+   "name": "West 30th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239197095,
+   "other_way": 1021760894,
+   "highway": "service",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239197097,
+   "other_way": 708353365,
+   "highway": "primary",
+   "name": "West 30th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1239197099,
+   "other_way": 888552488,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945772,
+   "other_way": 888695580,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945773,
+   "other_way": 888695580,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945776,
+   "other_way": 277885767,
+   "highway": "steps",
+   "name": null,
+   "layer": "-1",
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945777,
+   "other_way": 806472903,
+   "highway": "residential",
+   "name": "West 13th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945777,
+   "other_way": 888695579,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945777,
+   "other_way": 1222705996,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945794,
+   "other_way": 541329572,
+   "highway": "residential",
+   "name": "West 17th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945794,
+   "other_way": 888552607,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945794,
+   "other_way": 888552610,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945794,
+   "other_way": 888552611,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945794,
+   "other_way": 1234764334,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945795,
+   "other_way": 1219423387,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945796,
+   "other_way": 5670247,
+   "highway": "unclassified",
+   "name": "West 22nd Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945796,
+   "other_way": 1219423386,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945796,
+   "other_way": 1219423387,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945804,
+   "other_way": 888695639,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 277945817,
+   "other_way": 597821266,
+   "highway": "residential",
+   "name": "West 26th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 194923794,
+   "highway": "residential",
+   "name": "West 18th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 194923800,
+   "highway": "primary",
+   "name": "10th Avenue",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 277945779,
+   "highway": "pedestrian",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 541329572,
+   "highway": "residential",
+   "name": "West 17th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 888552611,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 888552612,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 894118371,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 974189985,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 1219423382,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 1234764334,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1501251547,
+   "other_way": 1523410347,
+   "highway": "residential",
+   "name": "West 16th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896439,
+   "other_way": 846127259,
+   "highway": "residential",
+   "name": "West 25th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896439,
+   "other_way": 888552542,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896439,
+   "other_way": 888695649,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896439,
+   "other_way": 1111935809,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896440,
+   "other_way": 597821266,
+   "highway": "residential",
+   "name": "West 26th Street",
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896440,
+   "other_way": 888695647,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  },
+  {
+   "deck_way": 1169896440,
+   "other_way": 888695648,
+   "highway": "footway",
+   "name": null,
+   "layer": null,
+   "tunnel": null
+  }
+ ]
+}

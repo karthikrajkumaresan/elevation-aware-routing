@@ -1,0 +1,4144 @@
+{
+ "cuts": [
+  {
+   "node": 2392091412,
+   "lat": 40.699813,
+   "lon": -73.9960998,
+   "elevated_ways": [
+    {
+     "id": 230757260,
+     "highway": "pedestrian",
+     "name": "Brooklyn Heights Promenade",
+     "bridge": null,
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 230762400,
+     "highway": "footway",
+     "name": "Brooklyn Heights Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1257037961,
+     "highway": "footway",
+     "name": "Brooklyn Heights Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000000
+  },
+  {
+   "node": 2840192832,
+   "lat": 40.7479572,
+   "lon": -74.0046505,
+   "elevated_ways": [
+    {
+     "id": 350563861,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": "viaduct",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 279829745,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000001
+  },
+  {
+   "node": 2840192833,
+   "lat": 40.7480224,
+   "lon": -74.0046206,
+   "elevated_ways": [
+    {
+     "id": 350563861,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": "viaduct",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 279829745,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000002
+  },
+  {
+   "node": 3091410976,
+   "lat": 40.7564282,
+   "lon": -74.0040414,
+   "elevated_ways": [
+    {
+     "id": 277945778,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    },
+    {
+     "id": 1168715452,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": "viaduct",
+     "layer": "2",
+     "area": null
+    },
+    {
+     "id": 1239145223,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "viaduct",
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760833,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000003
+  },
+  {
+   "node": 4631217594,
+   "lat": 40.7046361,
+   "lon": -73.9881686,
+   "elevated_ways": [
+    {
+     "id": 1255342974,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 225523568,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000004
+  },
+  {
+   "node": 5851983199,
+   "lat": 40.7563174,
+   "lon": -74.0036709,
+   "elevated_ways": [
+    {
+     "id": 277945778,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760834,
+     "highway": "footway",
+     "name": "High Line",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000005
+  },
+  {
+   "node": 8261044787,
+   "lat": 40.7564463,
+   "lon": -74.0040372,
+   "elevated_ways": [
+    {
+     "id": 1239145223,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "viaduct",
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760833,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000006
+  },
+  {
+   "node": 8261123509,
+   "lat": 40.7439827,
+   "lon": -74.0068676,
+   "elevated_ways": [
+    {
+     "id": 277945780,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": null,
+     "layer": "2",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 194923800,
+     "highway": "primary",
+     "name": "10th Avenue",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000007
+  },
+  {
+   "node": 8261123510,
+   "lat": 40.7438616,
+   "lon": -74.0069551,
+   "elevated_ways": [
+    {
+     "id": 277945780,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": null,
+     "layer": "2",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 194923800,
+     "highway": "primary",
+     "name": "10th Avenue",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000008
+  },
+  {
+   "node": 8276469245,
+   "lat": 40.7078062,
+   "lon": -73.9996017,
+   "elevated_ways": [
+    {
+     "id": 890490750,
+     "highway": "construction",
+     "name": null,
+     "bridge": "boardwalk",
+     "layer": null,
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 890490751,
+     "highway": "construction",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000009
+  },
+  {
+   "node": 8307463597,
+   "lat": 40.7484011,
+   "lon": -74.0089768,
+   "elevated_ways": [
+    {
+     "id": 1267593599,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1267593601,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000010
+  },
+  {
+   "node": 9421123814,
+   "lat": 40.7519394,
+   "lon": -74.0007831,
+   "elevated_ways": [
+    {
+     "id": 1021481780,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1111993973,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000011
+  },
+  {
+   "node": 9421657809,
+   "lat": 40.7563242,
+   "lon": -74.0022394,
+   "elevated_ways": [
+    {
+     "id": 1021536618,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021536497,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000012
+  },
+  {
+   "node": 9422037931,
+   "lat": 40.7563293,
+   "lon": -74.0022523,
+   "elevated_ways": [
+    {
+     "id": 1021536618,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021580377,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000013
+  },
+  {
+   "node": 9423680776,
+   "lat": 40.7564121,
+   "lon": -74.0040451,
+   "elevated_ways": [
+    {
+     "id": 1239145223,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "viaduct",
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760833,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000014
+  },
+  {
+   "node": 9423683428,
+   "lat": 40.7551518,
+   "lon": -74.0026695,
+   "elevated_ways": [
+    {
+     "id": 1239156637,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760838,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "crossing",
+     "tunnel": null
+    },
+    {
+     "id": 1201728050,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000015
+  },
+  {
+   "node": 9423683429,
+   "lat": 40.7551123,
+   "lon": -74.0026336,
+   "elevated_ways": [
+    {
+     "id": 1239156637,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888552357,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "crossing",
+     "tunnel": null
+    },
+    {
+     "id": 888552502,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000016
+  },
+  {
+   "node": 9440836660,
+   "lat": 40.7422089,
+   "lon": -74.0107042,
+   "elevated_ways": [
+    {
+     "id": 975459597,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1234760733,
+     "highway": "corridor",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000017
+  },
+  {
+   "node": 11461265257,
+   "lat": 40.7424466,
+   "lon": -74.0109382,
+   "elevated_ways": [
+    {
+     "id": 1023877020,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1234760732,
+     "highway": "corridor",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000018
+  },
+  {
+   "node": 11511543663,
+   "lat": 40.7562302,
+   "lon": -74.0049706,
+   "elevated_ways": [
+    {
+     "id": 1239145223,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "viaduct",
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1239156638,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000019
+  },
+  {
+   "node": 11511554816,
+   "lat": 40.7562639,
+   "lon": -74.0050477,
+   "elevated_ways": [
+    {
+     "id": 1239145223,
+     "highway": "pedestrian",
+     "name": null,
+     "bridge": "viaduct",
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1239156643,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000020
+  },
+  {
+   "node": 11668167683,
+   "lat": 40.7045267,
+   "lon": -73.988182,
+   "elevated_ways": [
+    {
+     "id": 1255342974,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888758968,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000021
+  },
+  {
+   "node": 11668371208,
+   "lat": 40.7047856,
+   "lon": -73.9876481,
+   "elevated_ways": [
+    {
+     "id": 888758972,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888758974,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000022
+  },
+  {
+   "node": 11668371303,
+   "lat": 40.7045945,
+   "lon": -73.9881337,
+   "elevated_ways": [
+    {
+     "id": 888758972,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    },
+    {
+     "id": 1255342975,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255157559,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000023
+  },
+  {
+   "node": 11686402265,
+   "lat": 40.6990388,
+   "lon": -73.9960809,
+   "elevated_ways": [
+    {
+     "id": 230757260,
+     "highway": "pedestrian",
+     "name": "Brooklyn Heights Promenade",
+     "bridge": null,
+     "layer": "3",
+     "area": "yes"
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 5680994,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "new_node_for_elevated": 90000000000024
+  }
+ ],
+ "kept": [
+  {
+   "node": 219863957,
+   "lat": 40.7007855,
+   "lon": -73.9888262,
+   "elevated_ways": [
+    {
+     "id": 46177123,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46177111,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 278608571,
+   "lat": 40.7083868,
+   "lon": -73.9998396,
+   "elevated_ways": [
+    {
+     "id": 1080978581,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 25561967,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 370759312,
+   "lat": 40.708998,
+   "lon": -73.9998813,
+   "elevated_ways": [
+    {
+     "id": 420890093,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 32922457,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 370759314,
+   "lat": 40.7116712,
+   "lon": -74.003202,
+   "elevated_ways": [
+    {
+     "id": 546613474,
+     "highway": "service",
+     "name": null,
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 546613473,
+     "highway": "service",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 370759316,
+   "lat": 40.7100555,
+   "lon": -74.0021411,
+   "elevated_ways": [
+    {
+     "id": 32922464,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 5669420,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 447998998,
+   "lat": 40.7143067,
+   "lon": -73.994774,
+   "elevated_ways": [
+    {
+     "id": 357260631,
+     "highway": "footway",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46179214,
+     "highway": "footway",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451018391,
+   "lat": 40.7008622,
+   "lon": -73.9947715,
+   "elevated_ways": [
+    {
+     "id": 183103091,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 183103103,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451019492,
+   "lat": 40.7016895,
+   "lon": -73.9923486,
+   "elevated_ways": [
+    {
+     "id": 46819900,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46819899,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451020319,
+   "lat": 40.7004518,
+   "lon": -73.9955046,
+   "elevated_ways": [
+    {
+     "id": 799225631,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 183103103,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451021018,
+   "lat": 40.6992081,
+   "lon": -73.9966353,
+   "elevated_ways": [
+    {
+     "id": 183103105,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 978200211,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451023026,
+   "lat": 40.7014264,
+   "lon": -73.9895838,
+   "elevated_ways": [
+    {
+     "id": 1255692932,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1091997731,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451024909,
+   "lat": 40.7010911,
+   "lon": -73.9866637,
+   "elevated_ways": [
+    {
+     "id": 46819904,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46819499,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451024912,
+   "lat": 40.7012448,
+   "lon": -73.9876179,
+   "elevated_ways": [
+    {
+     "id": 38254377,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256341443,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451074847,
+   "lat": 40.7014716,
+   "lon": -73.9895791,
+   "elevated_ways": [
+    {
+     "id": 1255692933,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 797654749,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 451074853,
+   "lat": 40.7011681,
+   "lon": -73.9876232,
+   "elevated_ways": [
+    {
+     "id": 797654753,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256341442,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 486819529,
+   "lat": 40.7119069,
+   "lon": -74.0042694,
+   "elevated_ways": [
+    {
+     "id": 122660460,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 122660459,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 541467441,
+   "lat": 40.6993591,
+   "lon": -73.9863517,
+   "elevated_ways": [
+    {
+     "id": 46179217,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 43203196,
+     "highway": "primary_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 46179211,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 559865261,
+   "lat": 40.7009988,
+   "lon": -73.9866692,
+   "elevated_ways": [
+    {
+     "id": 797654746,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 797654755,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588455737,
+   "lat": 40.7089512,
+   "lon": -74.0009298,
+   "elevated_ways": [
+    {
+     "id": 25564137,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1188167855,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588719148,
+   "lat": 40.7093672,
+   "lon": -74.0006353,
+   "elevated_ways": [
+    {
+     "id": 32922459,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1499312052,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588785529,
+   "lat": 40.6998062,
+   "lon": -73.9862501,
+   "elevated_ways": [
+    {
+     "id": 46179218,
+     "highway": "cycleway",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 566845494,
+     "highway": "cycleway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588785604,
+   "lat": 40.7146943,
+   "lon": -73.9945453,
+   "elevated_ways": [
+    {
+     "id": 46179213,
+     "highway": "cycleway",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1237670420,
+     "highway": "cycleway",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588938282,
+   "lat": 40.7143684,
+   "lon": -73.9945869,
+   "elevated_ways": [
+    {
+     "id": 1578941862,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46189291,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 588938289,
+   "lat": 40.6997508,
+   "lon": -73.9864288,
+   "elevated_ways": [
+    {
+     "id": 46189305,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 357279521,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054699,
+   "lat": 40.7010513,
+   "lon": -73.9868901,
+   "elevated_ways": [
+    {
+     "id": 797654746,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256341444,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054700,
+   "lat": 40.7011349,
+   "lon": -73.9868854,
+   "elevated_ways": [
+    {
+     "id": 46819904,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256341445,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054731,
+   "lat": 40.7013453,
+   "lon": -73.9887647,
+   "elevated_ways": [
+    {
+     "id": 797654754,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 797654749,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054732,
+   "lat": 40.7013108,
+   "lon": -73.9885355,
+   "elevated_ways": [
+    {
+     "id": 797654754,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 797654747,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054733,
+   "lat": 40.7011961,
+   "lon": -73.987807,
+   "elevated_ways": [
+    {
+     "id": 797654753,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 797654747,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054737,
+   "lat": 40.7013872,
+   "lon": -73.9885323,
+   "elevated_ways": [
+    {
+     "id": 797654748,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46819917,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 598054748,
+   "lat": 40.7012734,
+   "lon": -73.9878006,
+   "elevated_ways": [
+    {
+     "id": 38254377,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46819917,
+     "highway": "motorway",
+     "name": "Brooklyn\u2013Queens Expressway",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 1163094715,
+   "lat": 40.7014774,
+   "lon": -73.9965887,
+   "elevated_ways": [
+    {
+     "id": 225523569,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 328281886,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1257980117,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 1258875569,
+   "lat": 40.7006375,
+   "lon": -73.9888345,
+   "elevated_ways": [
+    {
+     "id": 46177123,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 191303428,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 1272541016,
+   "lat": 40.700841,
+   "lon": -73.9902223,
+   "elevated_ways": [
+    {
+     "id": 808611023,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 40534362,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 1272562895,
+   "lat": 40.7118776,
+   "lon": -74.0047315,
+   "elevated_ways": [
+    {
+     "id": 122660458,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 25564540,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 1754510914,
+   "lat": 40.7022622,
+   "lon": -73.9920484,
+   "elevated_ways": [
+    {
+     "id": 439842769,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "4",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611045,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 2342949975,
+   "lat": 40.7015029,
+   "lon": -73.9965251,
+   "elevated_ways": [
+    {
+     "id": 225523569,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 225523570,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 2392046907,
+   "lat": 40.7014283,
+   "lon": -73.9962242,
+   "elevated_ways": [
+    {
+     "id": 230738664,
+     "highway": "footway",
+     "name": "Squibb Park Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1259265392,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1259265425,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 2823300832,
+   "lat": 40.7419164,
+   "lon": -74.0079248,
+   "elevated_ways": [
+    {
+     "id": 277885775,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1184565792,
+     "highway": "footway",
+     "name": null,
+     "layer": "-1",
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "connector at node"
+  },
+  {
+   "node": 2823833584,
+   "lat": 40.7523252,
+   "lon": -74.0018522,
+   "elevated_ways": [
+    {
+     "id": 277945810,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 277945814,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "connector at node"
+  },
+  {
+   "node": 3026465723,
+   "lat": 40.7004953,
+   "lon": -73.9900806,
+   "elevated_ways": [
+    {
+     "id": 32933563,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 541402056,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3350584934,
+   "lat": 40.7021392,
+   "lon": -73.9961329,
+   "elevated_ways": [
+    {
+     "id": 328246726,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 328246728,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3350584936,
+   "lat": 40.7018394,
+   "lon": -73.9963081,
+   "elevated_ways": [
+    {
+     "id": 328246727,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 328246725,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3350584946,
+   "lat": 40.7024309,
+   "lon": -73.9960141,
+   "elevated_ways": [
+    {
+     "id": 888758838,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 328246652,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3350584950,
+   "lat": 40.701811,
+   "lon": -73.9963694,
+   "elevated_ways": [
+    {
+     "id": 328246727,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1257995228,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3350979284,
+   "lat": 40.7006926,
+   "lon": -73.9956232,
+   "elevated_ways": [
+    {
+     "id": 230738664,
+     "highway": "footway",
+     "name": "Squibb Park Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256929314,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1257037955,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3351181232,
+   "lat": 40.699662,
+   "lon": -73.9976918,
+   "elevated_ways": [
+    {
+     "id": 328300089,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 328300090,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3351181233,
+   "lat": 40.6996011,
+   "lon": -73.9975137,
+   "elevated_ways": [
+    {
+     "id": 328300089,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 309830810,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3625789833,
+   "lat": 40.6997042,
+   "lon": -73.9866167,
+   "elevated_ways": [
+    {
+     "id": 357260631,
+     "highway": "footway",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1262001709,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1262001716,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 3785499881,
+   "lat": 40.7119054,
+   "lon": -74.0041682,
+   "elevated_ways": [
+    {
+     "id": 808611022,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 439842773,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4158764232,
+   "lat": 40.7108178,
+   "lon": -74.0021142,
+   "elevated_ways": [
+    {
+     "id": 25564255,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 32922456,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4160368848,
+   "lat": 40.7147296,
+   "lon": -73.9949325,
+   "elevated_ways": [
+    {
+     "id": 46179217,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 309148657,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4631217604,
+   "lat": 40.7048562,
+   "lon": -73.9866786,
+   "elevated_ways": [
+    {
+     "id": 700245013,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 225523568,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4631217606,
+   "lat": 40.704633,
+   "lon": -73.9865459,
+   "elevated_ways": [
+    {
+     "id": 700245013,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1254451505,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1254451512,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4631363812,
+   "lat": 40.7049325,
+   "lon": -73.9881122,
+   "elevated_ways": [
+    {
+     "id": 700245011,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 700245010,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1255157538,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 4913025858,
+   "lat": 40.7039939,
+   "lon": -74.0059938,
+   "elevated_ways": [
+    {
+     "id": 890490704,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 890490718,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 5282235164,
+   "lat": 40.7091249,
+   "lon": -74.00066,
+   "elevated_ways": [
+    {
+     "id": 439842790,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "4",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611019,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 6575795034,
+   "lat": 40.7048781,
+   "lon": -73.9880175,
+   "elevated_ways": [
+    {
+     "id": 700245011,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 468627540,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7161632395,
+   "lat": 40.7005369,
+   "lon": -73.9898579,
+   "elevated_ways": [
+    {
+     "id": 808611029,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611028,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173747,
+   "lat": 40.7093524,
+   "lon": -74.0009538,
+   "elevated_ways": [
+    {
+     "id": 808611022,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611019,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173752,
+   "lat": 40.700842,
+   "lon": -73.9902766,
+   "elevated_ways": [
+    {
+     "id": 808611024,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 432550260,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173755,
+   "lat": 40.7006687,
+   "lon": -73.9900426,
+   "elevated_ways": [
+    {
+     "id": 808611024,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611028,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173758,
+   "lat": 40.7004983,
+   "lon": -73.9896319,
+   "elevated_ways": [
+    {
+     "id": 808611034,
+     "highway": "trunk",
+     "name": "Brooklyn Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 40336235,
+     "highway": "trunk",
+     "name": "Brooklyn Bridge Boulevard",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173759,
+   "lat": 40.7004026,
+   "lon": -73.9896384,
+   "elevated_ways": [
+    {
+     "id": 808611029,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46177118,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173760,
+   "lat": 40.7003348,
+   "lon": -73.9896431,
+   "elevated_ways": [
+    {
+     "id": 46177116,
+     "highway": "trunk",
+     "name": "Brooklyn Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611036,
+     "highway": "trunk",
+     "name": "Brooklyn Bridge Boulevard",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173761,
+   "lat": 40.7005668,
+   "lon": -73.9896272,
+   "elevated_ways": [
+    {
+     "id": 379498038,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 191303428,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173765,
+   "lat": 40.7011434,
+   "lon": -73.9906384,
+   "elevated_ways": [
+    {
+     "id": 808611039,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 432550260,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173768,
+   "lat": 40.7013126,
+   "lon": -73.9908469,
+   "elevated_ways": [
+    {
+     "id": 808611039,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611040,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173771,
+   "lat": 40.7017617,
+   "lon": -73.9914078,
+   "elevated_ways": [
+    {
+     "id": 808611044,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611045,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173772,
+   "lat": 40.7016084,
+   "lon": -73.9912218,
+   "elevated_ways": [
+    {
+     "id": 808611044,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611040,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173777,
+   "lat": 40.7148122,
+   "lon": -73.9946697,
+   "elevated_ways": [
+    {
+     "id": 46179210,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46179212,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173778,
+   "lat": 40.6994262,
+   "lon": -73.9861415,
+   "elevated_ways": [
+    {
+     "id": 1262001672,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 808611047,
+     "highway": "primary",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7561173780,
+   "lat": 40.699444,
+   "lon": -73.9860869,
+   "elevated_ways": [
+    {
+     "id": 46121876,
+     "highway": "primary_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1262001673,
+     "highway": "primary_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7779299542,
+   "lat": 40.7422234,
+   "lon": -74.0093522,
+   "elevated_ways": [
+    {
+     "id": 833335530,
+     "highway": "footway",
+     "name": "North Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 831044451,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1023764854,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 7779299550,
+   "lat": 40.7414031,
+   "lon": -74.0095996,
+   "elevated_ways": [
+    {
+     "id": 975459586,
+     "highway": "footway",
+     "name": "South Bridge",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 831044451,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1023764856,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8261123011,
+   "lat": 40.7533278,
+   "lon": -74.0060631,
+   "elevated_ways": [
+    {
+     "id": 888552551,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888552550,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8261123012,
+   "lat": 40.7532795,
+   "lon": -74.0059488,
+   "elevated_ways": [
+    {
+     "id": 888552551,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1312937955,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": "sidewalk",
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8262934561,
+   "lat": 40.7024504,
+   "lon": -73.9959735,
+   "elevated_ways": [
+    {
+     "id": 888758838,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888758837,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8276468886,
+   "lat": 40.7036231,
+   "lon": -74.0065043,
+   "elevated_ways": [
+    {
+     "id": 890490704,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 890490705,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8276468999,
+   "lat": 40.7040066,
+   "lon": -74.0061165,
+   "elevated_ways": [
+    {
+     "id": 890490702,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 764215720,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8276469003,
+   "lat": 40.7039533,
+   "lon": -74.0059476,
+   "elevated_ways": [
+    {
+     "id": 890490702,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1132210804,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8276469009,
+   "lat": 40.703806,
+   "lon": -74.0064283,
+   "elevated_ways": [
+    {
+     "id": 1132210808,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 890490707,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8276469011,
+   "lat": 40.7038514,
+   "lon": -74.0063577,
+   "elevated_ways": [
+    {
+     "id": 1132210806,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 890490708,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8310246662,
+   "lat": 40.7098675,
+   "lon": -73.9885387,
+   "elevated_ways": [
+    {
+     "id": 894118469,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 894118467,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1188167951,
+     "highway": "pedestrian",
+     "name": "Pier 35",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866501413,
+   "lat": 40.7004528,
+   "lon": -73.989635,
+   "elevated_ways": [
+    {
+     "id": 1054775900,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 958254533,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866501414,
+   "lat": 40.7008392,
+   "lon": -73.990159,
+   "elevated_ways": [
+    {
+     "id": 1256165013,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692946,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866501415,
+   "lat": 40.7013804,
+   "lon": -73.9908448,
+   "elevated_ways": [
+    {
+     "id": 1255692945,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692944,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866501416,
+   "lat": 40.7017581,
+   "lon": -73.9913267,
+   "elevated_ways": [
+    {
+     "id": 1256343853,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692943,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866504917,
+   "lat": 40.7022875,
+   "lon": -73.9920134,
+   "elevated_ways": [
+    {
+     "id": 931223087,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692943,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866504920,
+   "lat": 40.7091479,
+   "lon": -74.0006285,
+   "elevated_ways": [
+    {
+     "id": 931223087,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1242297501,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866504924,
+   "lat": 40.7119143,
+   "lon": -74.0041034,
+   "elevated_ways": [
+    {
+     "id": 1054775899,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 983374935,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8866504936,
+   "lat": 40.7006029,
+   "lon": -73.9898547,
+   "elevated_ways": [
+    {
+     "id": 1054775900,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256165014,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 8879472904,
+   "lat": 40.7019285,
+   "lon": -73.9912004,
+   "elevated_ways": [
+    {
+     "id": 534164658,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 959708349,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9423680756,
+   "lat": 40.7563214,
+   "lon": -74.0036309,
+   "elevated_ways": [
+    {
+     "id": 277945778,
+     "highway": "footway",
+     "name": "High Line",
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1021760833,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1239156642,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1239156643,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9440836605,
+   "lat": 40.7423477,
+   "lon": -74.0104424,
+   "elevated_ways": [
+    {
+     "id": 1023764874,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1023877019,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": "building_passage"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9441624224,
+   "lat": 40.7422434,
+   "lon": -74.011085,
+   "elevated_ways": [
+    {
+     "id": 1023877020,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1023877021,
+     "highway": "footway",
+     "name": null,
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9441624264,
+   "lat": 40.7424524,
+   "lon": -74.010934,
+   "elevated_ways": [
+    {
+     "id": 1023877020,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1023877019,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": "building_passage"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9441624291,
+   "lat": 40.7422139,
+   "lon": -74.0108786,
+   "elevated_ways": [
+    {
+     "id": 1023877030,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1234760708,
+     "highway": "footway",
+     "name": null,
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 9441624293,
+   "lat": 40.7423359,
+   "lon": -74.0107906,
+   "elevated_ways": [
+    {
+     "id": 1023877031,
+     "highway": "footway",
+     "name": null,
+     "bridge": null,
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1234760708,
+     "highway": "footway",
+     "name": null,
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10311563985,
+   "lat": 40.7062342,
+   "lon": -74.0041921,
+   "elevated_ways": [
+    {
+     "id": 1127851317,
+     "highway": "path",
+     "name": null,
+     "bridge": "boardwalk",
+     "layer": null,
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1127851319,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10311564012,
+   "lat": 40.7062798,
+   "lon": -74.0041177,
+   "elevated_ways": [
+    {
+     "id": 1127851317,
+     "highway": "path",
+     "name": null,
+     "bridge": "boardwalk",
+     "layer": null,
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1127851319,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942320672,
+   "lat": 40.7032817,
+   "lon": -74.0065174,
+   "elevated_ways": [
+    {
+     "id": 1177911643,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911641,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942320687,
+   "lat": 40.7028545,
+   "lon": -74.0060348,
+   "elevated_ways": [
+    {
+     "id": 1177911646,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911648,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942320698,
+   "lat": 40.7031003,
+   "lon": -74.0059032,
+   "elevated_ways": [
+    {
+     "id": 1177911654,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911653,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942341507,
+   "lat": 40.7031034,
+   "lon": -74.005792,
+   "elevated_ways": [
+    {
+     "id": 1177911654,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911651,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942341509,
+   "lat": 40.7034959,
+   "lon": -74.0063609,
+   "elevated_ways": [
+    {
+     "id": 1177911658,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911657,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 10942341510,
+   "lat": 40.7034998,
+   "lon": -74.006244,
+   "elevated_ways": [
+    {
+     "id": 1177911658,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911655,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11031452828,
+   "lat": 40.7047108,
+   "lon": -74.0022699,
+   "elevated_ways": [
+    {
+     "id": 1422715129,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1187969034,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11031452844,
+   "lat": 40.7049882,
+   "lon": -74.0022586,
+   "elevated_ways": [
+    {
+     "id": 1187969040,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1187969041,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11032985318,
+   "lat": 40.7076244,
+   "lon": -73.9999795,
+   "elevated_ways": [
+    {
+     "id": 890490750,
+     "highway": "construction",
+     "name": null,
+     "bridge": "boardwalk",
+     "layer": null,
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1188140002,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11033263793,
+   "lat": 40.7100118,
+   "lon": -73.988596,
+   "elevated_ways": [
+    {
+     "id": 894118469,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1188167927,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11153346369,
+   "lat": 40.7528912,
+   "lon": -74.0022876,
+   "elevated_ways": [
+    {
+     "id": 1203138824,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 888552424,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11461204432,
+   "lat": 40.7417198,
+   "lon": -74.0107179,
+   "elevated_ways": [
+    {
+     "id": 1234760704,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1023877021,
+     "highway": "footway",
+     "name": null,
+     "layer": "-1",
+     "footway": null,
+     "tunnel": "yes"
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11496014349,
+   "lat": 40.7144246,
+   "lon": -73.9944082,
+   "elevated_ways": [
+    {
+     "id": 46179218,
+     "highway": "cycleway",
+     "name": "Manhattan Bridge",
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1237670420,
+     "highway": "cycleway",
+     "name": "Manhattan Bridge",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11543856240,
+   "lat": 40.7093747,
+   "lon": -74.0009135,
+   "elevated_ways": [
+    {
+     "id": 1054775899,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1242297501,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11668167922,
+   "lat": 40.7050758,
+   "lon": -73.9876577,
+   "elevated_ways": [
+    {
+     "id": 1255157527,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255141180,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11668368384,
+   "lat": 40.7050689,
+   "lon": -73.9877489,
+   "elevated_ways": [
+    {
+     "id": 1255157527,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 700245010,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    },
+    {
+     "id": 1255157538,
+     "highway": "pedestrian",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11673037043,
+   "lat": 40.7016046,
+   "lon": -73.991127,
+   "elevated_ways": [
+    {
+     "id": 1256343853,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692944,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11673037044,
+   "lat": 40.7012107,
+   "lon": -73.9906365,
+   "elevated_ways": [
+    {
+     "id": 1255692945,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1255692946,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11678027431,
+   "lat": 40.7006661,
+   "lon": -73.9899366,
+   "elevated_ways": [
+    {
+     "id": 1256165013,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256165014,
+     "highway": "cycleway",
+     "name": "Brooklyn Bridge Bicycle Path",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11678027432,
+   "lat": 40.7006675,
+   "lon": -73.9899916,
+   "elevated_ways": [
+    {
+     "id": 808611023,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1256165015,
+     "highway": "footway",
+     "name": "Brooklyn Bridge Promenade",
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11679066108,
+   "lat": 40.7009887,
+   "lon": -73.9944647,
+   "elevated_ways": [
+    {
+     "id": 1256657297,
+     "highway": "motorway_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "2",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 46186480,
+     "highway": "motorway_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 11772756916,
+   "lat": 40.7484039,
+   "lon": -74.0089978,
+   "elevated_ways": [
+    {
+     "id": 1267593600,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1267593601,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 12924890411,
+   "lat": 40.7119279,
+   "lon": -74.0040307,
+   "elevated_ways": [
+    {
+     "id": 1396464325,
+     "highway": "trunk_link",
+     "name": null,
+     "bridge": "yes",
+     "layer": "3",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1396464324,
+     "highway": "trunk_link",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 13905039257,
+   "lat": 40.7029743,
+   "lon": -74.0061037,
+   "elevated_ways": [
+    {
+     "id": 1177911646,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911647,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  },
+  {
+   "node": 13905039263,
+   "lat": 40.7031887,
+   "lon": -74.0063385,
+   "elevated_ways": [
+    {
+     "id": 1177911643,
+     "highway": "footway",
+     "name": null,
+     "bridge": "yes",
+     "layer": "1",
+     "area": null
+    }
+   ],
+   "ground_ways": [
+    {
+     "id": 1177911644,
+     "highway": "footway",
+     "name": null,
+     "layer": null,
+     "footway": null,
+     "tunnel": null
+    }
+   ],
+   "reason": "abutment (end-to-end continuation)"
+  }
+ ],
+ "elevator_links": [
+  {
+   "elevator": 5208498559,
+   "lat": 40.7434744,
+   "lon": -74.0068419,
+   "tags": {
+    "access": "yes",
+    "highway": "elevator",
+    "level": "1;3",
+    "wheelchair": "yes"
+   },
+   "elevated_node": 2823833444,
+   "ground_node": 2823833439,
+   "elevated_dist_m": 8.4,
+   "ground_dist_m": 18.8,
+   "new_ways": [
+    90000000000000,
+    90000000000001
+   ]
+  },
+  {
+   "elevator": 5208498560,
+   "lat": 40.7478143,
+   "lon": -74.0047067,
+   "tags": {
+    "access": "yes",
+    "highway": "elevator",
+    "level": "1;3",
+    "wheelchair": "yes"
+   },
+   "elevated_node": 90000000000001,
+   "ground_node": 2823833538,
+   "elevated_dist_m": 16.6,
+   "ground_dist_m": 13.5,
+   "new_ways": [
+    90000000000002,
+    90000000000003
+   ]
+  }
+ ],
+ "elevators_not_linked": [
+  {
+   "elevator": 402612886,
+   "lat": 40.739952,
+   "lon": -74.0027385,
+   "tags": {
+    "description": "all A,C,E,L trains",
+    "highway": "elevator",
+    "level": "-1;0",
+    "network": "NYC Subway",
+    "network:wikidata": "Q7733",
+    "operator": "New York City Transit Authority",
+    "operator:wikidata": "Q1325591",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   },
+   "ground_node": 8262308713,
+   "ground_dist_m": 13.6
+  }
+ ]
+}

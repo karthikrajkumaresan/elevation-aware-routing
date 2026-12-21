@@ -1,0 +1,1892 @@
+[
+ {
+  "test": "T1 along High Line: Gansevoort stairs top -> 30th St",
+  "distance_m": 1545,
+  "snaps": [
+   {
+    "name": "",
+    "location": [
+     -74.00818,
+     40.73982
+    ],
+    "distance": 0
+   },
+   {
+    "name": "",
+    "location": [
+     -74.001944,
+     40.752319
+    ],
+    "distance": 0.4
+   }
+  ],
+  "ways": [
+   {
+    "way": 277885764,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": null,
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1077054297,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277885766,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945772,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945775,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "1",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1077054296,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277885758,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1077054294,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945776,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277951749,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277951750,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "covered",
+    "layer": "1",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1501251547,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945780,
+    "highway": "pedestrian",
+    "name": null,
+    "bridge": null,
+    "layer": "2",
+    "area": "yes",
+    "footway": null
+   },
+   {
+    "way": 1501251547,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 350563861,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 279829745,
+    "highway": "pedestrian",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": "yes",
+    "footway": null
+   },
+   {
+    "way": 350563861,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1169896439,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1169896440,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 558490192,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945810,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "yes",
+    "layer": "1",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1023817125,
+    "highway": "footway",
+    "name": null,
+    "bridge": "yes",
+    "layer": "1",
+    "area": null,
+    "footway": null
+   }
+  ],
+  "unmapped_nodes": 0,
+  "steps": [
+   "depart  High Line (7 m)",
+   "continue right High Line (66 m)",
+   "fork slight left High Line (119 m)",
+   "fork straight High Line (75 m)",
+   "continue slight right High Line (207 m)",
+   "fork straight  (15 m)",
+   "turn slight right High Line (407 m)",
+   "fork straight High Line (274 m)",
+   "continue slight left High Line (369 m)",
+   "continue right High Line (4 m)",
+   "turn left  (2 m)",
+   "arrive   (0 m)"
+  ],
+  "geometry": {
+   "coordinates": [
+    [
+     -74.008182,
+     40.73982
+    ],
+    [
+     -74.008181,
+     40.73984
+    ],
+    [
+     -74.008239,
+     40.739842
+    ],
+    [
+     -74.008231,
+     40.739934
+    ],
+    [
+     -74.008218,
+     40.74013
+    ],
+    [
+     -74.008183,
+     40.74013
+    ],
+    [
+     -74.008179,
+     40.740147
+    ],
+    [
+     -74.00814,
+     40.740326
+    ],
+    [
+     -74.008116,
+     40.740404
+    ],
+    [
+     -74.008142,
+     40.740479
+    ],
+    [
+     -74.008067,
+     40.740791
+    ],
+    [
+     -74.008067,
+     40.740796
+    ],
+    [
+     -74.008046,
+     40.740881
+    ],
+    [
+     -74.008016,
+     40.740942
+    ],
+    [
+     -74.00801,
+     40.740953
+    ],
+    [
+     -74.007987,
+     40.740991
+    ],
+    [
+     -74.007921,
+     40.741285
+    ],
+    [
+     -74.007905,
+     40.741358
+    ],
+    [
+     -74.007886,
+     40.74145
+    ],
+    [
+     -74.007878,
+     40.741491
+    ],
+    [
+     -74.007849,
+     40.741517
+    ],
+    [
+     -74.00781,
+     40.741551
+    ],
+    [
+     -74.007753,
+     40.741837
+    ],
+    [
+     -74.00775,
+     40.741853
+    ],
+    [
+     -74.007711,
+     40.742063
+    ],
+    [
+     -74.007755,
+     40.742072
+    ],
+    [
+     -74.007726,
+     40.74215
+    ],
+    [
+     -74.007708,
+     40.742224
+    ],
+    [
+     -74.007692,
+     40.742302
+    ],
+    [
+     -74.007673,
+     40.74237
+    ],
+    [
+     -74.00765,
+     40.742424
+    ],
+    [
+     -74.007618,
+     40.742476
+    ],
+    [
+     -74.007386,
+     40.742787
+    ],
+    [
+     -74.007044,
+     40.743255
+    ],
+    [
+     -74.00702,
+     40.743289
+    ],
+    [
+     -74.006962,
+     40.743372
+    ],
+    [
+     -74.00689,
+     40.743408
+    ],
+    [
+     -74.006891,
+     40.743742
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006955,
+     40.743862
+    ],
+    [
+     -74.006967,
+     40.743884
+    ],
+    [
+     -74.006973,
+     40.743945
+    ],
+    [
+     -74.006966,
+     40.743982
+    ],
+    [
+     -74.006979,
+     40.744151
+    ],
+    [
+     -74.006951,
+     40.744184
+    ],
+    [
+     -74.00697,
+     40.744384
+    ],
+    [
+     -74.007006,
+     40.744484
+    ],
+    [
+     -74.006972,
+     40.744541
+    ],
+    [
+     -74.006995,
+     40.744588
+    ],
+    [
+     -74.006973,
+     40.744658
+    ],
+    [
+     -74.006966,
+     40.744677
+    ],
+    [
+     -74.00691,
+     40.744755
+    ],
+    [
+     -74.006837,
+     40.744856
+    ],
+    [
+     -74.006838,
+     40.744929
+    ],
+    [
+     -74.006686,
+     40.745139
+    ],
+    [
+     -74.006626,
+     40.745178
+    ],
+    [
+     -74.006465,
+     40.745391
+    ],
+    [
+     -74.006425,
+     40.745477
+    ],
+    [
+     -74.006419,
+     40.745596
+    ],
+    [
+     -74.006132,
+     40.745992
+    ],
+    [
+     -74.005602,
+     40.746719
+    ],
+    [
+     -74.005479,
+     40.746818
+    ],
+    [
+     -74.005289,
+     40.747078
+    ],
+    [
+     -74.005267,
+     40.747178
+    ],
+    [
+     -74.005185,
+     40.747276
+    ],
+    [
+     -74.005124,
+     40.747309
+    ],
+    [
+     -74.005063,
+     40.747394
+    ],
+    [
+     -74.004651,
+     40.747957
+    ],
+    [
+     -74.004621,
+     40.748022
+    ],
+    [
+     -74.004543,
+     40.748128
+    ],
+    [
+     -74.004503,
+     40.748156
+    ],
+    [
+     -74.00432,
+     40.748406
+    ],
+    [
+     -74.004291,
+     40.748531
+    ],
+    [
+     -74.004188,
+     40.748673
+    ],
+    [
+     -74.004067,
+     40.748757
+    ],
+    [
+     -74.003837,
+     40.749073
+    ],
+    [
+     -74.003791,
+     40.749136
+    ],
+    [
+     -74.00367,
+     40.7493
+    ],
+    [
+     -74.003666,
+     40.749312
+    ],
+    [
+     -74.003626,
+     40.749433
+    ],
+    [
+     -74.003602,
+     40.749503
+    ],
+    [
+     -74.003559,
+     40.749562
+    ],
+    [
+     -74.003453,
+     40.74971
+    ],
+    [
+     -74.003392,
+     40.749795
+    ],
+    [
+     -74.003374,
+     40.74982
+    ],
+    [
+     -74.003365,
+     40.749833
+    ],
+    [
+     -74.003335,
+     40.749874
+    ],
+    [
+     -74.003317,
+     40.749899
+    ],
+    [
+     -74.003167,
+     40.750107
+    ],
+    [
+     -74.002952,
+     40.750407
+    ],
+    [
+     -74.002724,
+     40.750724
+    ],
+    [
+     -74.00251,
+     40.751009
+    ],
+    [
+     -74.002085,
+     40.751592
+    ],
+    [
+     -74.002009,
+     40.751716
+    ],
+    [
+     -74.001968,
+     40.751817
+    ],
+    [
+     -74.001955,
+     40.751868
+    ],
+    [
+     -74.001944,
+     40.751919
+    ],
+    [
+     -74.001934,
+     40.752003
+    ],
+    [
+     -74.001936,
+     40.752095
+    ],
+    [
+     -74.00195,
+     40.752189
+    ],
+    [
+     -74.001987,
+     40.752296
+    ],
+    [
+     -74.00194,
+     40.752306
+    ],
+    [
+     -74.001944,
+     40.752318
+    ]
+   ],
+   "type": "LineString"
+  }
+ },
+ {
+  "test": "T2 street origin under High Line (10th Ave/17th) -> 10th Ave/20th",
+  "distance_m": 314,
+  "snaps": [
+   {
+    "name": "High Line",
+    "location": [
+     -74.006891,
+     40.7437
+    ],
+    "distance": 7.7
+   },
+   {
+    "name": "",
+    "location": [
+     -74.005127,
+     40.745725
+    ],
+    "distance": 22.2
+   }
+  ],
+  "ways": [
+   {
+    "way": 1501251547,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945780,
+    "highway": "pedestrian",
+    "name": null,
+    "bridge": null,
+    "layer": "2",
+    "area": "yes",
+    "footway": null
+   },
+   {
+    "way": 194923800,
+    "highway": "primary",
+    "name": "10th Avenue",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 888552611,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "crossing"
+   },
+   {
+    "way": 894118376,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1163503054,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1111358102,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1111358096,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "crossing"
+   },
+   {
+    "way": 22914181,
+    "highway": "residential",
+    "name": "West 20th Street",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   }
+  ],
+  "unmapped_nodes": 0,
+  "steps": [
+   "depart right High Line (7 m)",
+   "fork slight right  (32 m)",
+   "turn right 10th Avenue (2 m)",
+   "turn right  (11 m)",
+   "turn left  (238 m)",
+   "turn right  (23 m)",
+   "arrive left  (0 m)"
+  ],
+  "geometry": {
+   "coordinates": [
+    [
+     -74.006891,
+     40.7437
+    ],
+    [
+     -74.006891,
+     40.743742
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006851,
+     40.743823
+    ],
+    [
+     -74.006768,
+     40.743937
+    ],
+    [
+     -74.006868,
+     40.743983
+    ],
+    [
+     -74.006855,
+     40.744
+    ],
+    [
+     -74.006736,
+     40.743951
+    ],
+    [
+     -74.006692,
+     40.744011
+    ],
+    [
+     -74.006646,
+     40.744075
+    ],
+    [
+     -74.006305,
+     40.744541
+    ],
+    [
+     -74.006297,
+     40.744554
+    ],
+    [
+     -74.006266,
+     40.744597
+    ],
+    [
+     -74.006227,
+     40.74465
+    ],
+    [
+     -74.00621,
+     40.744673
+    ],
+    [
+     -74.005877,
+     40.74512
+    ],
+    [
+     -74.005834,
+     40.745178
+    ],
+    [
+     -74.005786,
+     40.745244
+    ],
+    [
+     -74.005453,
+     40.7457
+    ],
+    [
+     -74.00543,
+     40.745732
+    ],
+    [
+     -74.005408,
+     40.745764
+    ],
+    [
+     -74.005374,
+     40.74581
+    ],
+    [
+     -74.005363,
+     40.745824
+    ],
+    [
+     -74.005127,
+     40.745725
+    ]
+   ],
+   "type": "LineString"
+  }
+ },
+ {
+  "test": "T3 10th Ave near 22nd St (street) -> 10th Ave & 17th St corner (street)",
+  "distance_m": 479,
+  "snaps": [
+   {
+    "name": "",
+    "location": [
+     -74.005026,
+     40.747264
+    ],
+    "distance": 4.6
+   },
+   {
+    "name": "High Line",
+    "location": [
+     -74.006891,
+     40.7437
+    ],
+    "distance": 7.7
+   }
+  ],
+  "ways": [
+   {
+    "way": 1111358098,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1163503054,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1234764337,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 888552611,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "crossing"
+   },
+   {
+    "way": 194923800,
+    "highway": "primary",
+    "name": "10th Avenue",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 277945780,
+    "highway": "pedestrian",
+    "name": null,
+    "bridge": null,
+    "layer": "2",
+    "area": "yes",
+    "footway": null
+   },
+   {
+    "way": 1501251547,
+    "highway": "footway",
+    "name": "High Line",
+    "bridge": "viaduct",
+    "layer": "2",
+    "area": null,
+    "footway": null
+   }
+  ],
+  "unmapped_nodes": 0,
+  "steps": [
+   "depart   (28 m)",
+   "turn right  (396 m)",
+   "turn left  (47 m)",
+   "turn slight left High Line (7 m)",
+   "arrive left High Line (0 m)"
+  ],
+  "geometry": {
+   "coordinates": [
+    [
+     -74.005026,
+     40.747264
+    ],
+    [
+     -74.004732,
+     40.74714
+    ],
+    [
+     -74.004745,
+     40.747122
+    ],
+    [
+     -74.004775,
+     40.747081
+    ],
+    [
+     -74.004804,
+     40.747041
+    ],
+    [
+     -74.004818,
+     40.747021
+    ],
+    [
+     -74.005192,
+     40.746522
+    ],
+    [
+     -74.0052,
+     40.746511
+    ],
+    [
+     -74.005235,
+     40.746464
+    ],
+    [
+     -74.005267,
+     40.746421
+    ],
+    [
+     -74.005279,
+     40.746405
+    ],
+    [
+     -74.005621,
+     40.745943
+    ],
+    [
+     -74.00563,
+     40.745926
+    ],
+    [
+     -74.005668,
+     40.745872
+    ],
+    [
+     -74.005691,
+     40.745839
+    ],
+    [
+     -74.005709,
+     40.745805
+    ],
+    [
+     -74.005788,
+     40.745697
+    ],
+    [
+     -74.006041,
+     40.745351
+    ],
+    [
+     -74.006089,
+     40.745286
+    ],
+    [
+     -74.006122,
+     40.745241
+    ],
+    [
+     -74.006132,
+     40.745227
+    ],
+    [
+     -74.006467,
+     40.74477
+    ],
+    [
+     -74.006482,
+     40.744749
+    ],
+    [
+     -74.00652,
+     40.744702
+    ],
+    [
+     -74.00655,
+     40.744666
+    ],
+    [
+     -74.006565,
+     40.744645
+    ],
+    [
+     -74.006571,
+     40.744635
+    ],
+    [
+     -74.00654,
+     40.7446
+    ],
+    [
+     -74.006825,
+     40.744205
+    ],
+    [
+     -74.006879,
+     40.744195
+    ],
+    [
+     -74.006893,
+     40.744177
+    ],
+    [
+     -74.006939,
+     40.744117
+    ],
+    [
+     -74.006985,
+     40.744055
+    ],
+    [
+     -74.006855,
+     40.744
+    ],
+    [
+     -74.006868,
+     40.743983
+    ],
+    [
+     -74.006768,
+     40.743937
+    ],
+    [
+     -74.006851,
+     40.743823
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006891,
+     40.743742
+    ],
+    [
+     -74.006891,
+     40.7437
+    ]
+   ],
+   "type": "LineString"
+  }
+ },
+ {
+  "test": "T4 City Hall Park -> DUMBO (Washington St & Front St)",
+  "distance_m": 2201,
+  "snaps": [
+   {
+    "name": "",
+    "location": [
+     -74.005786,
+     40.71304
+    ],
+    "distance": 39.0
+   },
+   {
+    "name": "",
+    "location": [
+     -73.989396,
+     40.702467
+    ],
+    "distance": 7.4
+   }
+  ],
+  "ways": [
+   {
+    "way": 808611022,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "3",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 808611019,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 439842790,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "4",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 439842776,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "4",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 375157261,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "4",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 439842780,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "4",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 439842769,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "4",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 808611045,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 808611044,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "3",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 808611040,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 808611039,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": "yes",
+    "layer": "1",
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 432550260,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 40534362,
+    "highway": "footway",
+    "name": "Brooklyn Bridge Promenade",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 1015701527,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1256175367,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "crossing"
+   },
+   {
+    "way": 1153282559,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "crossing"
+   },
+   {
+    "way": 1153282554,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   },
+   {
+    "way": 1153282545,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": "sidewalk"
+   }
+  ],
+  "unmapped_nodes": 0,
+  "steps": [
+   "depart straight  (6 m)",
+   "turn right City Hall Park Greenway (81 m)",
+   "continue right City Hall Park Greenway (25 m)",
+   "turn right Centre Street (4 m)",
+   "turn left  (7 m)",
+   "new name straight Brooklyn Bridge Promenade (120 m)",
+   "fork slight right Brooklyn Bridge Promenade (664 m)",
+   "fork slight right Brooklyn Bridge Promenade (488 m)",
+   "fork slight left Brooklyn Bridge Promenade (476 m)",
+   "fork slight left Brooklyn Bridge Promenade (90 m)",
+   "turn sharp left  (13 m)",
+   "new name straight  (113 m)",
+   "turn right  (100 m)",
+   "turn right  (13 m)",
+   "arrive right  (0 m)"
+  ],
+  "geometry": {
+   "coordinates": [
+    [
+     -74.005786,
+     40.71304
+    ],
+    [
+     -74.005748,
+     40.713089
+    ],
+    [
+     -74.005671,
+     40.713053
+    ],
+    [
+     -74.005656,
+     40.713048
+    ],
+    [
+     -74.005643,
+     40.713046
+    ],
+    [
+     -74.005547,
+     40.713047
+    ],
+    [
+     -74.005516,
+     40.713046
+    ],
+    [
+     -74.005485,
+     40.71304
+    ],
+    [
+     -74.005452,
+     40.713027
+    ],
+    [
+     -74.005302,
+     40.712955
+    ],
+    [
+     -74.005199,
+     40.712906
+    ],
+    [
+     -74.004913,
+     40.712763
+    ],
+    [
+     -74.004898,
+     40.712738
+    ],
+    [
+     -74.004893,
+     40.712724
+    ],
+    [
+     -74.004893,
+     40.71271
+    ],
+    [
+     -74.004901,
+     40.712589
+    ],
+    [
+     -74.004899,
+     40.712576
+    ],
+    [
+     -74.004892,
+     40.712564
+    ],
+    [
+     -74.004873,
+     40.712548
+    ],
+    [
+     -74.004908,
+     40.712524
+    ],
+    [
+     -74.004882,
+     40.712504
+    ],
+    [
+     -74.004847,
+     40.712476
+    ],
+    [
+     -74.004805,
+     40.712442
+    ],
+    [
+     -74.004786,
+     40.712427
+    ],
+    [
+     -74.004787,
+     40.71242
+    ],
+    [
+     -74.004785,
+     40.712404
+    ],
+    [
+     -74.004776,
+     40.71239
+    ],
+    [
+     -74.004757,
+     40.712371
+    ],
+    [
+     -74.004431,
+     40.712114
+    ],
+    [
+     -74.004168,
+     40.711905
+    ],
+    [
+     -74.003956,
+     40.711737
+    ],
+    [
+     -74.003891,
+     40.711684
+    ],
+    [
+     -74.003802,
+     40.711597
+    ],
+    [
+     -74.003696,
+     40.71153
+    ],
+    [
+     -74.001437,
+     40.709724
+    ],
+    [
+     -74.001294,
+     40.709609
+    ],
+    [
+     -74.000954,
+     40.709352
+    ],
+    [
+     -74.00066,
+     40.709125
+    ],
+    [
+     -73.999893,
+     40.708516
+    ],
+    [
+     -73.999475,
+     40.708174
+    ],
+    [
+     -73.998633,
+     40.707493
+    ],
+    [
+     -73.998459,
+     40.707367
+    ],
+    [
+     -73.998446,
+     40.707313
+    ],
+    [
+     -73.998436,
+     40.707298
+    ],
+    [
+     -73.9983,
+     40.70719
+    ],
+    [
+     -73.998279,
+     40.707183
+    ],
+    [
+     -73.998218,
+     40.707174
+    ],
+    [
+     -73.997749,
+     40.706794
+    ],
+    [
+     -73.997003,
+     40.706205
+    ],
+    [
+     -73.996376,
+     40.705709
+    ],
+    [
+     -73.995759,
+     40.705214
+    ],
+    [
+     -73.995637,
+     40.705117
+    ],
+    [
+     -73.995394,
+     40.704922
+    ],
+    [
+     -73.995075,
+     40.704667
+    ],
+    [
+     -73.994563,
+     40.704271
+    ],
+    [
+     -73.994485,
+     40.704209
+    ],
+    [
+     -73.994408,
+     40.704192
+    ],
+    [
+     -73.994385,
+     40.704183
+    ],
+    [
+     -73.994252,
+     40.704076
+    ],
+    [
+     -73.99424,
+     40.704059
+    ],
+    [
+     -73.994222,
+     40.704
+    ],
+    [
+     -73.992048,
+     40.702262
+    ],
+    [
+     -73.991408,
+     40.701762
+    ],
+    [
+     -73.991222,
+     40.701608
+    ],
+    [
+     -73.990847,
+     40.701313
+    ],
+    [
+     -73.990638,
+     40.701143
+    ],
+    [
+     -73.990611,
+     40.701123
+    ],
+    [
+     -73.990552,
+     40.701096
+    ],
+    [
+     -73.990515,
+     40.701073
+    ],
+    [
+     -73.990222,
+     40.700841
+    ],
+    [
+     -73.989992,
+     40.700668
+    ],
+    [
+     -73.989975,
+     40.700655
+    ],
+    [
+     -73.989944,
+     40.700634
+    ],
+    [
+     -73.989931,
+     40.700625
+    ],
+    [
+     -73.989904,
+     40.700606
+    ],
+    [
+     -73.989889,
+     40.700596
+    ],
+    [
+     -73.989869,
+     40.700583
+    ],
+    [
+     -73.989856,
+     40.700574
+    ],
+    [
+     -73.989848,
+     40.700568
+    ],
+    [
+     -73.989838,
+     40.700562
+    ],
+    [
+     -73.989832,
+     40.70068
+    ],
+    [
+     -73.989826,
+     40.700683
+    ],
+    [
+     -73.989828,
+     40.700713
+    ],
+    [
+     -73.989828,
+     40.700745
+    ],
+    [
+     -73.989827,
+     40.700791
+    ],
+    [
+     -73.989825,
+     40.700802
+    ],
+    [
+     -73.989824,
+     40.700811
+    ],
+    [
+     -73.989821,
+     40.700823
+    ],
+    [
+     -73.98982,
+     40.700832
+    ],
+    [
+     -73.989791,
+     40.701262
+    ],
+    [
+     -73.989787,
+     40.701435
+    ],
+    [
+     -73.989776,
+     40.701602
+    ],
+    [
+     -73.989775,
+     40.70162
+    ],
+    [
+     -73.989772,
+     40.701637
+    ],
+    [
+     -73.989765,
+     40.70168
+    ],
+    [
+     -73.98975,
+     40.701691
+    ],
+    [
+     -73.989743,
+     40.701697
+    ],
+    [
+     -73.989737,
+     40.701698
+    ],
+    [
+     -73.989677,
+     40.701698
+    ],
+    [
+     -73.989617,
+     40.701696
+    ],
+    [
+     -73.989604,
+     40.701686
+    ],
+    [
+     -73.989546,
+     40.702472
+    ],
+    [
+     -73.989396,
+     40.702467
+    ]
+   ],
+   "type": "LineString"
+  }
+ },
+ {
+  "test": "T5 Pearl St under the bridge -> Water St (should stay at street level)",
+  "distance_m": 163,
+  "snaps": [
+   {
+    "name": "",
+    "location": [
+     -74.001735,
+     40.707986
+    ],
+    "distance": 3.3
+   },
+   {
+    "name": "",
+    "location": [
+     -74.000892,
+     40.707051
+    ],
+    "distance": 60.0
+   }
+  ],
+  "ways": [
+   {
+    "way": 1188139983,
+    "highway": "cycleway",
+    "name": "East River Greenway",
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   },
+   {
+    "way": 890490749,
+    "highway": "footway",
+    "name": null,
+    "bridge": null,
+    "layer": null,
+    "area": null,
+    "footway": null
+   }
+  ],
+  "unmapped_nodes": 0,
+  "steps": [
+   "depart   (76 m)",
+   "end of road right  (11 m)",
+   "turn left  (44 m)",
+   "turn left  (32 m)",
+   "arrive right  (0 m)"
+  ],
+  "geometry": {
+   "coordinates": [
+    [
+     -74.001735,
+     40.707986
+    ],
+    [
+     -74.001641,
+     40.70785
+    ],
+    [
+     -74.001607,
+     40.707802
+    ],
+    [
+     -74.001569,
+     40.707748
+    ],
+    [
+     -74.001464,
+     40.707591
+    ],
+    [
+     -74.001312,
+     40.707378
+    ],
+    [
+     -74.001327,
+     40.70737
+    ],
+    [
+     -74.001366,
+     40.70735
+    ],
+    [
+     -74.001419,
+     40.707322
+    ],
+    [
+     -74.001383,
+     40.707251
+    ],
+    [
+     -74.001361,
+     40.707207
+    ],
+    [
+     -74.001298,
+     40.70714
+    ],
+    [
+     -74.001284,
+     40.707124
+    ],
+    [
+     -74.001275,
+     40.707106
+    ],
+    [
+     -74.001236,
+     40.706975
+    ],
+    [
+     -74.001224,
+     40.706961
+    ],
+    [
+     -74.001218,
+     40.706958
+    ],
+    [
+     -74.001188,
+     40.706943
+    ],
+    [
+     -74.001145,
+     40.70694
+    ],
+    [
+     -74.001093,
+     40.70695
+    ],
+    [
+     -74.000892,
+     40.707051
+    ]
+   ],
+   "type": "LineString"
+  }
+ }
+]

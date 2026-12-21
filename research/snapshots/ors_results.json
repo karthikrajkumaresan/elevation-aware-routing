@@ -1,0 +1,1078 @@
+[
+ {
+  "test": "T1 along High Line: Gansevoort stairs top -> 30th St",
+  "distance_m": 1545,
+  "snap_m": [
+   0.0,
+   0.4
+  ],
+  "matched_vertices": "88/88",
+  "ways": [
+   "277885759:steps,layer=2 / 277885764:footway,layer=2 \"High Line\" / 277885771:pedestrian,layer=2,area=yes",
+   "277885764:footway,layer=2 \"High Line\"",
+   "1077054297:footway,bridge=yes,layer=2 \"High Line\"",
+   "277885766:footway,bridge=yes,layer=2 \"High Line\"",
+   "277945772:footway,bridge=yes,layer=2 \"High Line\"",
+   "277945775:footway,bridge=yes,layer=1 \"High Line\"",
+   "1077054296:footway,bridge=yes,layer=2 \"High Line\"",
+   "277885758:footway,bridge=yes,layer=2 \"High Line\"",
+   "1077054294:footway,bridge=yes,layer=2 \"High Line\"",
+   "277945776:footway,bridge=yes,layer=2 \"High Line\"",
+   "277951749:footway,bridge=yes,layer=2 \"High Line\"",
+   "277951750:footway,bridge=covered,layer=1 \"High Line\"",
+   "1501251547:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "277945780:pedestrian,layer=2,area=yes / 1501251547:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "1501251547:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "350563861:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "279829745:pedestrian,area=yes / 350563861:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "350563861:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "1169896439:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "1169896440:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "558490192:footway,bridge=viaduct,layer=2 \"High Line\"",
+   "277945810:footway,bridge=yes,layer=1 \"High Line\"",
+   "1023817125:footway,bridge=yes,layer=1",
+   "277945811:steps,bridge=yes,layer=1 / 1023817125:footway,bridge=yes,layer=1"
+  ],
+  "steps": [
+   "Head west (0 m)",
+   "Turn sharp right onto High Line (7 m)",
+   "Turn right onto High Line (111 m)",
+   "Keep right onto High Line (75 m)",
+   "Continue straight onto High Line (75 m)",
+   "Turn right onto High Line (168 m)",
+   "Turn left onto High Line (39 m)",
+   "Keep left onto High Line (49 m)",
+   "Turn slight left onto High Line (648 m)",
+   "Keep left onto High Line (369 m)",
+   "Turn right onto High Line (4 m)",
+   "Turn left (2 m)",
+   "Arrive at your destination, straight ahead (0 m)"
+  ],
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     -74.00818,
+     40.73982
+    ],
+    [
+     -74.008182,
+     40.73982
+    ],
+    [
+     -74.008181,
+     40.73984
+    ],
+    [
+     -74.008238,
+     40.739842
+    ],
+    [
+     -74.008231,
+     40.739934
+    ],
+    [
+     -74.008218,
+     40.74013
+    ],
+    [
+     -74.008183,
+     40.74013
+    ],
+    [
+     -74.008179,
+     40.740147
+    ],
+    [
+     -74.00814,
+     40.740326
+    ],
+    [
+     -74.008116,
+     40.740404
+    ],
+    [
+     -74.008142,
+     40.740479
+    ],
+    [
+     -74.008067,
+     40.740791
+    ],
+    [
+     -74.008067,
+     40.740796
+    ],
+    [
+     -74.008046,
+     40.740881
+    ],
+    [
+     -74.008016,
+     40.740942
+    ],
+    [
+     -74.00801,
+     40.740953
+    ],
+    [
+     -74.007986,
+     40.740991
+    ],
+    [
+     -74.007905,
+     40.741358
+    ],
+    [
+     -74.007886,
+     40.74145
+    ],
+    [
+     -74.007878,
+     40.741491
+    ],
+    [
+     -74.007849,
+     40.741517
+    ],
+    [
+     -74.00781,
+     40.741551
+    ],
+    [
+     -74.007753,
+     40.741837
+    ],
+    [
+     -74.00775,
+     40.741853
+    ],
+    [
+     -74.007711,
+     40.742063
+    ],
+    [
+     -74.007755,
+     40.742072
+    ],
+    [
+     -74.00765,
+     40.742424
+    ],
+    [
+     -74.007386,
+     40.742787
+    ],
+    [
+     -74.007044,
+     40.743255
+    ],
+    [
+     -74.007019,
+     40.743289
+    ],
+    [
+     -74.006962,
+     40.743372
+    ],
+    [
+     -74.00689,
+     40.743408
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006967,
+     40.743884
+    ],
+    [
+     -74.006973,
+     40.743945
+    ],
+    [
+     -74.006966,
+     40.743982
+    ],
+    [
+     -74.006979,
+     40.744151
+    ],
+    [
+     -74.006951,
+     40.744184
+    ],
+    [
+     -74.00697,
+     40.744384
+    ],
+    [
+     -74.007006,
+     40.744484
+    ],
+    [
+     -74.006971,
+     40.744541
+    ],
+    [
+     -74.006995,
+     40.744588
+    ],
+    [
+     -74.006973,
+     40.744658
+    ],
+    [
+     -74.00691,
+     40.744755
+    ],
+    [
+     -74.006837,
+     40.744856
+    ],
+    [
+     -74.006838,
+     40.744929
+    ],
+    [
+     -74.006686,
+     40.745139
+    ],
+    [
+     -74.006626,
+     40.745178
+    ],
+    [
+     -74.006465,
+     40.745391
+    ],
+    [
+     -74.006425,
+     40.745477
+    ],
+    [
+     -74.006419,
+     40.745596
+    ],
+    [
+     -74.006131,
+     40.745992
+    ],
+    [
+     -74.005602,
+     40.746719
+    ],
+    [
+     -74.005479,
+     40.746818
+    ],
+    [
+     -74.005289,
+     40.747078
+    ],
+    [
+     -74.005267,
+     40.747178
+    ],
+    [
+     -74.005185,
+     40.747276
+    ],
+    [
+     -74.005124,
+     40.747309
+    ],
+    [
+     -74.005063,
+     40.747394
+    ],
+    [
+     -74.00465,
+     40.747957
+    ],
+    [
+     -74.004621,
+     40.748022
+    ],
+    [
+     -74.004543,
+     40.748128
+    ],
+    [
+     -74.004503,
+     40.748156
+    ],
+    [
+     -74.00432,
+     40.748406
+    ],
+    [
+     -74.004291,
+     40.748531
+    ],
+    [
+     -74.004188,
+     40.748673
+    ],
+    [
+     -74.004067,
+     40.748757
+    ],
+    [
+     -74.003837,
+     40.749073
+    ],
+    [
+     -74.00367,
+     40.7493
+    ],
+    [
+     -74.003666,
+     40.749312
+    ],
+    [
+     -74.003625,
+     40.749433
+    ],
+    [
+     -74.003559,
+     40.749562
+    ],
+    [
+     -74.003453,
+     40.74971
+    ],
+    [
+     -74.003374,
+     40.74982
+    ],
+    [
+     -74.003365,
+     40.749833
+    ],
+    [
+     -74.003335,
+     40.749874
+    ],
+    [
+     -74.003317,
+     40.749899
+    ],
+    [
+     -74.003167,
+     40.750107
+    ],
+    [
+     -74.002952,
+     40.750407
+    ],
+    [
+     -74.00251,
+     40.751009
+    ],
+    [
+     -74.002085,
+     40.751592
+    ],
+    [
+     -74.001968,
+     40.751817
+    ],
+    [
+     -74.001934,
+     40.752003
+    ],
+    [
+     -74.001936,
+     40.752095
+    ],
+    [
+     -74.001987,
+     40.752296
+    ],
+    [
+     -74.00194,
+     40.752306
+    ],
+    [
+     -74.001944,
+     40.752318
+    ],
+    [
+     -74.001944,
+     40.752319
+    ]
+   ]
+  }
+ },
+ {
+  "test": "T2 street origin under High Line (10th Ave/17th) -> 10th Ave/20th",
+  "distance_m": 314,
+  "snap_m": [
+   8.4,
+   22.1
+  ],
+  "matched_vertices": "20/22",
+  "ways": [
+   "277945780:pedestrian,layer=2,area=yes",
+   "194923800:primary \"10th Avenue\"",
+   "888552611:footway,footway=crossing",
+   "894118376:footway,footway=sidewalk",
+   "1163503053:footway,footway=sidewalk",
+   "1163503052:footway,footway=crossing",
+   "1163503054:footway,footway=sidewalk",
+   "1111358098:footway,footway=sidewalk",
+   "1111358096:footway,footway=crossing",
+   "1111358101:footway,footway=sidewalk",
+   "1418250022:footway,footway=sidewalk",
+   "1111358099:footway,footway=crossing",
+   "1418250021:footway,footway=sidewalk"
+  ],
+  "steps": [
+   "Head north on High Line (7 m)",
+   "Keep right (32 m)",
+   "Turn right onto 10th Avenue (2 m)",
+   "Turn right (11 m)",
+   "Turn left (238 m)",
+   "Turn right (23 m)",
+   "Arrive at your destination, on the left (0 m)"
+  ],
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     -74.006899,
+     40.743698
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006768,
+     40.743937
+    ],
+    [
+     -74.006868,
+     40.743983
+    ],
+    [
+     -74.006855,
+     40.744
+    ],
+    [
+     -74.006736,
+     40.743951
+    ],
+    [
+     -74.006692,
+     40.744011
+    ],
+    [
+     -74.006646,
+     40.744075
+    ],
+    [
+     -74.006305,
+     40.744541
+    ],
+    [
+     -74.006297,
+     40.744554
+    ],
+    [
+     -74.006266,
+     40.744597
+    ],
+    [
+     -74.006227,
+     40.74465
+    ],
+    [
+     -74.00621,
+     40.744673
+    ],
+    [
+     -74.005877,
+     40.74512
+    ],
+    [
+     -74.005834,
+     40.745178
+    ],
+    [
+     -74.005786,
+     40.745244
+    ],
+    [
+     -74.005453,
+     40.7457
+    ],
+    [
+     -74.00543,
+     40.745732
+    ],
+    [
+     -74.005407,
+     40.745764
+    ],
+    [
+     -74.005374,
+     40.74581
+    ],
+    [
+     -74.005363,
+     40.745824
+    ],
+    [
+     -74.005127,
+     40.745726
+    ]
+   ]
+  }
+ },
+ {
+  "test": "T3 10th Ave near 22nd St (street) -> 10th Ave & 17th St corner (street)",
+  "distance_m": 478,
+  "snap_m": [
+   4.6,
+   8.4
+  ],
+  "matched_vertices": "35/37",
+  "ways": [
+   "1418247885:footway,footway=sidewalk",
+   "1418247886:footway,footway=crossing",
+   "1418247887:footway,footway=sidewalk",
+   "1111358104:footway,footway=sidewalk",
+   "1418250008:footway,footway=sidewalk",
+   "1316057295:footway,footway=crossing",
+   "1418250010:footway,footway=sidewalk",
+   "1111358102:footway,footway=sidewalk",
+   "1418250018:footway,footway=sidewalk",
+   "1316057292:footway,footway=crossing",
+   "1418250016:footway,footway=sidewalk",
+   "1111358100:footway,footway=sidewalk",
+   "1111358096:footway,footway=crossing",
+   "1111358097:footway,footway=sidewalk",
+   "1163503048:footway,footway=sidewalk",
+   "1163503049:footway,footway=crossing",
+   "1163503050:footway,footway=sidewalk",
+   "1234764334:footway,footway=sidewalk",
+   "888552611:footway,footway=crossing",
+   "194923800:primary \"10th Avenue\"",
+   "277945780:pedestrian,layer=2,area=yes"
+  ],
+  "steps": [
+   "Head southeast (28 m)",
+   "Turn right (318 m)",
+   "Turn left (78 m)",
+   "Turn left (12 m)",
+   "Turn right onto 10th Avenue (2 m)",
+   "Turn left (32 m)",
+   "Turn slight left onto High Line (7 m)",
+   "Arrive at High Line, on the left (0 m)"
+  ],
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     -74.005026,
+     40.747264
+    ],
+    [
+     -74.004732,
+     40.74714
+    ],
+    [
+     -74.004745,
+     40.747122
+    ],
+    [
+     -74.004775,
+     40.747081
+    ],
+    [
+     -74.004804,
+     40.747041
+    ],
+    [
+     -74.004818,
+     40.747021
+    ],
+    [
+     -74.005192,
+     40.746522
+    ],
+    [
+     -74.0052,
+     40.746511
+    ],
+    [
+     -74.005235,
+     40.746464
+    ],
+    [
+     -74.005267,
+     40.746421
+    ],
+    [
+     -74.005279,
+     40.746405
+    ],
+    [
+     -74.00562,
+     40.745943
+    ],
+    [
+     -74.00563,
+     40.745926
+    ],
+    [
+     -74.005668,
+     40.745872
+    ],
+    [
+     -74.005691,
+     40.745839
+    ],
+    [
+     -74.005708,
+     40.745805
+    ],
+    [
+     -74.005787,
+     40.745697
+    ],
+    [
+     -74.006041,
+     40.745351
+    ],
+    [
+     -74.006089,
+     40.745286
+    ],
+    [
+     -74.006122,
+     40.745241
+    ],
+    [
+     -74.006132,
+     40.745227
+    ],
+    [
+     -74.006467,
+     40.74477
+    ],
+    [
+     -74.006481,
+     40.744749
+    ],
+    [
+     -74.00652,
+     40.744702
+    ],
+    [
+     -74.00655,
+     40.744666
+    ],
+    [
+     -74.006565,
+     40.744645
+    ],
+    [
+     -74.00654,
+     40.7446
+    ],
+    [
+     -74.006825,
+     40.744205
+    ],
+    [
+     -74.006879,
+     40.744195
+    ],
+    [
+     -74.006892,
+     40.744177
+    ],
+    [
+     -74.006939,
+     40.744117
+    ],
+    [
+     -74.006985,
+     40.744055
+    ],
+    [
+     -74.006855,
+     40.744
+    ],
+    [
+     -74.006868,
+     40.743983
+    ],
+    [
+     -74.006768,
+     40.743937
+    ],
+    [
+     -74.006901,
+     40.743761
+    ],
+    [
+     -74.006899,
+     40.743698
+    ]
+   ]
+  }
+ },
+ {
+  "test": "T4 City Hall Park -> DUMBO (Washington St & Front St)",
+  "distance_m": 1991,
+  "snap_m": [
+   170.9,
+   7.5
+  ],
+  "matched_vertices": "50/51",
+  "ways": [
+   "808611022:footway,bridge=yes,layer=3 \"Brooklyn Bridge Promenade\"",
+   "808611019:footway \"Brooklyn Bridge Promenade\"",
+   "439842790:footway,bridge=yes,layer=4 \"Brooklyn Bridge Promenade\"",
+   "439842783:footway,bridge=yes,layer=4 \"Brooklyn Bridge Promenade\"",
+   "375157261:footway,bridge=yes,layer=4 \"Brooklyn Bridge Promenade\"",
+   "439842780:footway,bridge=yes,layer=4 \"Brooklyn Bridge Promenade\"",
+   "439842769:footway,bridge=yes,layer=4 \"Brooklyn Bridge Promenade\"",
+   "808611045:footway \"Brooklyn Bridge Promenade\"",
+   "808611044:footway,bridge=yes,layer=3 \"Brooklyn Bridge Promenade\"",
+   "808611040:footway \"Brooklyn Bridge Promenade\"",
+   "808611039:footway,bridge=yes,layer=1 \"Brooklyn Bridge Promenade\"",
+   "432550260:footway \"Brooklyn Bridge Promenade\"",
+   "40534362:footway \"Brooklyn Bridge Promenade\"",
+   "808611023:footway,bridge=yes,layer=1 \"Brooklyn Bridge Promenade\"",
+   "1256165015:footway \"Brooklyn Bridge Promenade\"",
+   "1256165016:steps \"Brookyln Bridge Promenade\"",
+   "1256165017:footway \"Brookyln Bridge Promenade\"",
+   "1256165018:steps \"Brookyln Bridge Promenade\"",
+   "1256165019:footway \"Brookyln Bridge Promenade\"",
+   "39513382:steps \"Brookyln Bridge Promenade\"",
+   "1256165020:footway \"Brookyln Bridge Promenade\"",
+   "1256165022:footway \"Brookyln Bridge Promenade\"",
+   "1256175368:footway,footway=sidewalk",
+   "1153282558:footway,footway=sidewalk",
+   "1256175367:footway,footway=crossing",
+   "1153282559:footway,footway=crossing",
+   "1153282554:footway,footway=sidewalk",
+   "1255802472:footway,footway=sidewalk",
+   "1153282553:footway,footway=crossing",
+   "1153282596:footway,footway=sidewalk",
+   "1153282545:footway,footway=sidewalk",
+   "1153282551:footway,footway=crossing",
+   "1153282572:footway,footway=sidewalk",
+   "1153282550:footway,footway=sidewalk"
+  ],
+  "steps": [
+   "Head southeast on Brooklyn Bridge Promenade (1660 m)",
+   "Keep left onto Brooklyn Bridge Promenade (90 m)",
+   "Turn sharp left (13 m)",
+   "Turn right (1 m)",
+   "Turn left (113 m)",
+   "Keep right (13 m)",
+   "Turn sharp left (88 m)",
+   "Turn right (13 m)",
+   "Arrive at your destination, on the right (0 m)"
+  ],
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     -74.004168,
+     40.711905
+    ],
+    [
+     -74.003802,
+     40.711597
+    ],
+    [
+     -74.003695,
+     40.71153
+    ],
+    [
+     -74.001293,
+     40.709609
+    ],
+    [
+     -74.000954,
+     40.709352
+    ],
+    [
+     -74.00066,
+     40.709125
+    ],
+    [
+     -73.998633,
+     40.707493
+    ],
+    [
+     -73.998459,
+     40.707367
+    ],
+    [
+     -73.998371,
+     40.707346
+    ],
+    [
+     -73.998234,
+     40.707238
+    ],
+    [
+     -73.998217,
+     40.707174
+    ],
+    [
+     -73.994485,
+     40.704209
+    ],
+    [
+     -73.994385,
+     40.704183
+    ],
+    [
+     -73.994252,
+     40.704076
+    ],
+    [
+     -73.994222,
+     40.704
+    ],
+    [
+     -73.992048,
+     40.702262
+    ],
+    [
+     -73.991408,
+     40.701762
+    ],
+    [
+     -73.991222,
+     40.701608
+    ],
+    [
+     -73.990847,
+     40.701313
+    ],
+    [
+     -73.990638,
+     40.701143
+    ],
+    [
+     -73.990611,
+     40.701123
+    ],
+    [
+     -73.990515,
+     40.701073
+    ],
+    [
+     -73.990222,
+     40.700841
+    ],
+    [
+     -73.989992,
+     40.700668
+    ],
+    [
+     -73.989975,
+     40.700655
+    ],
+    [
+     -73.989944,
+     40.700634
+    ],
+    [
+     -73.989931,
+     40.700625
+    ],
+    [
+     -73.989903,
+     40.700606
+    ],
+    [
+     -73.989888,
+     40.700596
+    ],
+    [
+     -73.989869,
+     40.700583
+    ],
+    [
+     -73.989856,
+     40.700574
+    ],
+    [
+     -73.989838,
+     40.700562
+    ],
+    [
+     -73.989832,
+     40.70068
+    ],
+    [
+     -73.989826,
+     40.700683
+    ],
+    [
+     -73.989828,
+     40.700713
+    ],
+    [
+     -73.989828,
+     40.700745
+    ],
+    [
+     -73.989827,
+     40.700791
+    ],
+    [
+     -73.989824,
+     40.700811
+    ],
+    [
+     -73.989791,
+     40.701262
+    ],
+    [
+     -73.989787,
+     40.701435
+    ],
+    [
+     -73.989776,
+     40.701602
+    ],
+    [
+     -73.989775,
+     40.70162
+    ],
+    [
+     -73.989772,
+     40.701637
+    ],
+    [
+     -73.989765,
+     40.70168
+    ],
+    [
+     -73.98975,
+     40.701691
+    ],
+    [
+     -73.989736,
+     40.701698
+    ],
+    [
+     -73.989677,
+     40.701698
+    ],
+    [
+     -73.989617,
+     40.701696
+    ],
+    [
+     -73.989604,
+     40.701686
+    ],
+    [
+     -73.989546,
+     40.702472
+    ],
+    [
+     -73.989396,
+     40.702467
+    ]
+   ]
+  }
+ },
+ {
+  "test": "T5 Pearl St under the bridge -> Water St (should stay at street level)",
+  "distance_m": 202,
+  "snap_m": [
+   6.5,
+   60.0
+  ],
+  "matched_vertices": "11/13",
+  "ways": [
+   "5670168:residential \"Peck Slip\"",
+   "1329363282:primary \"South Street\"",
+   "1188139991:footway,footway=crossing",
+   "1188139993:footway",
+   "1188139992:footway",
+   "1188140002:footway",
+   "890490749:footway"
+  ],
+  "steps": [
+   "Head southeast on Peck Slip (89 m)",
+   "Turn left onto South Street (4 m)",
+   "Turn right (31 m)",
+   "Turn right (47 m)",
+   "Turn sharp left (31 m)",
+   "Arrive at your destination, on the right (0 m)"
+  ],
+  "geometry": {
+   "type": "LineString",
+   "coordinates": [
+    [
+     -74.001641,
+     40.708037
+    ],
+    [
+     -74.001462,
+     40.707871
+    ],
+    [
+     -74.001041,
+     40.707461
+    ],
+    [
+     -74.000992,
+     40.707409
+    ],
+    [
+     -74.000957,
+     40.70743
+    ],
+    [
+     -74.000939,
+     40.707408
+    ],
+    [
+     -74.000891,
+     40.707352
+    ],
+    [
+     -74.000867,
+     40.707324
+    ],
+    [
+     -74.000757,
+     40.707196
+    ],
+    [
+     -74.001218,
+     40.706958
+    ],
+    [
+     -74.001188,
+     40.706943
+    ],
+    [
+     -74.001093,
+     40.70695
+    ],
+    [
+     -74.000892,
+     40.70705
+    ]
+   ]
+  }
+ }
+]

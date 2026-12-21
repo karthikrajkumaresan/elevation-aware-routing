@@ -1,0 +1,41 @@
+[
+  {
+    "type": "way",
+    "id": 194923800,
+    "tags": {
+      "cycleway:left": "track",
+      "cycleway:left:oneway": "yes",
+      "highway": "primary",
+      "lanes": "4",
+      "maxspeed": "25 mph",
+      "name": "10th Avenue",
+      "name:ru": "10-я Авеню",
+      "oneway": "yes",
+      "surface": "asphalt",
+      "wikidata": "Q130388",
+      "wikipedia": "en:Tenth Avenue (Manhattan)"
+    },
+    "nodes": [
+      42449341,
+      8261123428,
+      8261123510,
+      8261123509,
+      8261123440
+    ],
+    "geometry": [
+      {
+        "lat": 40.7434700,
+        "lon": -74.0072380
+      },
+      {
+        "lat": 40.7435355,
+        "lon": -74.0071905
+      },
+      {
+        "lat": 40.7438616,
+        "lon": -74.0069551
+      },
+      "…"
+    ]
+  }
+]
