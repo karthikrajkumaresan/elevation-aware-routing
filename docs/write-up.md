@@ -1,6 +1,6 @@
 # Elevation-aware pedestrian routing: write-up
 
-*Draft of 2026-12-22. Every number comes from the repo's tests and data.*
+*22 December 2026. Every number comes from the repo's tests and data.*
 
 ## The problem
 
