@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Elevation-aware walking routes</title>
 <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
 <style>
@@ -13,7 +14,10 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { display: flex; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; color: var(--ink); background: var(--bg); }
-  aside { width: 400px; flex: 0 0 400px; height: 100%; overflow-y: auto; border-right: 1px solid var(--line); padding: 18px 18px 40px; }
+  aside { width: 400px; flex: 0 0 400px; height: 100%; overflow-y: auto; border-right: 1px solid var(--line); padding: 18px;
+          display: flex; flex-direction: column; }
+  aside > * { flex-shrink: 0; }
+  .bottom { margin-top: auto; }  /* scenarios sit at the bottom; the panel itself scrolls only in a very short window */
   #map { flex: 1; height: 100%; }
   h1 { font-size: 18px; margin: 0 0 4px; }
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
@@ -24,12 +28,12 @@
 
   label.check { display: flex; gap: 8px; align-items: center; cursor: pointer; margin-top: 8px; }
 
-  .scen { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .scen { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
   .scen button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 0; cursor: pointer;
                  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); }
   .scen button:hover { border-color: var(--aware); color: var(--aware); }
   .scen button.on { background: var(--aware); border-color: var(--aware); color: #fff; }
-  .scen-text { margin-top: 8px; min-height: 2.9em; }
+  .scen-text { margin: 8px 0 0; min-height: 2.9em; }
 
 
   .res h3 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
@@ -47,7 +51,11 @@
   li { margin: 2px 0; }
   .warn { margin-top: 8px; padding: 6px 9px; border-radius: 7px; background: #fbf1d9; color: #7a5600; font-size: 12.5px; }
   .err { padding: 8px 10px; border-radius: 7px; background: #f8e3df; color: var(--flat); font-size: 13px; }
-  .legend { padding: 11px 14px 10px; }
+  /* map key: a box at the map's bottom right, folded by clicking its title */
+  .legend { width: 372px; padding: 9px 13px; background: #fff; border-radius: 5px; box-shadow: 0 1px 5px rgba(0,0,0,.4); color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  .legend:not([open]) { width: auto; }
+  .legend summary { cursor: pointer; font-weight: 600; }
+  .legend[open] summary { margin-bottom: 8px; }
   .lg-h { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 7px; }
   .lg-grid + .lg-h { margin-top: 12px; }
   .lg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
@@ -133,13 +141,39 @@
   .mini { display: inline-flex; background: #ebe9e3; border-radius: 7px; padding: 2px; gap: 2px; }
   .mini button { border: 0; background: none; border-radius: 5px; padding: 2px 9px; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
   .mini button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-  .foot { margin-top: 14px; }
   .compare { font-size: 12.5px; padding: 7px 10px; border-radius: 8px; background: #eef4fc; margin: 0 0 10px; }
-  #results { margin-top: 10px; }
+  /* the route card takes the space left over, and only its body scrolls; the tabs above it stay in view */
+  #results { margin-top: 10px; flex: 1 1 0; min-height: 200px; display: flex; flex-direction: column; overflow-y: auto; }
+  #results .rcard { flex: 0 1 auto; min-height: 0; margin-bottom: 0; display: flex; flex-direction: column; }
+  .rtabs { flex: none; }
+  .rbody { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 4px; }
+  /* slim rounded scroll bar with no track; it darkens under the pointer */
+  aside ::-webkit-scrollbar, aside::-webkit-scrollbar { width: 10px; }
+  aside ::-webkit-scrollbar-track, aside::-webkit-scrollbar-track { background: transparent; }
+  aside ::-webkit-scrollbar-thumb, aside::-webkit-scrollbar-thumb { background: #d5d2ca; border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+  aside ::-webkit-scrollbar-thumb:hover, aside::-webkit-scrollbar-thumb:hover { background-color: #a3a19b; }
+  @supports not selector(::-webkit-scrollbar) { aside, .rbody { scrollbar-width: thin; scrollbar-color: #d5d2ca transparent; } }
   .compare.bad { background: #f8e3df; color: var(--flat); }
   .switch { margin-top: 3px; border: 1px solid var(--aware); background: #fff; color: var(--aware); border-radius: 6px; padding: 2px 8px;
             font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
   .switch:hover { background: var(--aware); color: #fff; }
+  /* elevation profile */
+  .prof { position: relative; margin: 2px 0 10px; }
+  .prof svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .prof text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .prof .tip { position: absolute; top: -6px; pointer-events: none; background: rgba(29,29,27,.92); color: #fff; font-size: 11.5px; line-height: 1.4;
+               padding: 5px 8px; border-radius: 6px; white-space: nowrap; display: none; z-index: 5; }
+  .prof .tip i { display: inline-block; width: 12px; border-top: 3px solid; margin-right: 5px; vertical-align: middle; }
+  .stats { font-size: 12.5px; color: var(--muted); margin: 0 0 4px; }
+  .stats b { color: var(--ink); font-weight: 600; }
+  .chg li.turn { color: var(--muted); padding: 2px 7px 2px 40px; font-size: 12.5px; cursor: default; }
+  .chg li.info { cursor: default; }
+  .chg .ic { flex: 0 0 24px; height: 24px; display: grid; place-items: center; color: var(--muted); font-weight: 700; }
+  .linkish { border: 0; background: none; color: var(--aware); font: inherit; font-size: 12.5px; padding: 0; cursor: pointer; }
+  details.segs { margin-top: 10px; font-size: 12.5px; } details.segs summary { cursor: pointer; color: var(--aware); }
+  .segs table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .segs th { text-align: left; color: var(--muted); font-weight: 500; } .segs td, .segs th { padding: 3px 4px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .segs td:nth-child(n+3), .segs th:nth-child(n+3) { text-align: right; }
   .sub-h { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; text-transform: uppercase; letter-spacing: .05em; }
 </style>
 </head>
@@ -163,12 +197,20 @@
 
   <div id="results"></div>
 
-  <h2>Map key</h2>
-  <div class="legend card">
+  <div class="bottom">
+  <h2>Test scenarios</h2>
+  <div class="scen" id="scen"></div>
+  <p class="scen-text small muted" id="scenText">Fixed starts and ends from the validation tests. Hover a button for its name.</p>
+  </div>
+</aside>
+<div id="map">
+<!-- inside #map so it never takes width from the map; keyBox moves it to the corner -->
+<details class="legend" id="legend" open>
+    <summary>Map key</summary>
     <div class="lg-h">Routes</div>
     <div class="lg-grid">
-      <div><span class="sym"><span class="lg-line" style="border-top:4px solid var(--aware)"></span></span>Elevation-aware</div>
-      <div><span class="sym"><span class="lg-line" style="border-top:3px dashed var(--flat)"></span></span>2D (stock ORS)</div>
+      <div><span class="sym"><span class="lg-line" style="border-top:4px solid var(--aware)"></span></span><span data-name="aware">Elevation-aware</span></div>
+      <div><span class="sym"><span class="lg-line" style="border-top:3px dashed var(--flat)"></span></span><span data-name="flat">2D (stock ORS)</span></div>
       <div><span class="sym"><span class="badge stairs sm">1</span></span>Level change, in order</div>
       <div><span class="sym"><span class="badge no-access sm">✕</span></span>Level change, no stairs</div>
     </div>
@@ -182,23 +224,16 @@
       <div><span class="sym"><span class="lg-line" style="border-top:3px dotted var(--lift)"></span></span>Elevator link we added</div>
     </div>
     <p class="lg-note">Zoom all the way in to see stairs and elevators as icons with labels. Click anything for its OSM details. A filled ring is a cut checked by hand.</p>
-  </div>
-
-  <h2>Test scenarios</h2>
-  <div class="scen" id="scen"></div>
-  <p class="scen-text small muted" id="scenText">Fixed starts and ends from the validation tests. Hover a button for its name.</p>
-
-  <p class="small muted foot">Map / Satellite: top right of the map. Map © OpenStreetMap contributors; satellite imagery © Esri, Maxar, Earthstar Geographics. Routing data: OSM extract of 21 Dec 2026, ODbL. API: <a href="/docs">/docs</a>.</p>
-</aside>
-<div id="map"></div>
+</details>
+</div>
 <div class="hint" id="hint">Click the map to set the start (A)</div>
 
 <script src="/static/vendor/leaflet/leaflet.js"></script>
 <script>
 const map = L.map('map', { zoomControl: true }).setView([40.7455, -74.0055], 16);
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-});
+const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: OSM_CREDIT });
+map.attributionControl.addAttribution(OSM_CREDIT);  // routes and structures are OSM data in every view, satellite included
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const imagery = L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
   maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
@@ -212,7 +247,7 @@ map.on('baselayerchange', e => localStorage.setItem('base', e.name));
 map.createPane('overlay'); map.getPane('overlay').style.zIndex = 410;
 map.createPane('routes'); map.getPane('routes').style.zIndex = 420;
 
-const st = { origin: null, destination: null, level: { origin: 'auto', destination: 'auto' }, levelBy: {}, names: {}, active: 'origin', tab: 'aware', last: null, preference: 'recommended', seq: 0 };
+const st = { origin: null, destination: null, level: { origin: 'auto', destination: 'auto' }, levelBy: {}, names: {}, active: 'origin', tab: 'aware', last: null, compare: null, turns: false, preference: 'recommended', seq: 0 };
 const layers = { aware: L.layerGroup().addTo(map), flat: L.layerGroup().addTo(map) };
 const markers = {};
 const $ = id => document.getElementById(id);
@@ -236,12 +271,15 @@ map.on('zoomend', zoomClass); zoomClass();
 // ---- overlay: decks, stairs, elevators, cuts
 const structures = L.layerGroup().addTo(map);
 // Both routes are on by default; either can be switched off here (the side panel tabs only choose which one is described).
-const routeLabel = (cls, text) => `<span class="lc-line ${cls}"></span>${text}`;
+const routeLabel = (cls, text) => `<span class="lc-line ${cls}"></span><span data-name="${cls}">${text}</span>`;
 L.control.layers(bases, {
   [routeLabel('aware', 'Elevation-aware route')]: layers.aware,
   [routeLabel('flat', '2D route (stock ORS)')]: layers.flat,
   'Decks, stairs, elevators, cuts': structures,
 }, { collapsed: false }).addTo(map);
+const keyBox = L.control({ position: 'bottomright' });
+keyBox.onAdd = () => { const el = $('legend'); L.DomEvent.disableClickPropagation(el).disableScrollPropagation(el); return el; };
+keyBox.addTo(map);
 fetch('/overlay').then(r => r.json()).then(fc => {
   L.geoJSON(fc, {
     pane: 'overlay',
@@ -292,10 +330,11 @@ fetch('/scenarios').then(r => r.json()).then(list => {
       document.querySelectorAll('#scen button').forEach(x => x.classList.toggle('on', x === b));
       history.replaceState(null, '', '#' + s.id);
       // the scenario says which level the person is on, so the presets send it
+      st.compare = s.compare || null; st.tab = 'aware';
       setLevel('origin', s.levels[0], 'scenario'); setLevel('destination', s.levels[1], 'scenario');
       setPoint('origin', s.origin); setPoint('destination', s.destination); st.active = null; showInputs();
       $('scenText').innerHTML = `<b>${esc(s.id)} · ${esc(s.title)}.</b> ${esc(s.text)}`;
-      map.fitBounds(L.latLngBounds([s.origin, s.destination]).pad(0.35));
+      map.fitBounds(L.latLngBounds([s.origin, s.destination]).pad(0.35), { paddingBottomRight: [$('legend').offsetWidth, 0] });  // keep the trip clear of the map key
       route();
     };
     $('scen').appendChild(b);
@@ -324,6 +363,7 @@ function setPoint(end, latlng) {
   showInputs();
 }
 function leaveScenario() {
+  st.compare = null;
   if (!location.hash) return;
   history.replaceState(null, '', location.pathname + location.search);
   document.querySelectorAll('#scen button').forEach(x => x.classList.remove('on'));
@@ -410,7 +450,7 @@ async function route() {
   if (st.level.destination !== 'auto') aBody.destination_level = st.level.destination;
   const [aware, flat] = await Promise.all([
     post(aBody).catch(e => ({ error: e.message })),
-    post({ ...base, mode: '2d' }).catch(e => ({ error: e.message })),
+    post(st.compare === 'levels' ? { ...aBody, origin_level: 'ground', destination_level: 'ground' } : { ...base, mode: '2d' }).catch(e => ({ error: e.message })),
   ]);
   if (seq !== st.seq) return;  // a newer request has started
   $('results').classList.remove('busy');
@@ -419,13 +459,14 @@ async function route() {
 }
 
 const ROUTE_STYLE = { aware: { color: '#1f5fbf', weight: 7, dashArray: null }, flat: { color: '#c8372d', weight: 4, dashArray: '8 7' } };
-const TITLE = { aware: 'Elevation-aware', flat: '2D (stock ORS)' };
+const title = k => st.compare === 'levels' ? { aware: 'On the High Line', flat: 'On the street' }[k] : { aware: 'Elevation-aware', flat: '2D (stock ORS)' }[k];
 
 // Both routes are drawn at full strength. The thin dashed 2D line always goes over the thick blue one, so both
 // stay visible where they share streets.
 function render() {
   const { aware, flat } = st.last, fcs = { aware, flat };
   clearRoutes();
+  document.querySelectorAll('[data-name]').forEach(x => x.textContent = title(x.dataset.name));
   for (const k of ['aware', 'flat']) {
     const fc = fcs[k];
     if (!fc || fc.error) continue;
@@ -436,14 +477,19 @@ function render() {
     const fc = fcs[k], bad = fc && !fc.error && fc.level_changes.some(c => c.kind === 'no-access');
     const val = !fc || fc.error ? 'error'
       : `${Math.round(fc.features[0].properties.distance_m)} m <small>· ${Math.max(1, Math.round(fc.features[0].properties.duration_s / 60))} min</small>${bad ? ' <span class="x">✕</span>' : ''}`;
-    return `<button class="${k}${st.tab === k ? ' on' : ''}" data-tab="${k}"><span class="nm"><span class="ln ${k}"></span>${TITLE[k]}</span><div class="v">${val}</div></button>`;
+    return `<button class="${k}${st.tab === k ? ' on' : ''}" data-tab="${k}"><span class="nm"><span class="ln ${k}"></span>${title(k)}</span><div class="v">${val}</div></button>`;
   };
   const fc = fcs[st.tab];
   $('results').innerHTML = `<div class="card rcard"><div class="rtabs">${tab('aware')}${tab('flat')}</div><div class="rbody">` +
-    compare(aware, flat) + (fc.error ? `<div class="err">${esc(fc.error)}</div>` : card(st.tab, fc)) + `</div></div>`;
+    compare(aware, flat) + chart(fcs) + (fc.error ? `<div class="err">${esc(fc.error)}</div>` : card(st.tab, fc)) + `</div></div>`;
   $('results').querySelectorAll('.rtabs button').forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); });
+  wireChart(fcs);
+  $('results').querySelectorAll('.linkish').forEach(b => b.onclick = () => {
+    const y = $('results').querySelector('.rbody').scrollTop;  // stay where the person was reading
+    st.turns = !st.turns; render(); $('results').querySelector('.rbody').scrollTop = y;
+  });
   $('results').querySelectorAll('.switch').forEach(b => b.onclick = () => { setLevel(b.dataset.end, b.dataset.level); route(); });
-  $('results').querySelectorAll('.chg li').forEach(li => li.onclick = () => {
+  $('results').querySelectorAll('.chg li[data-key]').forEach(li => li.onclick = () => {
     const m = badgeMarkers[li.dataset.key];
     map.setView(JSON.parse(li.dataset.at), 19);
     if (m) setTimeout(() => m.openPopup(), 300);
@@ -454,13 +500,18 @@ function render() {
 function compare(a, f) {
   if (!a || !f || a.error || f.error) return '';
   const da = a.features[0].properties.distance_m, df = f.features[0].properties.distance_m;
+  if (st.compare === 'levels') {
+    const mid = fc => { const z = fc.elevation_profile.points.map(p => p.elevation_m).filter(z => z != null).sort((x, y) => x - y); return z[z.length >> 1]; };
+    return `<div class="compare">Same two points on the map, two different walks. The High Line is about ${Math.round(mid(a) - mid(f))} m above the street here, ` +
+      `and its route is ${Math.abs(Math.round(df - da))} m ${da < df ? 'shorter' : 'longer'}. 2D routing can't tell them apart.</div>`;
+  }
   const same = JSON.stringify(a.features[0].geometry.coordinates) === JSON.stringify(f.features[0].geometry.coordinates);
   const bad = f.level_changes.find(c => c.kind === 'no-access');
   if (bad) return `<div class="compare bad">The 2D route can't be walked: it changes level with no stairs or elevator (✕). ` +
     `The elevation-aware route ${da > df ? `is ${Math.round(da - df)} m longer because it ` : ''}keeps to real stairs, elevators or one level.</div>`;
   const lv = fc => fc.features.slice(1).map(p => p.properties.snapped_to.level).join();
   if (same || (Math.abs(da - df) < 1 && lv(a) === lv(f)))
-    return `<div class="compare">Same route in both modes: this trip doesn't pass anywhere the deck and the street overlap.</div>`;
+    return `<div class="compare">Same route in both modes: here the 2D route never lands on the wrong level.</div>`;
   if (lv(a) !== lv(f))
     return `<div class="compare">The routes differ because they start or end on different levels (see Starts and Ends in each tab).</div>`;
   return `<div class="compare">The routes differ by ${Math.abs(Math.round(da - df))} m: the elevation-aware network has the illegal deck–street joins removed.</div>`;
@@ -476,7 +527,7 @@ function badges(fc, group, which) {
     const label = c.kind === 'no-access' ? '✕' : c.n;
     const m = L.marker([c.at[1], c.at[0]], { pane: 'badges', icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15],
         html: `<div class="badge ${badgeClass(c.kind)}">${label}</div>` }) })
-      .bindPopup(`<b>${which === 'flat' ? '2D route' : 'Elevation-aware route'}, ${c.kind === 'no-access' ? 'impossible step' : 'step ' + c.n}</b><br>${esc(c.text)}` +
+      .bindPopup(`<b>${esc(title(which))}, ${c.kind === 'no-access' ? 'impossible step' : 'step ' + c.n}</b><br>${esc(c.text)}` +
         `<br><span style="color:#666">at ${c.at_m} m${c.access_point ? ' · ' + esc(c.access_point) : ''}${c.way_ids.length ? ' · OSM ways ' + esc(c.way_ids.join(', ')) : ''}${c.node ? ' · node ' + c.node : ''}</span>`)
       .addTo(group);
     badgeMarkers[which + c.n] = m;
@@ -510,19 +561,86 @@ function card(which, fc) {
     }
     return `${lvl(p.snapped_to.level)} ${esc(p.snapped_to.name || '')} <span class="muted">· ${p.moved_m} m from pin</span>${extra}`;
   };
-  const steps = fc.instructions.map(s => `<li>${esc(s.text)} <span class="muted">(${Math.round(s.distance_m)} m)</span></li>`).join('');
-  const changes = fc.level_changes.length ? `<div class="sub-h">Level changes</div><ul class="chg">` + fc.level_changes.map(c =>
-    `<li class="${c.kind === 'no-access' ? 'bad' : ''}" data-key="${which}${c.n}" data-at="${esc(JSON.stringify([c.at[1], c.at[0]]))}">
+  const byN = Object.fromEntries(fc.level_changes.map(c => [c.n, c]));
+  const cueRow = q => {
+    if (q.type === 'turn') return st.turns ? `<li class="turn">${esc(q.text)} <span>(${q.at_m} m)</span></li>` : '';
+    const c = q.level_change && byN[q.level_change];
+    if (c) return `<li class="${c.kind === 'no-access' ? 'bad' : ''}" data-key="${which}${c.n}" data-at="${esc(JSON.stringify([c.at[1], c.at[0]]))}">
        <span class="badge ${badgeClass(c.kind)}">${c.kind === 'no-access' ? '✕' : c.n}</span>
-       <span>${esc(c.text)}<small>at ${c.at_m} m${c.access_point ? ' · ' + esc(c.access_point) : ''} · click to zoom</small></span></li>`).join('') + '</ul>'
-    : `<div class="sub-h">Level changes</div><p class="small muted" style="margin:4px 0 0">None: the route stays on one level.</p>`;
+       <span>${esc(q.text)}<small>at ${q.at_m} m${c.access_point ? ' · ' + esc(c.access_point) : ''} · click to zoom</small></span></li>`;
+    return `<li class="info"><span class="ic">${{ structure: '↑', slope: '⟋', underpass: '⊓' }[q.type]}</span><span>${esc(q.text)}<small>at ${q.at_m} m</small></span></li>`;
+  };
+  const turns = fc.cues.filter(q => q.type === 'turn').length, e = fc.elevation_profile;
+  const z = v => v == null ? '–' : v.toFixed(1);
   return `<div class="res">
+    <p class="stats">Up <b>${Math.round(e.ascent_m)} m</b> · down <b>${Math.round(e.descent_m)} m</b> · between <b>${z(e.lowest_m)}</b> and <b>${z(e.highest_m)} m</b> above sea level</p>
     <dl class="kv"><dt>Starts</dt><dd>${end(o.properties)}</dd><dt>Ends</dt><dd>${end(d.properties)}</dd></dl>
-    ${changes}
-    <div class="sub-h">Turn by turn (from ORS)</div>
-    <ol>${steps}</ol>
+    <div class="sub-h">Directions</div>
+    <ul class="chg">${fc.cues.map(cueRow).join('')}</ul>
+    <button class="linkish">${st.turns ? 'Hide' : 'Show'} the ${turns} turns from ORS</button>
+    <details class="segs"><summary>Route segments (${fc.segments.length})</summary><table>
+      <tr><th>Class</th><th>Where</th><th>Length</th><th>Height, m</th></tr>
+      ${fc.segments.map(s => `<tr><td>${esc(s.class)}</td><td>${esc(s.name || '–')}</td><td>${Math.round(s.length_m)} m</td><td>${z(s.start_elevation_m)} → ${z(s.end_elevation_m)}</td></tr>`).join('')}</table></details>
     ${fc.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
   </div>`;
+}
+
+// ---- elevation profile: both routes on one height axis, with the shown route's segment classes below
+const SEG_COLOR = { street: '#cfccc4', underpass: '#77756e', stairs: '#e07b00', ramp: '#8a6d3b', elevator: '#1e8a52', 'elevated-path': '#a678e8', bridge: '#8a5cc7' };
+const PW = 336, PH = 150, PL = 28, PR = 6, PT = 10, PB = 34;
+function scales(fcs) {
+  const all = ['aware', 'flat'].filter(k => fcs[k] && !fcs[k].error).flatMap(k => fcs[k].elevation_profile.points).filter(p => p.elevation_m != null);
+  if (!all.length) return null;
+  const maxD = Math.max(...all.map(p => p.distance_m), 1), hi = Math.max(...all.map(p => p.elevation_m)), lo = Math.min(0, ...all.map(p => p.elevation_m));
+  const step = hi - lo > 30 ? 10 : hi - lo > 12 ? 5 : 3, top = Math.ceil(hi / step + .15) * step, bottom = Math.floor(lo / step) * step;
+  return { maxD, step, top, bottom, x: d => PL + d / maxD * (PW - PL - PR), y: z => PT + (top - z) / (top - bottom) * (PH - PT - PB) };
+}
+function chart(fcs) {
+  const s = scales(fcs);
+  if (!s) return '';
+  const path = k => {
+    if (!fcs[k] || fcs[k].error) return '';
+    const d = fcs[k].elevation_profile.points.filter(p => p.elevation_m != null).map((p, i) => `${i ? 'L' : 'M'}${s.x(p.distance_m).toFixed(1)},${s.y(p.elevation_m).toFixed(1)}`).join('');
+    return `<path d="${d}" fill="none" stroke="${ROUTE_STYLE[k].color}" stroke-width="${k === 'aware' ? 3 : 2}" stroke-linejoin="round" ${k === 'flat' ? 'stroke-dasharray="5 4"' : ''}/>`;
+  };
+  let grid = '';
+  for (let z = s.bottom; z <= s.top; z += s.step)
+    grid += `<line x1="${PL}" x2="${PW - PR}" y1="${s.y(z)}" y2="${s.y(z)}" stroke="#ebe9e3"/><text x="${PL - 5}" y="${s.y(z) + 3.5}" text-anchor="end">${z}</text>`;
+  const segs = fcs[st.tab].error ? '' : fcs[st.tab].segments.map(g =>
+    `<rect x="${s.x(g.from_m)}" y="${PH - PB + 7}" height="7" width="${Math.max(1.5, s.x(g.to_m) - s.x(g.from_m))}" fill="${SEG_COLOR[g.class]}"/>`).join('');
+  const km = d => s.maxD >= 1000 ? `${(d / 1000).toFixed(1)} km` : `${Math.round(d)} m`;
+  return `<div class="prof"><p class="stats">Height above sea level, m</p>
+    <svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="Elevation profile of both routes">${grid}${segs}
+      ${path('aware')}${path('flat')}
+      <text x="${PL}" y="${PH - 3}">0</text><text x="${(PL + PW - PR) / 2}" y="${PH - 3}" text-anchor="middle">${km(s.maxD / 2)}</text><text x="${PW - PR}" y="${PH - 3}" text-anchor="end">${km(s.maxD)}</text>
+      <line class="cross" y1="${PT}" y2="${PH - PB + 14}" stroke="#1d1d1b" stroke-width="1" visibility="hidden"/>
+      <rect class="hit" x="${PL}" y="0" width="${PW - PL - PR}" height="${PH}" fill="transparent"/></svg><div class="tip"></div></div>`;
+}
+let spot = null;
+function wireChart(fcs) {
+  const box = $('results').querySelector('.prof'), s = scales(fcs);
+  if (!box) return;
+  const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), cross = box.querySelector('.cross');
+  const nearest = (fc, d) => fc.elevation_profile.points.reduce((b, p) => Math.abs(p.distance_m - d) < Math.abs(b.distance_m - d) ? p : b);
+  const off = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); if (spot) { map.removeLayer(spot); spot = null; } };
+  off();
+  box.querySelector('.hit').onpointermove = e => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * PW;
+    const d = Math.max(0, Math.min(1, (px - PL) / (PW - PL - PR))) * s.maxD;
+    cross.setAttribute('x1', s.x(d)); cross.setAttribute('x2', s.x(d)); cross.setAttribute('visibility', 'visible');
+    const rows = ['aware', 'flat'].filter(k => fcs[k] && !fcs[k].error && d <= fcs[k].elevation_profile.points.at(-1).distance_m + 1).map(k => {
+      const p = nearest(fcs[k], d), g = fcs[k].segments.find(g => p.distance_m <= g.to_m) || fcs[k].segments.at(-1);
+      return `<div><i style="border-color:${k === 'aware' ? '#7fb0ff' : '#ff9a90'}"></i>${p.elevation_m == null ? '?' : p.elevation_m.toFixed(1)} m · ${esc(g.class)}${g.name ? ', ' + esc(g.name) : ''}</div>`;
+    });
+    tip.innerHTML = `${Math.round(d)} m along${rows.join('')}`; tip.style.display = 'block';
+    const w = tip.offsetWidth, x = s.x(d) / PW * r.width;
+    tip.style.left = Math.max(0, Math.min(r.width - w, x > r.width / 2 ? x - w - 10 : x + 10)) + 'px';
+    if (fcs[st.tab].error) return;
+    const at = nearest(fcs[st.tab], d).at;
+    if (!spot) spot = L.circleMarker([at[1], at[0]], { pane: 'badges', radius: 7, color: '#fff', weight: 3, fillColor: '#1d1d1b', fillOpacity: 1 }).addTo(map);
+    else spot.setLatLng([at[1], at[0]]);
+  };
+  box.querySelector('.hit').onpointerleave = off;
 }
 
 showInputs();

@@ -1,6 +1,6 @@
 # Architecture: elevation-aware pedestrian routing
 
-Status: **in progress.** D1, D2 and D2a agreed; D3–D6 open. Decisions are recorded as they are agreed. Evidence for every claim is in [research-osm-ors.md](research-osm-ors.md).
+Status: **built.** D1, D2 and D2a agreed 2026-12-21; D3–D6 agreed in outline and built 2026-12-22 (what changed from the outline is said in each). Evidence for every claim is in [research-osm-ors.md](research-osm-ors.md).
 
 ## Problem in one paragraph
 
@@ -78,17 +78,44 @@ Why the deck walk can't be resolved: along the High Line between Gansevoort and 
 
 **Why not now:** the prototype is a server with no phone, so there is no sensor to read; passing in made-up sensor values would add little over `origin_level`.
 
-## Open decisions (not yet discussed)
+### D2b. Cut or keep: measured heights decide. *Built 2026-12-22, `app/heights.py`, `app/prep.py`.*
 
-Options are to be researched and presented one at a time. Nothing below is decided, and no facts are asserted yet.
+Tags alone made wrong cuts (the known weakness above). Now the measured height of the deck at each join is used too:
 
-### D3. Elevation source for the profile
-How to get heights along the route, especially on the High Line deck and the Brooklyn Bridge promenade, where terrain models give street or water height. Candidates to research:
-- SRTM (global, coarse);
-- USGS 3DEP DEM;
-- NYC/NYS LiDAR (bare-earth vs surface);
-- OSM `ele`/`incline` (absent on both decks per research);
-- a structure model: ground DEM for street segments, plus deck heights at access points interpolated along `bridge` segments, with every assumed height cited.
+1. **Keep** a join where the deck is within 1.5 m of the terrain for 15 m around it. The height survey is from 2014 and a deck built later would also show no gap, so this counts only if the same structure was measured raised elsewhere, or the way has no `bridge` tag at all.
+2. **Mark as deck** a street-level way that was measured more than 5 m above the terrain all along and shares two or more nodes with a deck.
+3. Everything else follows the tag rule. Overrides still win.
+
+| | Tags only | With heights |
+|---|---|---|
+| Joins cut | 25 | 16 |
+| High Line entrance at West 34th St (node 5851983199) | cut: **wrong** | kept, gap −0.2 m |
+| 10th Avenue joins (8261123509, 8261123510) | cut | cut, gap 8.6 m and 8.5 m |
+| Deck area 279829745 near West 23rd St (no level tag) | treated as street, cut off from the deck: **wrong** | treated as deck, gap 8.3 m |
+| Street path 277945797 touching that area (node 2845975410) | joined to the deck: **missed** | cut, gap 8.1 m |
+
+Of the 16 cuts, 6 are confirmed by a measured gap of 2.5 m or more, including both at 10th Avenue. The other 10 are not confirmed and no person has reviewed them: 5 have no measurement, and 5 have one that settles nothing (no gap, or a "deck" below street level, which suggests it was built after the 2014 survey).
+
+### D3. Heights: terrain model on the street, LiDAR on the decks. *Built 2026-12-22.*
+
+- **Street:** USGS 3DEP bare-earth terrain model.
+- **Decks:** the surface measured by the 2014 USGS LiDAR survey, within 1.5 m of the path, every 5 m.
+- **Stairs and elevators:** a straight line between the measured heights at both ends.
+- Heights are prepared once (`research/scripts/build_heights.py`) and stored per OSM way in `data/heights.json.gz` (0.3 MB), so the service needs no network and the script works for any area with the same sources.
+- **Changed from the outline:** the plan was published deck heights with citations. The LiDAR measures the decks directly, so no height is assumed.
+
+Raw readings need cleaning, and each rule comes from an error seen in the data:
+
+| Error | Example | Rule |
+|---|---|---|
+| LiDAR sees the roof of a building over the deck | High Line through the buildings near W 15th–16th St reads 31 m, near W 13th St 75 m | No deck point may be higher than a 12 % slope allows from its neighbours; the gap is filled from both sides |
+| LiDAR sees the bridge towers | 82 m on a 41 m deck | same |
+| The point falls beside the deck and hits the street | 3 m on an 11 m deck | Dropped if the deck around it is well above the terrain |
+| Narrow pits in the terrain model | 10th Avenue sidewalk, 2 m down and up in 15 m | Dips under 30 m wide and over 0.7 m deep are filled |
+| Terrain under a bridge is interpolated from the abutments | Prospect St under the Brooklyn Bridge | Even slope between the terrain before and after the underpass |
+
+- Every profile point says where it came from: `measured`, `terrain`, `filled` or `between levels`. Remaining jumps of more than 2 m are listed as `doubtful` and raised as a warning.
+- **Rejected:** SRTM (specified to 16 m vertical error, more than the High Line is high); terrain only (puts the bridge walk at river level: −1.6 m under a 42 m deck); a level-only profile (cannot show the bridge's climb).
 
 ### Access points and level changes on a route (built 2026-12-21, `app/access.py`)
 
@@ -100,21 +127,42 @@ Built ahead of D4 so the map can show where people get on and off the decks. The
 - **Structure runs:** a run of consecutive same-named ways with no connector inside counts as one structure; if any way in it is elevated, all of it is. This removes the Brooklyn Bridge flipping (only spans over streets are `bridge=yes`). It does not use names alone: the "High Line" footway 277885768 at West 14th St is the street-level approach to the stairs and stays ground.
 - **Results:** T2, T3 and the West 14th → 17th case show a *no-access* step off the High Line onto 10th Avenue in 2D only; elevation-aware routes have none. T4: one at-grade entry at Park Row, one stairs-down exit at Prospect St & Cadman Plaza East.
 
-### D4. Segment classification
-How to label stretches as street, stairs, ramp, elevated-path, bridge, underpass, elevator. The spike showed per-way tags flip bridge ↔ street on the Brooklyn Bridge approaches (only spans over streets are `bridge=yes`), and that one untagged deck area (279829745) reads as street. Options include per-way tags, structure-level grouping (connected named structure, e.g. the whole promenade between its ends), or both, with a smoothing rule.
 
-### D5. Navigation cues
-How to turn segment transitions and the elevation profile into spoken cues. For example: "Take the stairs up to the High Line at Gansevoort Street"; "The path climbs gradually ahead". Open questions:
-- rules vs template vs LLM rephrasing (facts must come from data);
-- what counts as a meaningful level change or grade;
-- how to name places;
-- not repeating OSM name typos ("Brookyln").
+### D4. Segment classes. *Built 2026-12-22, `app/structures.py`, `app/profile.py`.*
 
-### D6. Docker, API and viewer shape
-- `docker compose up` with two stock ORS services (raw and fixed data), a Python API (FastAPI likely) and a preprocessing step at build or start time.
-- API: origin, destination, `mode` = `2d` | `elevation-aware`, optional level hints → geometry, profile, segments, cues, instructions, warnings. `docs/dataflow.html` shows a proposed response.
-- Viewer: a static page with map and profile side by side; map tiles or plain OSM geometry.
+`street`, `stairs`, `elevator`, `ramp`, `elevated-path`, `bridge`, `underpass`.
 
-## Build plan
+- **By structure, not by way.** Ways with the same name that share nodes are one structure; if one is elevated, all are. The Brooklyn Bridge Promenade is one `bridge` segment of 1.8 km instead of flipping between bridge and street.
+- **Bridge or elevated path:** `bridge` if the name says so, or for an unnamed `bridge=yes` structure under 150 m; otherwise `elevated-path`. Tags can't tell them apart: the High Line is also tagged `bridge=yes` or `viaduct`.
+- **Underpass:** below-ground ways, and street stretches with an elevated way overhead (roads included, half-width from `lanes`).
+- **Ramp:** only where OSM says so (`ramp=yes`, `conveying`). Neither site's main route has one, so no scenario shows this class. *Rejected:* calling any slope over 5 % a ramp, which would label uneven measurements.
+- Pieces under 25 m take the label of the longer neighbour in the same group, so a street corner isn't its own segment.
 
-To write once D2–D6 are agreed. It must fit the 22 Dec 2026 target date.
+### D5. Cues. *Built 2026-12-22, `app/cues.py`.*
+
+- **Fixed templates filled from the route's own data.** *Rejected:* rephrasing by a language model, because every spoken fact must be traceable.
+- **Four kinds, merged with the ORS turns:** level change ("Take the stairs up to the High Line near West 14th Street & 10th Avenue. You go up about 8 m."), structure ("Continue along the Brooklyn Bridge Promenade for 1.8 km."), slope ("The path climbs gradually ahead: about 30 m over the next 830 m.") and underpass ("You pass under the High Line. Stay on the street.").
+- **A slope is announced** from 4 m of height, 80 m of length and 1.5 % grade. Smaller ones are not worth saying.
+- Place names are the nearest road names in OSM; the "Brookyln" typo is corrected.
+
+### D6. Docker, API and page. *Built 2026-12-22.*
+
+- `prep` runs at start-up, then two stock ORS services (raw and fixed data) and the API.
+- `POST /route` returns GeoJSON plus `elevation_profile`, `segments`, `cues`, `level_changes`, `instructions` and `warnings`.
+- The page draws both routes on one height axis and one map. T7 compares the High Line with the street at the same place.
+
+## Failure analysis
+
+Found by testing, with what was done about each. "Random trips" is `tests/random_trips.py`: trips between random real nodes, in both modes. Two runs of 140 (seeds 7 and 8), half near each site.
+
+| # | What went wrong | Cause | Status |
+|---|---|---|---|
+| 1 | Routes step off the High Line onto 10th Avenue with no stairs (T2, T3; 15 of 140 random High Line trips in 2D) | OSM area 277945780 shares two nodes with the avenue; ORS joins ways at shared nodes | Fixed: joins cut before ORS builds its graph. 0 of 280 random trips in elevation-aware mode |
+| 2 | **Our own fix closed a real entrance** at West 34th St (T8) | The High Line comes down to the street there, but its tags still say `layer=1` | Fixed: measured heights decide (D2b) |
+| 3 | Impossible steps could go unreported | ORS drops nearly straight points from its lines, so long stretches matched no OSM way | Fixed: match by length along the way |
+| 4 | Elevators drawn as a single point were announced as level entrances "with no steps" | The deck and street ways both end at the elevator node | Fixed: elevator nodes are recognised |
+| 5 | T5 "under the bridge" never went under it | Both test points were on the same side | Fixed: new points on either side |
+| 6 | Heights are wrong where the ground was rebuilt after 2014 (Hudson Yards) or beside retaining walls | Age and resolution of the survey | **Open:** detected and warned about, on 66 of 280 random trips |
+| 7 | 10 of the 16 cuts are unconfirmed | Missing or inconclusive measurement, no review | **Open:** listed in `GET /issues` |
+| 8 | Where the elevators at 5208498559 and 5208498560 come out is a guess (nearest path within 25 m) | OSM attaches them to nothing | **Open:** marked as added by us |
+| 9 | A random trip had a stretch with no heights (Cardinal Hayes Place, way 5673526) | Our code skipped streets tagged `access=private`, even with `foot=yes`; ORS walks them | Fixed: the `foot` tag wins, 24 more ways covered |

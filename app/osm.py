@@ -39,6 +39,8 @@ def is_connector(tags):
 
 
 def level_class(tags):
+    if "jaunt:level" in tags:  # set by prep where measured heights show OSM is missing the tag
+        return tags["jaunt:level"]
     if tags.get("bridge", "no") != "no" or layer_of(tags) >= 1:
         return "elevated"
     if tags.get("tunnel", "no") != "no" or layer_of(tags) < 0:
@@ -47,8 +49,10 @@ def level_class(tags):
 
 
 def is_walkable(tags):
-    return ("highway" in tags and tags["highway"] not in NOT_WALKABLE
-            and tags.get("foot") != "no" and tags.get("access") not in ("no", "private"))
+    """The specific tag wins, as in ORS: foot=yes on an access=private street means people may walk there."""
+    if tags.get("highway") is None or tags["highway"] in NOT_WALKABLE or tags.get("foot") == "no":
+        return False
+    return tags.get("foot") in ("yes", "designated", "permissive") or tags.get("access") not in ("no", "private")
 
 
 def metres(lat1, lon1, lat2, lon2):

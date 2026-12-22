@@ -14,17 +14,13 @@ every place where the level changes is reported:
 import math
 from collections import defaultdict
 
+from app.heights import SAME_HEIGHT_M
 from app.osm import is_connector, is_walkable, level_class, metres
+from app.structures import fix_name
 
 ROADS = {"primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link",
          "residential", "unclassified", "living_street", "pedestrian"}
 RANK = {"below": 0, "ground": 1, "elevated": 2}
-# Typos in OSM names, so labels don't repeat them (docs/research-osm-ors.md: ways 39513382, 1256165016–22).
-NAME_FIXES = {"Brookyln Bridge Promenade": "Brooklyn Bridge Promenade"}
-
-
-def fix_name(name):
-    return NAME_FIXES.get(name, name) if name else name
 
 
 def connector_kind(tags):
@@ -36,9 +32,10 @@ def connector_kind(tags):
 
 
 class AccessIndex:
-    def __init__(self, net, points=None):
+    def __init__(self, net, points=None, heights=None):
         """points: reuse the access points of another index (the 2d network uses the fixed network's ids)."""
         self.net = net
+        self.heights = heights  # optional: tells a level join from an impossible step where the tags can't
         self.points = points if points is not None else self._find(net)
 
     # ---------- naming
@@ -51,6 +48,19 @@ class AccessIndex:
                 n = fix_name(t["name"])
                 names[n] = min(d, names.get(n, d))
         return [n for n, _ in sorted(names.items(), key=lambda kv: kv[1])][:2]
+
+    def street_along(self, points, radius_m=40):
+        """The road that runs closest to all of the points: what a sidewalk belongs to. points: [(lat, lon)]"""
+        near = []
+        for lat, lon in points:
+            d = {}
+            for wid, m in self._ways_near(lat, lon, radius_m):
+                t = self.net.ways[wid]["tags"]
+                if t.get("highway") in ROADS and t.get("name") and level_class(t) == "ground":
+                    d[fix_name(t["name"])] = min(m, d.get(fix_name(t["name"]), m))
+            near.append(d)
+        common = set.intersection(*map(set, near)) if near else set()
+        return min(common, key=lambda n: (max(d[n] for d in near), n)) if common else None
 
     def structure_name(self, lat, lon, radius_m=60):
         best = None
@@ -209,14 +219,14 @@ class AccessIndex:
                 "wheelchair": tags.get("wheelchair"), "osm_name": tags.get("name"), "osm_level": tags.get("level")}
 
     # ---------- level changes on a route
-    def level_changes(self, coords):
+    def level_changes(self, coords, edges=None):
         """coords: route geometry [[lon, lat], ...]. Returns the list of level changes along it."""
         net = self.net
-        edges = self._match(coords)
+        edges = edges if edges is not None else self.match(coords)
         along = [0.0]
         for (lo1, la1), (lo2, la2) in zip(coords, coords[1:]):
             along.append(along[-1] + metres(la1, lo1, la2, lo2))
-        level = self._effective_levels(edges)
+        level = self.effective_levels(edges)
 
         changes, i, n = [], 0, len(edges)
         prev = None  # (level, way) of the last non-connector edge
@@ -242,7 +252,13 @@ class AccessIndex:
                 continue
             if prev and prev[0] != level[i]:
                 node = self._shared_node(prev[1], w)
-                kind = "at-grade" if node is not None and self._abutment(node, prev[1], w) else "no-access"
+                level_join = (node is not None and self._abutment(node, prev[1], w)) or self._same_height(
+                    coords[i], prev[1], prev[0], w, level[i])
+                if level_join and "elevated" not in (prev[0], level[i]):
+                    prev = (level[i], w)  # e.g. onto a crossing tagged layer=-1: nothing a walker would notice
+                    i += 1
+                    continue
+                kind = "elevator" if self._is_elevator(node) else "at-grade" if level_join else "no-access"
                 direction = "up" if RANK[level[i]] > RANK[prev[0]] else "down"
                 changes.append(self._change(kind, direction, prev[0], level[i], [], coords, along, i, i,
                                             prev[1], w, node))
@@ -254,7 +270,7 @@ class AccessIndex:
             c["text"] = describe(c)
         return changes
 
-    def _effective_levels(self, edges):
+    def effective_levels(self, edges):
         """Level per edge. A run of consecutive same-named ways with no connector inside counts as one
         structure: if any way in it is elevated, all of it is. On the Brooklyn Bridge only the spans over
         streets are tagged bridge=yes, so without this the promenade flips between bridge and street."""
@@ -285,22 +301,36 @@ class AccessIndex:
             structure = fix_name(net.ways[upper_way]["tags"].get("name")) or self.structure_name(lat, lon)
         ground_way = way_after if to == "ground" else way_before if frm == "ground" else None
         ground_name = fix_name(net.ways[ground_way]["tags"].get("name")) if ground_way else None
-        ap = self._access_point_at(ways)
+        ap = self._access_point_at(ways, node)
         return {"kind": kind, "direction": direction, "from": frm, "to": to,
                 "at": [lon, lat], "end": list(coords[min(j, len(coords) - 1)]),
-                "at_m": round(along[i]), "end_m": round(along[min(j, len(along) - 1)]), "structure": structure, "street": ground_name,
+                "at_m": round(along[i]), "end_m": round(along[min(j, len(along) - 1)]),
+                "at_exact_m": along[i], "end_exact_m": along[min(j, len(along) - 1)], "edge_from": i, "edge_to": j,
+                "structure": structure, "street": ground_name,
                 "near": self.near_streets(lat, lon), "way_ids": ways,
                 "way_before": way_before, "way_after": way_after, "node": node,
                 "access_point": ap["id"] if ap else None,
                 "wheelchair": ap["wheelchair"] if ap else None}
 
-    def _access_point_at(self, ways):
+    def _access_point_at(self, ways, node=None):
         s = set(ways)
-        return next((p for p in self.points if s & set(p["way_ids"])), None) if s else None
+        return next((p for p in self.points if s & set(p["way_ids"]) or node in p["elevator_nodes"]), None)
 
     def _shared_node(self, a, b):
         common = set(self.net.ways[a]["refs"]) & set(self.net.ways[b]["refs"])
         return min(common) if common else None
+
+    def _is_elevator(self, node):
+        """An elevator mapped as one node, with a deck way and a street way ending at it."""
+        return node is not None and self.net.nodes[node]["tags"].get("highway") == "elevator"
+
+    def _same_height(self, at, way_a, level_a, way_b, level_b):
+        """Measured: the two ways are at one height where they meet, e.g. where a ramp has come down to the street."""
+        if not self.heights:
+            return False
+        za, zb = (self.heights.on_way(w, at[1], at[0], lvl == "elevated")[0]
+                  for w, lvl in ((way_a, level_a), (way_b, level_b)))
+        return za is not None and zb is not None and abs(za - zb) < SAME_HEIGHT_M
 
     def _abutment(self, node, a, b):
         def end_of(w):
@@ -308,7 +338,18 @@ class AccessIndex:
             return r[0] != r[-1] and node in (r[0], r[-1])
         return end_of(a) and end_of(b)
 
-    def _match(self, coords):
+    def _length_between(self, w, a, b):
+        """Shortest length along a way between two of its nodes (both ways round, if it is closed)."""
+        net, refs = self.net, self.net.ways[w]["refs"]
+        if a == b:
+            return math.inf
+        steps = [metres(net.nodes[p]["lat"], net.nodes[p]["lon"], net.nodes[q]["lat"], net.nodes[q]["lon"])
+                 for p, q in zip(refs, refs[1:])]
+        ia, ib = [i for i, r in enumerate(refs) if r == a], [i for i, r in enumerate(refs) if r == b]
+        best = min(sum(steps[min(i, j):max(i, j)]) for i in ia for j in ib)
+        return min(best, sum(steps) - best) if refs[0] == refs[-1] else best
+
+    def match(self, coords):
         """Way id for each edge of the route (None where it can't be matched)."""
         net = self.net
         cands = [net.nodes_at(lat, lon) for lon, lat in coords]
@@ -317,6 +358,14 @@ class AccessIndex:
             common = {w for a in cands[k] for b in cands[k + 1]
                       for w in net.ways_by_node.get(a, ()) & net.ways_by_node.get(b, ())
                       if _adjacent(net.ways[w]["refs"], a, b)}
+            if not common:
+                # ORS leaves out vertices on nearly straight stretches, so the two nodes can be further apart on
+                # the way. Accept it if the way between them is no longer than the straight line, give or take.
+                (lo1, la1), (lo2, la2) = coords[k], coords[k + 1]
+                d = metres(la1, lo1, la2, lo2)
+                common = {w for a in cands[k] for b in cands[k + 1]
+                          for w in net.ways_by_node.get(a, ()) & net.ways_by_node.get(b, ())
+                          if self._length_between(w, a, b) <= 1.05 * d + 1.5}
             w = last if last in common else (min(common) if common else None)
             edges.append(w)
             last = w or last
@@ -324,7 +373,8 @@ class AccessIndex:
         for k in range(len(edges)):
             if edges[k] is None:
                 nb = next((e for e in edges[k + 1:] if e), None) if k == 0 else edges[k - 1]
-                if k == 0 or k == len(edges) - 1:
+                (lo1, la1), (lo2, la2) = coords[k], coords[k + 1]
+                if k == 0 or k == len(edges) - 1 or metres(la1, lo1, la2, lo2) < 1:  # or a repeated vertex
                     edges[k] = nb
         return edges
 
@@ -341,7 +391,8 @@ def _merge_flights(changes):
         p = out[-1] if out else None
         if p and p["kind"] in CONNECTORS and c["kind"] in CONNECTORS and c["at_m"] - p["end_m"] <= MERGE_M:
             p["way_ids"] += [w for w in c["way_ids"] if w not in p["way_ids"]]
-            p["end"], p["end_m"], p["way_after"] = c["end"], c["end_m"], c["way_after"]
+            for key in ("end", "end_m", "end_exact_m", "edge_to", "way_after"):
+                p[key] = c[key]
             p["flights"] = p.get("flights", 1) + 1
             if p["kind"] != c["kind"]:
                 p["kind"] = "stairs and elevator" if {p["kind"], c["kind"]} <= {"stairs", "elevator", "stairs and elevator"} else p["kind"]

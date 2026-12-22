@@ -1,6 +1,6 @@
 # Research: real OSM data and routing-engine behaviour
 
-Status: **OSM, OSRM and stock ORS checks done 2026-12-21.**
+Status: **OSM, OSRM and stock ORS checks done 2026-12-21; heights, relations and source review added 2026-12-22.**
 Everything below comes from the snapshots and scripts in `research/`; no IDs or results are typed in by hand.
 
 ## Sources
@@ -100,3 +100,54 @@ Conclusions:
 New data issue found: the Brooklyn-end steps and footways **39513382, 1256165016–1256165020, 1256165022** are named "**Brookyln** Bridge Promenade" (misspelt). Cue text built from OSM `name` would repeat the typo, and a name-based way match ("Brooklyn Bridge") misses them.
 
 Test fixes still to do: move T4's origin inside the extract (or widen the extract), and re-pick T5's destination onto a mapped way.
+
+*Later: T4 and T5 were re-picked in `app/scenarios.py`. The T5 points above never crossed under the bridge at all; the current ones do.*
+
+## Relations
+
+Asked Overpass (`osm_base` 2026-12-22T03:39:10Z) for relations with either site's name, and relations containing five sample deck ways:
+
+- **14075750** "Brooklyn Bridge", `type=bridge`: 10 ways with role `across`, among them promenade ways 439842790, 439842783 and 439842776. It groups the spans, not the approaches, and has no entry points or heights.
+- **3007378** "Brooklyn Bridge", `type=route`, `route=bicycle`.
+- **High Line:** no relation. The structure has to be worked out from names and shared nodes, which is what `app/structures.py` does.
+
+ORS does not use bridge relations for walking routes, so nothing in the prototype depends on them.
+
+## Elevation sources
+
+| Source | Resolution | Vertical accuracy | On a deck it gives | Verdict |
+|---|---|---|---|---|
+| OSM `ele`, `incline` | – | – | absent on both decks | Not usable |
+| SRTM | 1 arc-second, about 30 m | 16 m (90 %) by its [specification](https://topex.ucsd.edu/sandwell/publications/097_GRL_srtm_2003.pdf) | a blur of roofs and streets | Rejected: the High Line is about 8 m above the street |
+| [USGS 3DEP 1 m terrain model](https://pubs.usgs.gov/tm/11/b07/tm11-b7.pdf) | 1 m | 0.12 m (95 %) for the [New York survey](https://www.fisheries.noaa.gov/inport/item/49891) | the ground or river below; man-made structures are removed | Used for streets |
+| [USGS LiDAR points, New York 2013–14](https://www.fisheries.noaa.gov/inport/item/49891) | 0.7 m between points | 0.11 m (95 %) | the deck itself, or whatever covers it | Used for decks |
+| [NYC 2017 LiDAR](https://gisdata.ny.gov/elevation/LIDAR/NYC_TopoBathymetric2017/NewYorkCity_2017_Topobathymetric_LiDAR.XML) | not checked | 0.07 m (95 %), per [NOAA](https://www.fisheries.noaa.gov/inport/item/64728) | not checked | Newer and slightly better; not in the point-cloud store we read from. Best next step |
+
+Heights are metres above NAVD88, close to sea level. Accuracy figures are for open ground; none is published for bridge decks.
+
+**What we measured** (`data/heights.json.gz`):
+
+| Place | Terrain model | LiDAR |
+|---|---|---|
+| High Line near W 18th St | 2.7 m | 11.3 m |
+| Brooklyn Bridge Promenade, mid-river (way 375157261) | −1.6 m | 41–45 m |
+| Brooklyn Bridge Promenade, Manhattan start (way 111768308) | 12.2–12.4 m | 12.1–12.4 m |
+| Area 279829745, no level tag in OSM | 2.2–2.6 m | 10.9 m |
+| High Line at W 34th St (way 277945778) | 5.2 m | 5.2 m |
+
+**Traps found:**
+- Point class 17 usually means "bridge deck". In this survey it means "overlap default" and is also on roofs and sidewalks, so class codes are not used.
+- The survey is from March–April 2014, with some 2013 flights. Hudson Yards and anything else built later is missing or shows a building site.
+
+## Which sources we trust, and for what
+
+| Source | Trusted for | Not trusted for |
+|---|---|---|
+| OSM geometry and names | Where paths, stairs and streets are; it is detailed and current | – (one name typo found and corrected) |
+| OSM `layer`, `bridge` | Which way passes over which | Real height, or whether two ways meet: 10th Avenue, W 34th St and area 279829745 are all wrong |
+| OSM elevators | That one exists | How it is connected: two are attached to nothing |
+| LiDAR 2014 | Deck heights and checking OSM's joins | Anything built since, and decks under a roof |
+| 3DEP terrain | Street heights | Under bridges, at excavations, on decks |
+| ORS | Finding the route on the network it is given | Levels: it has no notion of them |
+
+Where OSM and the measurements disagree about a join, the measurement wins if the structure existed in 2014. Otherwise the cautious choice is to cut.

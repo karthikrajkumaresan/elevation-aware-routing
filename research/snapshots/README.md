@@ -11,4 +11,6 @@ All OSM-derived files: © OpenStreetMap contributors, licensed under the [ODbL 1
 | `osrm_results.json` | Test routes through the public OSRM foot router (`routing.openstreetmap.de`, FOSSGIS) | queried 2026-12-21 | `scripts/route_osrm.py` |
 | `ors_results.json` | Test routes through stock ORS v10.2.0 run locally on an earlier `area.osm.pbf` (osm_base 2026-12-21T03:26:06Z, narrower Brooklyn bbox) | run 2026-12-21 | `scripts/route_ors.py` |
 
+Heights (`data/heights.json.gz`, made 2026-12-22 by `scripts/build_heights.py`): USGS 3DEP terrain model (3DEPElevation image service) and USGS LiDAR points (`NY_NewYorkCity` on the public `usgs-lidar-public` bucket, flown March–April 2014 by its GPS times). US public domain. That this is the survey described in the [NOAA record](https://www.fisheries.noaa.gov/inport/item/49891) is inferred from the matching dates and area.
+
 OSM changes constantly: re-running the fetch scripts gives newer data and may change IDs and results. The snapshots are kept so every claim in `docs/` can be checked against the exact data it came from.

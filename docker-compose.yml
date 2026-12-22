@@ -26,6 +26,7 @@ services:
     image: ear-service:dev
     command: >-
       python -m app.prep /srv/data/area.osm.pbf /work/fixed.osm.pbf /work/issues.json /srv/data/overrides.yaml
+      /srv/data/heights.json.gz
     volumes:
       - work:/work
 

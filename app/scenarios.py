@@ -2,7 +2,8 @@
 
 Coordinates come from research/scripts/tests.py: each was picked from a node of a real way in
 data/area.osm.pbf (osm_base 2026-12-21T03:32:19Z). `levels` is where the person really is / wants to be;
-the UI does not send it, so the API's own level detection is what gets shown.
+the UI presets send it. `compare: "levels"` (T7) means: compare the deck with the street, both elevation-aware,
+instead of comparing with 2d.
 """
 SCENARIOS = [
     {"id": "T1", "title": "Along the High Line",
@@ -18,9 +19,16 @@ SCENARIOS = [
      "text": "Centre St at Chambers St in Manhattan to Water St in DUMBO, Brooklyn.",
      "origin": [40.71366, -74.00376], "destination": [40.70335, -73.99365], "levels": ["ground", "ground"]},
     {"id": "T5", "title": "Under the Brooklyn Bridge",
-     "text": "Pearl St to Water St, passing under the bridge. Must stay at street level.",
-     "origin": [40.70967, -74.00171], "destination": [40.70816, -74.00213], "levels": ["ground", "ground"]},
+     "text": "Pearl St on one side of the bridge to Water St on the other. Must pass below it, not climb onto it.",
+     "origin": [40.71100, -74.00049], "destination": [40.70816, -74.00213], "levels": ["ground", "ground"]},
     {"id": "T6", "title": "Enter the High Line mid-route",
      "text": "From W 14th St on the street up onto the deck near W 22nd St.",
      "origin": [40.74159, -74.00687], "destination": [40.74718, -74.00527], "levels": ["ground", "elevated"]},
+    {"id": "T7", "title": "Same place, two levels",
+     "text": "The same two points near W 18th and W 25th St, walked on the High Line and on the street below it.",
+     "origin": [40.74518, -74.00663], "destination": [40.74907, -74.00384], "levels": ["elevated", "elevated"],
+     "compare": "levels"},
+    {"id": "T8", "title": "Wrong data: the 34th St entrance",
+     "text": "Onto the High Line where it comes down to the street. OSM's tags make this look like an impossible join.",
+     "origin": [40.756173, -74.003464], "destination": [40.75546, -74.00586], "levels": ["ground", "elevated"]},
 ]

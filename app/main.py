@@ -16,19 +16,23 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
-from app import ors
+from app import cues, ors
 from app.access import AccessIndex
+from app.heights import Heights
 from app.level import DESTINATION_RADII, ORIGIN_RADII, Ambiguous, LevelError, Resolved, resolve
 from app.network import Network
+from app.profile import RouteDetail
 from app.osm import is_walkable, level_class, metres
 from app.scenarios import SCENARIOS
 
 RAW_PBF = os.environ.get("RAW_PBF", "data/area.osm.pbf")
 FIXED_PBF = os.environ.get("FIXED_PBF", "work/fixed.osm.pbf")
+HEIGHTS = os.environ.get("HEIGHTS", "data/heights.json.gz")
 ISSUES_JSON = os.environ.get("ISSUES_JSON", "work/issues.json")
 ORS_RAW_URL = os.environ.get("ORS_RAW_URL", "http://127.0.0.1:8082/ors")
 ORS_AWARE_URL = os.environ.get("ORS_AWARE_URL", "http://127.0.0.1:8083/ors")
 AWARE_SNAP_RADIUS_M = 5  # the point we pass is already on a way, so ORS must not move it far
+AWARE_RETRY_RADIUS_M = 30
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 
 state = {}
@@ -37,10 +41,19 @@ state = {}
 @asynccontextmanager
 async def lifespan(_app):
     state["raw"], state["fixed"] = Network(RAW_PBF), Network(FIXED_PBF)
-    state["access_fixed"] = AccessIndex(state["fixed"])
-    state["access_raw"] = AccessIndex(state["raw"], points=state["access_fixed"].points)
     with open(ISSUES_JSON) as f:
         state["issues"] = json.load(f)
+    # The raw network is only used to describe the 2d route. It gets the same level corrections, so that a 2d
+    # route is judged by where the ways really are, not by the tag OSM is missing.
+    for x in state["issues"]["missing_level_tags"]:
+        state["raw"].ways[x["way"]]["tags"]["jaunt:level"] = "elevated"
+    points = None  # both networks use the ids of the access points found in the fixed one
+    for k in ("fixed", "raw"):
+        net = state[k]
+        heights = Heights(HEIGHTS, net.nodes, net.ways)
+        state[f"access_{k}"] = AccessIndex(net, points=points, heights=heights)
+        points = state[f"access_{k}"].points
+        state[f"detail_{k}"] = RouteDetail(net, state[f"access_{k}"], heights)
     state["overlay"] = _overlay(state["fixed"], state["issues"], state["access_fixed"].points)
     yield
 
@@ -126,6 +139,12 @@ def health():
     return status
 
 
+@app.get("/sources")
+def sources():
+    """Where the heights come from."""
+    return state["detail_fixed"].heights.meta
+
+
 @app.get("/issues")
 def issues():
     """Every join cut, join kept and elevator linked by preprocessing, with OSM IDs and review status."""
@@ -143,7 +162,7 @@ def _baseline(req):
     feat = _call(ORS_RAW_URL, req.origin, req.destination, None, req.preference)
     ends = [_end_report("origin", req.origin, None, feat, 0, state["raw"]),
             _end_report("destination", req.destination, None, feat, -1, state["raw"])]
-    return _collection("2d", feat, ends, [], state["access_raw"])
+    return _collection("2d", feat, ends, [], state["detail_raw"])
 
 
 def _aware(req):
@@ -166,17 +185,26 @@ def _aware(req):
                         + ("" if req.track else " (no track was sent)")
                         + ". Ask the user, then call again with the *_level field set."}
 
-    feat = _call(ORS_AWARE_URL, (o.snap["lat"], o.snap["lon"]), (d.snap["lat"], d.snap["lon"]), AWARE_SNAP_RADIUS_M,
-                 req.preference)
+    ends = (o.snap["lat"], o.snap["lon"]), (d.snap["lat"], d.snap["lon"])
+    far = []
+    try:
+        feat = ors.route(ORS_AWARE_URL, *ends, AWARE_SNAP_RADIUS_M, req.preference)
+    except ors.OrsError as e:
+        if e.status != 422:
+            raise HTTPException(e.status, str(e))
+        # the nearest way is not in the ORS graph (it leaves out some ways and unconnected bits): look further
+        feat = _call(ORS_AWARE_URL, *ends, AWARE_RETRY_RADIUS_M, req.preference)
+        far = [f"a start or end had no routable path within {AWARE_SNAP_RADIUS_M} m, so one up to "
+               f"{AWARE_RETRY_RADIUS_M} m away was used"]
     ends = [_end_report("origin", req.origin, o, feat, 0, net),
             _end_report("destination", req.destination, d, feat, -1, net)]
-    warnings = [f"origin: {w}" for w in o.warnings] + [f"destination: {w}" for w in d.warnings]
+    warnings = far + [f"origin: {w}" for w in o.warnings] + [f"destination: {w}" for w in d.warnings]
     for e in ends:
         got = e["properties"]["snapped_to"]["level"]
         if got and got != e["properties"]["level"]:
             warnings.append(f"ORS placed the {e['properties']['role']} on a {e['properties']['snapped_to']['level']} "
                             f"way, not on the {e['properties']['level']} way we chose")
-    return _collection("elevation-aware", feat, ends, warnings, state["access_fixed"])
+    return _collection("elevation-aware", feat, ends, warnings, state["detail_fixed"])
 
 
 def _nearest(r):
@@ -216,18 +244,29 @@ def _end_report(role, given, resolved, feat, idx, net):
     return {"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": props}
 
 
-def _collection(mode, feat, ends, warnings, access):
-    p = feat["properties"]
+def _collection(mode, feat, ends, warnings, detail):
+    p, coords = feat["properties"], feat["geometry"]["coordinates"]
     steps = [{"text": s["instruction"], "distance_m": round(s["distance"], 1)}
              for seg in p.get("segments", []) for s in seg.get("steps", [])]
     line = {"type": "Feature", "geometry": feat["geometry"],
             "properties": {"role": "route", "mode": mode, "distance_m": round(p["summary"]["distance"], 1),
                            "duration_s": round(p["summary"]["duration"])}}
-    changes = access.level_changes(feat["geometry"]["coordinates"])
+    edges = detail.access.match(coords)
+    changes = detail.access.level_changes(coords, edges)
+    profile, segments, pts = detail.describe(coords, edges, changes)
+    spoken = cues.build(pts, segments, changes, steps)
+    segments = [{k: v for k, v in s.items() if k != "edges"} for s in segments]
+    changes = [{k: v for k, v in c.items() if k not in ("at_exact_m", "end_exact_m", "edge_from", "edge_to")}
+               for c in changes]
     if any(c["kind"] == "no-access" for c in changes):
         warnings = warnings + ["the route changes level where there are no stairs or elevator (see level_changes)"]
+    if profile["doubtful"]:
+        spots = ", ".join(f"{x['at_m']} m" for x in profile["doubtful"])
+        warnings = warnings + [f"heights are doubtful at {spots}: they jump where the path is walkable; the height "
+                               "survey is from 2014 and the place may have been rebuilt since"]
     return {"type": "FeatureCollection", "mode": mode, "level_ambiguous": False,
-            "features": [line, *ends], "level_changes": changes, "instructions": steps, "warnings": warnings}
+            "features": [line, *ends], "elevation_profile": profile, "segments": segments, "cues": spoken,
+            "level_changes": changes, "instructions": steps, "warnings": warnings}
 
 
 def _overlay(net, issues, access_points):

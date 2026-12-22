@@ -5,13 +5,15 @@
    is split, and the elevated ways get a copy of the node, UNLESS
      - a connector way or a highway=elevator node is at that node, or
      - it is an abutment: the node is an end of both ways and neither way is closed (bridge ends meet the street).
+     - or measured heights show the deck is at street height there (app/heights.py, at_street_height).
    overrides.yaml can force a decision for a node: `cut` or `keep`.
+   Before this, ways OSM shows as street level but that were measured at deck height are marked elevated.
 3. Link orphan elevators. A highway=elevator node on no way gets one footway link to the nearest elevated
    node and one to the nearest ground pedestrian node, each within MAX_LINK_M.
 
 Every cut, kept join and link is written to issues.json with its OSM IDs and whether a person has reviewed it.
 
-Usage: python -m app.prep <in.pbf> <out.pbf> <issues.json> [overrides.yaml]
+Usage: python -m app.prep <in.pbf> <out.pbf> <issues.json> [overrides.yaml] [heights.json.gz]
 """
 import json
 import sys
@@ -20,6 +22,7 @@ import osmium
 import yaml
 from osmium.osm.mutable import Node, Way
 
+from app.heights import Heights
 from app.osm import is_connector, level_class, load, metres
 
 MAX_LINK_M = 25.0
@@ -39,8 +42,16 @@ def load_overrides(path):
     return out
 
 
-def fix(nodes, ways, overrides):
-    """Apply steps 2 and 3 in place. Returns the issues report."""
+def fix(nodes, ways, overrides, heights=None):
+    """Apply steps 2 and 3 in place. heights is optional: without it, only the OSM tags are used.
+    Returns the issues report."""
+    missing_tags = []
+    if heights:
+        for wid, ev in heights.untagged_decks().items():
+            ways[wid]["tags"]["jaunt:level"] = "elevated"
+            missing_tags.append({"way": wid, "name": ways[wid]["tags"].get("name"), **ev,
+                                 "reason": "tagged as street level in OSM, measured at deck height"})
+        heights.refresh()
     ways_by_node = {}
     for wid, w in ways.items():
         for r in set(w["refs"]):
@@ -76,6 +87,9 @@ def fix(nodes, ways, overrides):
         elif any(n in ends(e) and n in ends(g) for e in elev for g in other):
             kept.append({**info, "reason": "abutment (end-to-end continuation)"})
             continue
+        elif heights and (ev := heights.at_street_height(n, elev)):
+            kept.append({**info, "reason": "measured: deck is at street height here", "heights": ev})
+            continue
         else:
             info["review"] = None  # rule decision, not yet checked by a person
             do_cut = True
@@ -83,6 +97,7 @@ def fix(nodes, ways, overrides):
         if not do_cut:
             kept.append({**info, "reason": "override: keep"})
             continue
+        info["heights"] = heights.gap_at(n, elev) if heights else None
         new = next_id
         next_id += 1
         nodes[new] = {"lat": nodes[n]["lat"], "lon": nodes[n]["lon"], "tags": {}}
@@ -129,10 +144,11 @@ def fix(nodes, ways, overrides):
         links.append(rec)
 
     unused = sorted(set(overrides) - {c["node"] for c in cuts} - {k["node"] for k in kept})
-    return {"cuts": cuts, "kept": kept, "elevator_links": links, "elevators_not_linked": unlinked,
+    return {"cuts": cuts, "missing_level_tags": missing_tags, "kept": kept, "elevator_links": links, "elevators_not_linked": unlinked,
             "overrides_not_matched": unused,
             "summary": {"cuts": len(cuts), "cuts_reviewed": sum(1 for c in cuts if c["review"]),
-                        "kept": len(kept), "elevator_links": len(links), "elevators_not_linked": len(unlinked)}}
+                        "cuts_measured_apart": sum(1 for c in cuts if (c["heights"] or {}).get("gap_m", 0) >= 2.5),
+                        "kept": len(kept), "missing_level_tags": len(missing_tags), "elevator_links": len(links), "elevators_not_linked": len(unlinked)}}
 
 
 def write_pbf(nodes, ways, path):
@@ -147,19 +163,21 @@ def write_pbf(nodes, ways, path):
     w.close()
 
 
-def main(src, dst, issues_path, overrides_path=None):
+def main(src, dst, issues_path, overrides_path=None, heights_path=None):
     nodes, ways = load(src)
     ways = {k: v for k, v in ways.items() if "highway" in v["tags"]}
-    report = fix(nodes, ways, load_overrides(overrides_path))
+    heights = Heights(heights_path, nodes, ways) if heights_path else None
+    report = fix(nodes, ways, load_overrides(overrides_path), heights)
     write_pbf(nodes, ways, dst)
     with open(issues_path, "w") as f:
         json.dump(report, f, indent=1)
     s = report["summary"]
-    print(f"prep: {s['cuts']} joins cut ({s['cuts_reviewed']} reviewed), {s['kept']} kept, "
+    print(f"prep: {s['cuts']} joins cut ({s['cuts_reviewed']} reviewed, {s['cuts_measured_apart']} measured apart), {s['kept']} kept, "
+          f"{s['missing_level_tags']} missing level tags, "
           f"{s['elevator_links']} elevators linked, {s['elevators_not_linked']} not linked -> {dst}")
     if report["overrides_not_matched"]:
         print(f"prep: WARNING overrides for nodes not found as level joins: {report['overrides_not_matched']}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])
