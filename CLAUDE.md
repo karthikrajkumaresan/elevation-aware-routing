@@ -34,6 +34,7 @@ Read `problem.md` first. It is the full problem statement: what is needed, the f
 - `docs/research-osm-ors.md`: findings on real OSM data, OSRM and stock ORS (with OSM IDs and test results).
 - `docs/architecture.md`: decision log and failure analysis.
 - `docs/write-up.md`: 1–2 page write-up.
+- `docs/demo.mp4`: demo recording, linked from the README.
 - `research/scripts/`: reproducible research scripts (Overpass fetch, analysis, OSRM/ORS test runs, `run_ors_local.sh`).
 - `research/snapshots/`: data snapshots the findings rely on; source and licence in its `README.md`.
 - `research/spike/`: **throwaway** prototype of option A (preprocess + level-aware snapping); rebuild properly once the design is agreed.
@@ -51,7 +52,7 @@ Read `problem.md` first. It is the full problem statement: what is needed, the f
 As of 2026-12-22:
 - **Built:** all four parts. `POST /route` returns the elevation profile, segments and cues in both modes; scenarios T1–T8 on the page. Decisions D1–D6 and the failure analysis are in `docs/architecture.md`.
 - **Tests:** `pytest` (52) and `python -m tests.random_trips [seed]`, both with the service up.
-- **Left:** finalise `docs/write-up.md`; record the demo.
+- **Left:** finalise `docs/write-up.md`.
 - **Known limits:** heights are from 2014 (Hudson Yards is wrong, with a warning); 10 of 16 cuts are unconfirmed.
 - After changing `data/` or `app/`, restart with `docker compose up -d --build --force-recreate`, or ORS keeps its old graph.
 - **Run locally:** Docker is Colima (`colima start`). `docker compose up -d --build`, then see README. Local Python: `.venv` (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`).
