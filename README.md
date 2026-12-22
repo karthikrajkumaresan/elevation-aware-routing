@@ -63,7 +63,7 @@ and then drops onto 10th Avenue:
 
 ```bash
 curl -s localhost:8000/route -H 'content-type: application/json' \
-  -d '{"origin":[40.74370,-74.00680],"destination":[40.74590,-74.00500],"mode":"2d"}'
+  -d '{"origin":[40.74370,-74.00680],"destination":[40.7458244,-74.0053633],"mode":"2d"}'
 ```
 
 **Elevation-aware, level unknown.** The point is 7.7 m from the deck and 9.7 m from a sidewalk, so the
@@ -71,7 +71,7 @@ API asks instead of guessing (`level_ambiguous: true`, with a question for the a
 
 ```bash
 curl -s localhost:8000/route -H 'content-type: application/json' \
-  -d '{"origin":[40.74370,-74.00680],"destination":[40.74590,-74.00500]}'
+  -d '{"origin":[40.74370,-74.00680],"destination":[40.7458244,-74.0053633]}'
 ```
 
 **Elevation-aware, level known.** The answer goes back as `origin_level` (`ground` or `elevated`). The route
@@ -80,7 +80,7 @@ does, send `"when_unsure":"nearest"`; the reply's `also_near` names the other le
 
 ```bash
 curl -s localhost:8000/route -H 'content-type: application/json' \
-  -d '{"origin":[40.74370,-74.00680],"destination":[40.74590,-74.00500],"origin_level":"ground"}'
+  -d '{"origin":[40.74370,-74.00680],"destination":[40.7458244,-74.0053633],"origin_level":"ground"}'
 ```
 
 Instead of `origin_level`, an app can send `track`: its recent positions, `[[lat, lon], ...]`, oldest

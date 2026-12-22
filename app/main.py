@@ -272,12 +272,19 @@ def _end_report(role, given, resolved, feat, idx, net):
     lon, lat = feat["geometry"]["coordinates"][idx]
     at = net.nearest_by_level(lat, lon, 1.5)
     lvl = min(at, key=lambda k: at[k]["dist_m"]) if at else None
+    snapped = {"level": lvl, "way_id": at[lvl]["way_id"] if lvl else None, "name": at[lvl]["name"] if lvl else None}
+    if not at:
+        # ORS (2d) may also end on a road we don't count as walkable, e.g. 12th Avenue (highway=trunk) in T8
+        acc = state["access_raw"] if net is state["raw"] else state["access_fixed"]
+        near = sorted((d, w) for w, d in acc._ways_near(lat, lon, 1.5))
+        if near:
+            t = net.ways[near[0][1]]["tags"]
+            snapped = {"level": level_class(t), "way_id": near[0][1], "name": t.get("name")}
     props = {
         "role": role,
         "given": list(given),
         "moved_m": round(metres(given[0], given[1], lat, lon), 1),
-        "snapped_to": {"level": lvl, "way_id": at[lvl]["way_id"] if lvl else None,
-                       "name": at[lvl]["name"] if lvl else None},
+        "snapped_to": snapped,
         "level": resolved.level if resolved else None,
         "level_source": resolved.source if resolved else "not considered in 2d mode",
         "level_detail": resolved.detail if resolved else None,

@@ -31,7 +31,7 @@ Sources, links and what each is trusted for: [research-osm-ors.md](research-osm-
 
 | Trip | 2D | Elevation-aware |
 |---|---|---|
-| Street under the High Line (T2) | 314 m, steps off the deck | 288 m, stays on the street |
+| Street under the High Line (T2) | 291 m, steps off the deck | 265 m, stays on the street |
 | Street past the High Line (T3) | 478 m, climbs onto the deck from the road | 471 m, stays on the street |
 | High Line entrance at W 34th St (T8) | 332 m by road, ends on the street below the deck | 257 m, ends on the deck as asked |
 | Same two points near W 18th–25th St (T7) | can't tell them apart | deck 498 m, street 545 m, 8 m apart in height |

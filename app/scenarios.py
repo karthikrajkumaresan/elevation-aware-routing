@@ -1,7 +1,8 @@
 """Test scenarios, shared by the UI presets and the tests.
 
 Coordinates come from research/scripts/tests.py: each was picked from a node of a real way in
-data/area.osm.pbf (osm_base 2026-12-21T03:32:19Z). `levels` is where the person really is / wants to be;
+data/area.osm.pbf (osm_base 2026-12-21T03:32:19Z). Changed since: T2's destination is now sidewalk node 10168486392
+at the 10th Ave & W 20th St corner (2026-12-22; the old point was mid-block, 22 m from any path). `levels` is where the person really is / wants to be;
 the UI presets send it. `compare: "levels"` (T7) means: compare the deck with the street, both elevation-aware,
 instead of comparing with 2d.
 """
@@ -11,7 +12,7 @@ SCENARIOS = [
      "origin": [40.73982, -74.00818], "destination": [40.75232, -74.00194], "levels": ["elevated", "elevated"]},
     {"id": "T2", "title": "Street under the High Line",
      "text": "You are on the street at 10th Ave & W 17th St, walking to 10th Ave & W 20th St.",
-     "origin": [40.74370, -74.00680], "destination": [40.74590, -74.00500], "levels": ["ground", "ground"]},
+     "origin": [40.74370, -74.00680], "destination": [40.7458244, -74.0053633], "levels": ["ground", "ground"]},
     {"id": "T3", "title": "Street to street, past the High Line",
      "text": "10th Ave near W 22nd St to the corner of 10th Ave & W 17th St, both on the street.",
      "origin": [40.74730, -74.00500], "destination": [40.74370, -74.00680], "levels": ["ground", "ground"]},

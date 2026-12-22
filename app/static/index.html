@@ -132,6 +132,7 @@
   .rtabs .v { font-size: 17px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .rtabs .v small { font-size: 12px; font-weight: 400; color: var(--muted); }
   .rtabs .x { color: var(--flat); }
+  .rtabs .none { font-size: 14px; font-weight: 600; color: var(--muted); }
   .rtabs button:not(.on) .v { color: #8d8b85; }
   .rtabs button.on { color: var(--ink); background: var(--card); }
   .rtabs button.on.aware { border-bottom-color: var(--aware); } .rtabs button.on.flat { border-bottom-color: var(--flat); }
@@ -206,7 +207,7 @@
 </aside>
 <div id="map">
 <!-- inside #map so it never takes width from the map; keyBox moves it to the corner -->
-<details class="legend" id="legend" open>
+<details class="legend" id="legend">
     <summary>Map key</summary>
     <div class="lg-h">Routes</div>
     <div class="lg-grid">
@@ -457,6 +458,9 @@ async function route() {
   $('results').classList.remove('busy');
   st.last = { aware, flat };
   render();
+  // no route to look at: show both pins, so it is clear what was asked
+  if (aware.error && flat.error && !map.getBounds().contains(L.latLngBounds([st.origin, st.destination])))
+    map.fitBounds(L.latLngBounds([st.origin, st.destination]).pad(0.2), { paddingBottomRight: [$('legend').offsetWidth, 0] });
 }
 
 const ROUTE_STYLE = { aware: { color: '#1f5fbf', weight: 7, dashArray: null }, flat: { color: '#c8372d', weight: 4, dashArray: '8 7' } };
@@ -476,7 +480,7 @@ function render() {
   }
   const tab = k => {
     const fc = fcs[k], bad = fc && !fc.error && fc.level_changes.some(c => c.kind === 'no-access');
-    const val = !fc || fc.error ? 'error'
+    const val = !fc || fc.error ? '<span class="none">no route</span>'
       : `${Math.round(fc.features[0].properties.distance_m)} m <small>· ${Math.max(1, Math.round(fc.features[0].properties.duration_s / 60))} min</small>${bad ? ' <span class="x">✕</span>' : ''}`;
     return `<button class="${k}${st.tab === k ? ' on' : ''}" data-tab="${k}"><span class="nm"><span class="ln ${k}"></span>${title(k)}</span><div class="v">${val}</div></button>`;
   };
