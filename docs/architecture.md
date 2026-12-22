@@ -39,7 +39,7 @@ Two High Line elevators (nodes 5208498559, 5208498560) are not attached to any w
 4. **Overrides file** of reviewed exceptions (way/node IDs, decision, reason) for places where the rule is wrong.
 5. **Level-aware snapping.** Nearest point on a walkable way of the requested level (ground by default; `origin_level` / `destination_level` = `elevated` to override). That exact point is passed to ORS.
 
-**Evidence (spike, `research/spike/`, `docs/spike-compare.html`):**
+**Evidence (spike, `research/spike/`):**
 - T2 and T3 no longer drop onto, or climb from, 10th Avenue.
 - Both orphan High Line elevators (5208498559, 5208498560) get linked.
 - T5 (stay under the bridge) is unchanged.

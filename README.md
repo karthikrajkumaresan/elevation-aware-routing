@@ -5,7 +5,7 @@ OpenRouteService (`2d`) or with ORS plus a layer that keeps elevated walkways an
 (`elevation-aware`). Design and reasons: [docs/architecture.md](docs/architecture.md).
 
 Every route comes with an elevation profile, segment classes (street, stairs, bridge…) and spoken-style cues.
-Findings and sources: [docs/research-osm-ors.md](docs/research-osm-ors.md). Known failures:
+Write-up: [docs/write-up.md](docs/write-up.md). Findings and sources: [docs/research-osm-ors.md](docs/research-osm-ors.md). Known failures:
 [docs/architecture.md](docs/architecture.md#failure-analysis).
 
 ## Run
