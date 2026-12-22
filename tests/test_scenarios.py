@@ -124,3 +124,23 @@ def test_unknown_level_is_asked_not_guessed():
 def test_bad_input_is_refused():
     assert post(origin=[200, 0], destination=[40.74, -74.0]).status_code == 422
     assert post(origin=[51.5, -0.12], destination=[51.51, -0.12]).status_code == 422
+
+
+def test_far_or_broken_points_are_refused_quickly():
+    """A point near a pole made the nearby-way search scan for hours; NaN made it fail with a 500."""
+    for body in ({"origin": [89.999, 0], "destination": [40.74, -74.0]},
+                 {"origin": [40.7437, -74.0068], "destination": [40.7459, -74.005], "track": [[89.999, 0]]}):
+        assert httpx.post(f"{BASE}/route", json=body, timeout=5).status_code == 422
+    for q in ("lat=89.999&lon=0", "lat=nan&lon=0", "lat=inf&lon=0"):
+        assert httpx.get(f"{BASE}/place?{q}", timeout=5).status_code == 422
+
+
+def place(lat, lon):
+    return httpx.get(f"{BASE}/place", params={"lat": lat, "lon": lon}, timeout=10).json()["name"]
+
+
+def test_place_names_a_real_corner():
+    """Two names only when the streets meet: T7's start is mid-block between W 18th and W 19th St."""
+    assert place(*S["T7"]["origin"]) == "West 19th Street & 10th Avenue"   # was "West 19th Street & West 18th Street"
+    assert place(*S["T2"]["origin"]) == "10th Avenue & West 17th Street"
+    assert place(*S["T4"]["origin"]) == "Reade Street & Centre Street"     # 5 m from Reade St, at the junction

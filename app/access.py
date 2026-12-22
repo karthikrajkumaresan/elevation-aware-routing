@@ -39,15 +39,35 @@ class AccessIndex:
         self.points = points if points is not None else self._find(net)
 
     # ---------- naming
-    def near_streets(self, lat, lon, radius_m=50):
-        """Up to two names of roads near a point, nearest first, e.g. ["West 16th Street", "10th Avenue"]."""
+    def near_streets(self, lat, lon, radius_m=50, corner_m=120):
+        """The street nearest a point and, if one crosses it, the cross street at the nearest corner,
+        e.g. ["West 16th Street", "10th Avenue"]. A corner is an OSM node the two streets share, so two
+        parallel streets (West 18th and West 19th, both near a mid-block point) are never named together."""
         names = {}
         for wid, d in self._ways_near(lat, lon, radius_m):
-            t = self.net.ways[wid]["tags"]
-            if t.get("highway") in ROADS and t.get("name") and level_class(t) == "ground":
-                n = fix_name(t["name"])
+            n = self._road_name(wid)
+            if n:
                 names[n] = min(d, names.get(n, d))
-        return [n for n, _ in sorted(names.items(), key=lambda kv: kv[1])][:2]
+        if not names:
+            return []
+        first = min(names, key=lambda n: (names[n], n))
+        best = None
+        for node in self.net.nodes_near(lat, lon, corner_m):
+            here = {self._road_name(w) for w in self.net.ways_by_node.get(node, ())} - {None}
+            if first not in here or len(here) < 2:
+                continue
+            x = self.net.nodes[node]
+            d = metres(lat, lon, x["lat"], x["lon"])
+            for other in here - {first}:
+                if best is None or (d, other) < best:
+                    best = (d, other)
+        return [first, best[1]] if best else [first]
+
+    def _road_name(self, wid):
+        t = self.net.ways[wid]["tags"]
+        if t.get("highway") in ROADS and t.get("name") and level_class(t) == "ground":
+            return fix_name(t["name"])
+        return None
 
     def street_along(self, points, radius_m=40):
         """The road that runs closest to all of the points: what a sidewalk belongs to. points: [(lat, lon)]"""

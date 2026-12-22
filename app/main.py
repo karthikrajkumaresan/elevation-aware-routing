@@ -7,6 +7,7 @@
 Coordinates in requests are [lat, lon]. GeoJSON in replies is [lon, lat], as GeoJSON requires.
 """
 import json
+import math
 import os
 from contextlib import asynccontextmanager
 from typing import Literal, Optional
@@ -34,6 +35,7 @@ ORS_AWARE_URL = os.environ.get("ORS_AWARE_URL", "http://127.0.0.1:8083/ors")
 AWARE_SNAP_RADIUS_M = 5  # the point we pass is already on a way, so ORS must not move it far
 AWARE_RETRY_RADIUS_M = 30
 STATIC = os.path.join(os.path.dirname(__file__), "static")
+AREA_MARGIN_DEG = 0.01  # about 1 km around the mapped area; points farther out are refused before any lookup
 
 state = {}
 
@@ -41,6 +43,10 @@ state = {}
 @asynccontextmanager
 async def lifespan(_app):
     state["raw"], state["fixed"] = Network(RAW_PBF), Network(FIXED_PBF)
+    lats = [x["lat"] for x in state["fixed"].nodes.values()]
+    lons = [x["lon"] for x in state["fixed"].nodes.values()]
+    state["area"] = (min(lats) - AREA_MARGIN_DEG, max(lats) + AREA_MARGIN_DEG,
+                     min(lons) - AREA_MARGIN_DEG, max(lons) + AREA_MARGIN_DEG)
     with open(ISSUES_JSON) as f:
         state["issues"] = json.load(f)
     # The raw network is only used to describe the 2d route. It gets the same level corrections, so that a 2d
@@ -116,6 +122,7 @@ def access_points():
 def place(lat: float, lon: float):
     """A readable name for a point, for the map page's From and To boxes: the streets at the corner,
     else the nearest named path. Names come from OSM."""
+    _check_area((lat, lon))
     acc = state["access_fixed"]
     streets = acc.near_streets(lat, lon, 60)
     if streets:
@@ -153,9 +160,20 @@ def issues():
 
 @app.post("/route")
 def route(req: RouteRequest):
+    _check_area(req.origin, req.destination, *(req.track or ()))
     if req.mode == "2d":
         return _baseline(req)
     return _aware(req)
+
+
+def _check_area(*points):
+    """Refuse points outside the mapped area (and NaN or infinity) before any lookup. The nearby-way search
+    grows with 1/cos(latitude): a point near a pole would keep a worker busy for hours."""
+    south, north, west, east = state["area"]
+    for lat, lon in points:
+        if not (math.isfinite(lat) and math.isfinite(lon) and south <= lat <= north and west <= lon <= east):
+            raise HTTPException(422, f"{lat}, {lon} is outside the area this service covers "
+                                     "(the High Line and the Brooklyn Bridge, New York)")
 
 
 def _baseline(req):
