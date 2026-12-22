@@ -154,6 +154,7 @@
   aside ::-webkit-scrollbar-thumb:hover, aside::-webkit-scrollbar-thumb:hover { background-color: #a3a19b; }
   @supports not selector(::-webkit-scrollbar) { aside, .rbody { scrollbar-width: thin; scrollbar-color: #d5d2ca transparent; } }
   .compare.bad { background: #f8e3df; color: var(--flat); }
+  .compare.ok { background: #e6f4ea; color: #1a6b34; }
   .switch { margin-top: 3px; border: 1px solid var(--aware); background: #fff; color: var(--aware); border-radius: 6px; padding: 2px 8px;
             font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
   .switch:hover { background: var(--aware); color: #fff; }
@@ -507,8 +508,17 @@ function compare(a, f) {
   }
   const same = JSON.stringify(a.features[0].geometry.coordinates) === JSON.stringify(f.features[0].geometry.coordinates);
   const bad = f.level_changes.find(c => c.kind === 'no-access');
-  if (bad) return `<div class="compare bad">The 2D route can't be walked: it changes level with no stairs or elevator (✕). ` +
-    `The elevation-aware route ${da > df ? `is ${Math.round(da - df)} m longer because it ` : ''}keeps to real stairs, elevators or one level.</div>`;
+  if (bad) {
+    // each tab says what is true of its own route: the impossible step on the 2D tab, why this one is fine on the other
+    if (st.tab === 'flat') {
+      const n = f.level_changes.filter(c => c.kind === 'no-access').length;
+      const what = bad.text.replace(/^Not possible:\s*/, '').replace(/\.$/, '');
+      return `<div class="compare bad">This route can't be walked: it ${esc(what)} (✕)${n > 1 ? `, and in ${n - 1} more place${n > 2 ? 's' : ''}` : ''}.</div>`;
+    }
+    const how = a.level_changes.some(c => c.kind !== 'no-access') ? 'changes level only by real stairs, elevators or level ground' : 'stays on one level';
+    return `<div class="compare ok">This route ${how}${da > df ? `, so it is ${Math.round(da - df)} m longer than 2D` : ''}. ` +
+      `The 2D route can't be walked here (see its tab).</div>`;
+  }
   const lv = fc => fc.features.slice(1).map(p => p.properties.snapped_to.level).join();
   if (same || (Math.abs(da - df) < 1 && lv(a) === lv(f)))
     return `<div class="compare">Same route in both modes: here the 2D route never lands on the wrong level.</div>`;
