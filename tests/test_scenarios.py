@@ -144,3 +144,20 @@ def test_place_names_a_real_corner():
     assert place(*S["T7"]["origin"]) == "West 19th Street & 10th Avenue"   # was "West 19th Street & West 18th Street"
     assert place(*S["T2"]["origin"]) == "10th Avenue & West 17th Street"
     assert place(*S["T4"]["origin"]) == "Reade Street & Centre Street"     # 5 m from Reade St, at the junction
+
+
+def test_trip_between_the_two_areas_is_explained():
+    """The extract is two areas with no data between them; ORS's own message named only coordinates."""
+    r = post(origin=S["T7"]["origin"], destination=S["T4"]["destination"], when_unsure="nearest")
+    assert r.status_code == 422 and "different parts of the map data" in r.json()["detail"]
+
+
+def test_same_start_and_end_is_a_valid_line():
+    r = post(origin=S["T7"]["origin"], destination=S["T7"]["origin"], when_unsure="nearest").json()
+    assert len(r["features"][0]["geometry"]["coordinates"]) >= 2
+
+
+def test_foot_of_the_stairs_is_not_a_street_of_its_own():
+    """T6: way 277885768 at the foot of the W 14th St stairs is 2 m of path named "High Line" under the deck."""
+    segs = route("T6")["segments"]
+    assert not [s for s in segs if s["class"] == "street" and s["length_m"] < 5]

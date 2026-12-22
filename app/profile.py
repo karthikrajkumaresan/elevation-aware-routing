@@ -288,7 +288,14 @@ def _tidy(runs):
             nb = max((runs[j] for j in (i - 1, i + 1) if 0 <= j < len(runs) and runs[j][0] in group), key=size)
             runs[i][0], runs[i][1] = nb[0], nb[1]
             runs = merge(runs)
-    return runs
+    # a few metres of street between an underpass and stairs (the foot of the stairs, e.g. way 277885768 at
+    # W 14th St) is still under the deck: no street run of its own
+    for i, r in enumerate(runs):
+        nbs = [runs[j] for j in (i - 1, i + 1) if 0 <= j < len(runs)]
+        under = next((n for n in nbs if n[0] == "underpass"), None)
+        if r[0] == "street" and size(r) < MIN_UNDERPASS_M and under and all(n[0] != "street" for n in nbs):
+            r[0], r[1] = "underpass", under[1]
+    return merge(runs)
 
 
 def turning_points(zs, noise):

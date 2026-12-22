@@ -16,7 +16,7 @@ SCENARIOS = [
      "text": "10th Ave near W 22nd St to the corner of 10th Ave & W 17th St, both on the street.",
      "origin": [40.74730, -74.00500], "destination": [40.74370, -74.00680], "levels": ["ground", "ground"]},
     {"id": "T4", "title": "Across the Brooklyn Bridge",
-     "text": "Centre St at Chambers St in Manhattan to Water St in DUMBO, Brooklyn.",
+     "text": "Centre St at Reade St in Manhattan to Water St in DUMBO, Brooklyn.",
      "origin": [40.71366, -74.00376], "destination": [40.70335, -73.99365], "levels": ["ground", "ground"]},
     {"id": "T5", "title": "Under the Brooklyn Bridge",
      "text": "Pearl St on one side of the bridge to Water St on the other. Must pass below it, not climb onto it.",

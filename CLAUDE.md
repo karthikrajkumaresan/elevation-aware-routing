@@ -50,7 +50,7 @@ Read `problem.md` first. It is the full problem statement: what is needed, the f
 
 As of 2026-12-22:
 - **Built:** all four parts. `POST /route` returns the elevation profile, segments and cues in both modes; scenarios T1–T8 on the page. Decisions D1–D6 and the failure analysis are in `docs/architecture.md`.
-- **Tests:** `pytest` (49) and `python -m tests.random_trips [seed]`, both with the service up.
+- **Tests:** `pytest` (52) and `python -m tests.random_trips [seed]`, both with the service up.
 - **Left:** finalise `docs/write-up.md`; record the demo.
 - **Known limits:** heights are from 2014 (Hudson Yards is wrong, with a warning); 10 of 16 cuts are unconfirmed.
 - After changing `data/` or `app/`, restart with `docker compose up -d --build --force-recreate`, or ORS keeps its old graph.

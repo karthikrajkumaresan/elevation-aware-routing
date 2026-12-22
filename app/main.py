@@ -35,7 +35,8 @@ ORS_AWARE_URL = os.environ.get("ORS_AWARE_URL", "http://127.0.0.1:8083/ors")
 AWARE_SNAP_RADIUS_M = 5  # the point we pass is already on a way, so ORS must not move it far
 AWARE_RETRY_RADIUS_M = 30
 STATIC = os.path.join(os.path.dirname(__file__), "static")
-AREA_MARGIN_DEG = 0.01  # about 1 km around the mapped area; points farther out are refused before any lookup
+AREA_MARGIN_DEG = 0.01  # about 1 km around each mapped area; points farther out are refused before any lookup
+AREA_GAP_DEG = 0.005  # a gap in node latitudes this wide (about 550 m) separates two mapped areas
 
 state = {}
 
@@ -43,10 +44,7 @@ state = {}
 @asynccontextmanager
 async def lifespan(_app):
     state["raw"], state["fixed"] = Network(RAW_PBF), Network(FIXED_PBF)
-    lats = [x["lat"] for x in state["fixed"].nodes.values()]
-    lons = [x["lon"] for x in state["fixed"].nodes.values()]
-    state["area"] = (min(lats) - AREA_MARGIN_DEG, max(lats) + AREA_MARGIN_DEG,
-                     min(lons) - AREA_MARGIN_DEG, max(lons) + AREA_MARGIN_DEG)
+    state["areas"] = _areas(state["fixed"])
     with open(ISSUES_JSON) as f:
         state["issues"] = json.load(f)
     # The raw network is only used to describe the 2d route. It gets the same level corrections, so that a 2d
@@ -160,20 +158,47 @@ def issues():
 
 @app.post("/route")
 def route(req: RouteRequest):
-    _check_area(req.origin, req.destination, *(req.track or ()))
+    _check_trip(req)
     if req.mode == "2d":
         return _baseline(req)
     return _aware(req)
 
 
+def _areas(net):
+    """Boxes around the parts of the extract, plus AREA_MARGIN_DEG. The extract is two areas (High Line, Brooklyn
+    Bridge) with no data between them: split where the nodes' latitudes leave a gap wider than AREA_GAP_DEG."""
+    pts = sorted((x["lat"], x["lon"]) for x in net.nodes.values())
+    groups, cur = [], [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        if b[0] - a[0] > AREA_GAP_DEG:
+            groups.append(cur)
+            cur = []
+        cur.append(b)
+    groups.append(cur)
+    m = AREA_MARGIN_DEG
+    return [(g[0][0] - m, g[-1][0] + m, min(p[1] for p in g) - m, max(p[1] for p in g) + m) for g in groups]
+
+
 def _check_area(*points):
-    """Refuse points outside the mapped area (and NaN or infinity) before any lookup. The nearby-way search
-    grows with 1/cos(latitude): a point near a pole would keep a worker busy for hours."""
-    south, north, west, east = state["area"]
+    """Refuse points outside the mapped areas (and NaN or infinity) before any lookup, and trips between two areas
+    the data does not join. The nearby-way search grows with 1/cos(latitude): a point near a pole would keep a
+    worker busy for hours."""
+    inside = []
     for lat, lon in points:
-        if not (math.isfinite(lat) and math.isfinite(lon) and south <= lat <= north and west <= lon <= east):
-            raise HTTPException(422, f"{lat}, {lon} is outside the area this service covers "
-                                     "(the High Line and the Brooklyn Bridge, New York)")
+        boxes = {i for i, (s, n, w, e) in enumerate(state["areas"])
+                 if math.isfinite(lat) and math.isfinite(lon) and s <= lat <= n and w <= lon <= e}
+        if not boxes:
+            raise HTTPException(422, f"{lat}, {lon} is outside the map data, which covers the High Line and the "
+                                     "Brooklyn Bridge in New York")
+        inside.append(boxes)
+    return inside
+
+
+def _check_trip(req):
+    origin, destination, *_ = _check_area(req.origin, req.destination, *(req.track or ()))
+    if not origin & destination:
+        raise HTTPException(422, "The start and end are in different parts of the map data (around the High Line "
+                                 "and around the Brooklyn Bridge). They are not joined, so there is no walking route.")
 
 
 def _baseline(req):
@@ -266,7 +291,9 @@ def _collection(mode, feat, ends, warnings, detail):
     p, coords = feat["properties"], feat["geometry"]["coordinates"]
     steps = [{"text": s["instruction"], "distance_m": round(s["distance"], 1)}
              for seg in p.get("segments", []) for s in seg.get("steps", [])]
-    line = {"type": "Feature", "geometry": feat["geometry"],
+    # start and end at one place: ORS gives a single position, not a valid GeoJSON LineString (needs two)
+    geometry = feat["geometry"] if len(coords) > 1 else {"type": "LineString", "coordinates": [coords[0], coords[0]]}
+    line = {"type": "Feature", "geometry": geometry,
             "properties": {"role": "route", "mode": mode, "distance_m": round(p["summary"]["distance"], 1),
                            "duration_s": round(p["summary"]["duration"])}}
     edges = detail.access.match(coords)

@@ -24,6 +24,7 @@ services:
   prep:
     build: .
     image: ear-service:dev
+    user: root  # writes the work volume once, then exits; the api reads it as the image's ordinary user
     command: >-
       python -m app.prep /srv/data/area.osm.pbf /work/fixed.osm.pbf /work/issues.json /srv/data/overrides.yaml
       /srv/data/heights.json.gz
